@@ -13,7 +13,7 @@ half-wired.
 - [x] Every section as a scannable row with detail that opens in place
 - [x] What's Happening across today / week / month
 - [x] Sample edition so the layout is visible before any source is real
-- [ ] Pick the final name
+- [x] Pick the name
 - [ ] Put it on GitHub and deploy to GitHub Pages
 
 ## Week 2 — Real market data

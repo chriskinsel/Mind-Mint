@@ -4,8 +4,8 @@
   "_holdings_note": "Tickers you own. costBasis is optional — include it and each row shows your return; leave it out and the row just shows the price. No share counts: Sightline never computes what your portfolio is worth.",
 
   "brand": {
-    "name": "Sightline",
-    "tagline": "A clear line on markets, the country, and the world",
+    "name": "Mind Mint",
+    "tagline": "Something sharp, first thing",
     "reader": "Chris",
     "timezone": "America/New_York"
   },

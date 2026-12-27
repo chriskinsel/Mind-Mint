@@ -1,10 +1,10 @@
-# Sightline
+# Mind Mint
 
 A personal morning brief that lives on one webpage: markets, news, and ideas,
 rebuilt every morning before you wake up.
 
-**Working name.** Change `brand.name` in `config/profile.json` and the whole
-page renames itself.
+**The name lives in one place.** Change `brand.name` in `config/profile.json`
+and the masthead, the browser tab and the page title all follow.
 
 ---
 
