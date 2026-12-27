@@ -1,0 +1,41 @@
+# Rebuilds the brief every weekday morning and commits the result.
+#
+# Not enabled until a real source is wired — right now it would commit the
+# same sample file every day. Uncomment the schedule when WIRED has a true
+# in it.
+
+name: Build the brief
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '30 10 * * 1-5'   # 5:30am America/New_York (UTC-5). Runners use UTC.
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build
+        env:
+          # Add each key here as you wire a source, and store the value in
+          # Settings → Secrets and variables → Actions.
+          ALPHAVANTAGE_KEY: ${{ secrets.ALPHAVANTAGE_KEY }}
+          FRED_KEY: ${{ secrets.FRED_KEY }}
+        run: npm run build
+
+      - name: Commit if the brief changed
+        run: |
+          git config user.name  "sightline-bot"
+          git config user.email "noreply@github.com"
+          git add public/data/brief.json
+          git diff --staged --quiet || git commit -m "Brief for $(date -u +%Y-%m-%d)"
+          git push

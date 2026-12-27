@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sightline</title>
+<meta name="claude:search" content="Sightline is a personal morning brief on one webpage: a live ticker tape, a portfolio and watchlist with sparklines, an economic and earnings calendar, charted trends, news sorted by topic, essays and podcasts from favourite thinkers, and a daily Challenge section with a steelman argument, two opposing takes and one term to learn. Readers switch between a brief and a deep edition, filter news by topic, mark stories read, and star items into a saved tray. It looks like a newspaper front page keeping a trading terminal's numbers.">
+<meta name="description" content="A personal morning brief: markets, news, and ideas on one page.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/brief.css">
+</head>
+
+<body data-mode="brief">
+
+<a class="visually-hidden" href="#stories">Skip to the stories</a>
+
+<div class="shell">
+
+  <!-- ============================================================ masthead -->
+  <header class="masthead">
+    <h1 class="masthead__name" id="brand-name">Sightline</h1>
+    <p class="masthead__tagline" id="brand-tagline"></p>
+
+    <div class="masthead__rule">
+      <span><strong id="greeting">Good morning</strong></span>
+      <span id="edition"></span>
+      <span id="market-status"></span>
+      <span id="generated"></span>
+    </div>
+
+    <div class="sample-banner" id="sample-banner" hidden>
+      <b>Sample edition</b>
+      <span>
+        Every price, headline and name below is invented, so you can see the layout
+        before the real sources are wired. Still on sample data:
+        <strong id="sample-sections"></strong>.
+      </span>
+    </div>
+
+    <div class="sample-banner" id="load-error" hidden>
+      <b>No data</b>
+      <span id="load-error-detail"></span>
+    </div>
+  </header>
+
+  <!-- ================================================================ tape -->
+  <div class="tape">
+    <h2 class="visually-hidden">Markets at a glance</h2>
+    <div class="tape__strip" id="tape-strip"></div>
+  </div>
+
+  <!-- ============================================================ controls -->
+  <div class="controls">
+    <div class="controls__group">
+      <span class="segmented" id="mode-switch" role="group" aria-label="Edition length">
+        <button type="button" data-mode="brief" aria-pressed="true">Brief</button>
+        <button type="button" data-mode="deep" aria-pressed="false">Deep</button>
+      </span>
+      <span class="panel__meta">Brief is the five-minute read. Deep adds the analysis.</span>
+    </div>
+
+    <div class="controls__group">
+      <input class="search" id="search" type="search" placeholder="Search stories" aria-label="Search stories">
+      <button class="icon-btn" id="tray-toggle" type="button" aria-pressed="false">
+        Saved <span class="num" id="tray-count">0</span>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" title="Switch light and dark">Theme</button>
+    </div>
+  </div>
+
+  <!-- ================================================================ body -->
+  <div class="grid">
+
+    <main class="column">
+
+      <section class="panel" id="stories">
+        <div class="panel__head">
+          <h2 class="panel__title">The Read</h2>
+          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
+        </div>
+        <div class="panel__body">
+          <div class="filters" id="filters" role="group" aria-label="Filter stories by topic"></div>
+          <div class="stories" id="stories-body"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="trends">
+        <div class="panel__head">
+          <h2 class="panel__title">Trends Worth Tracking</h2>
+          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
+        </div>
+        <div class="panel__body" id="trends-body"></div>
+      </section>
+
+      <section class="panel" id="challenge">
+        <div class="panel__head">
+          <h2 class="panel__title">The Challenge</h2>
+          <span class="panel__meta">Arguments against what you probably believe</span>
+        </div>
+        <div class="panel__body challenge-grid" id="challenge-body"></div>
+      </section>
+
+      <section class="panel" id="voices">
+        <div class="panel__head">
+          <h2 class="panel__title">Voices &amp; Ideas</h2>
+          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
+        </div>
+        <div class="panel__body" id="voices-body"></div>
+      </section>
+
+    </main>
+
+    <aside class="rail">
+
+      <section class="panel" id="portfolio">
+        <div class="panel__head">
+          <h2 class="panel__title">Your Positions</h2>
+          <span class="panel__meta" id="pf-asof"></span>
+        </div>
+        <div class="panel__body">
+          <div class="pf-summary">
+            <div>
+              <span class="eyebrow">Market value</span>
+              <div class="pf-summary__value num" id="pf-value"></div>
+            </div>
+            <div class="pf-summary__delta num" id="pf-delta"></div>
+          </div>
+          <div id="portfolio-body"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="watchlist">
+        <div class="panel__head">
+          <h2 class="panel__title">On Watch</h2>
+          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
+        </div>
+        <div class="panel__body" id="watchlist-body"></div>
+      </section>
+
+      <section class="panel" id="markets">
+        <div class="panel__head">
+          <h2 class="panel__title">Markets</h2>
+          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
+        </div>
+        <div class="panel__body" id="markets-body"></div>
+      </section>
+
+      <section class="panel" id="calendar">
+        <div class="panel__head">
+          <h2 class="panel__title">What's Coming</h2>
+          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
+        </div>
+        <div class="panel__body" id="calendar-body"></div>
+      </section>
+
+    </aside>
+  </div>
+
+  <!-- ============================================================ colophon -->
+  <footer class="colophon">
+    <p>
+      <strong>Sightline</strong> is built from <code>config/profile.json</code> and rebuilt by
+      <code>npm run build</code>. Nothing you mark, save or note leaves this browser.
+    </p>
+    <p>
+      Keyboard: <span class="kbd">j</span> <span class="kbd">k</span> move through stories,
+      <span class="kbd">x</span> marks one read, <span class="kbd">s</span> saves it.
+    </p>
+  </footer>
+</div>
+
+<!-- ============================================================= saved tray -->
+<div class="tray" id="tray" hidden role="region" aria-label="Saved items">
+  <div class="tray__head">
+    <h2 class="eyebrow">Saved for later</h2>
+    <button class="panel__toggle" id="tray-close" type="button">Close</button>
+  </div>
+  <div class="tray__list" id="tray-list"></div>
+</div>
+
+<noscript>
+  <div class="shell"><p class="sample-banner"><b>Script required</b>
+  <span>Sightline renders the brief from a JSON file in the browser, so it needs JavaScript on.</span></p></div>
+</noscript>
+
+<script type="module" src="assets/js/brief.js"></script>
+
+<!-- Keeps anything typed into the page from being lost when a new version publishes. -->
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+</body>
+</html>

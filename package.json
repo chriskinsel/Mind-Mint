@@ -1,0 +1,13 @@
+{
+  "name": "sightline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A live morning brief: markets, news, and ideas on one page.",
+  "scripts": {
+    "build": "node src/build.js",
+    "start": "node src/build.js && node src/serve.js",
+    "serve": "node src/serve.js"
+  },
+  "engines": { "node": ">=20" }
+}
