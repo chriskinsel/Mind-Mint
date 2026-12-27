@@ -81,6 +81,8 @@ Replace `sample.stories()`.
 
 ## Later, if it earns it
 
+See `docs/GOING-NATIVE.md` for the app-store question in full.
+
 - Push notification when a watchlist trigger fires
 - Email edition built from the same `brief.json`
 - A "how did I do" page scoring last month's Challenge questions
