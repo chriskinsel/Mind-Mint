@@ -205,11 +205,7 @@ function renderHoldings(holdings) {
     return row('q-row', {
       trigger: quoteTrigger(p),
       detail: [
-        p.returnPct !== null && h('div', { class: 'kv' },
-          h('span', {}, 'Your cost'), h('b', {}, price(p.costBasis)),
-          h('span', {}, 'Return'), h('b', { class: signClass(p.returnPct) }, `${p.returnPct > 0 ? '+' : ''}${p.returnPct}%`)
-        ),
-        p.note && h('p', { class: 'why why--signal' }, h('b', {}, 'Your thesis'), p.note),
+        p.note && h('p', { class: 'why why--signal' }, h('b', {}, 'Why it\'s here'), p.note),
         field
       ]
     });

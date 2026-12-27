@@ -37,18 +37,20 @@ public/data/brief.json ← The whole brief as one plain JSON file.
 public/index.html     ← Reads that file and renders it. No API calls, no keys.
 ```
 
-Three rules keep this simple enough to stay in your head:
+Four rules keep this simple enough to stay in your head:
 
 1. **The page never calls an API.** It reads one JSON file. That is why it
    loads instantly, why your API keys never reach a browser, and why you can
    read any past edition by opening an old `brief.json`.
-2. **Everything personal lives in `config/profile.json`.** To change what's in
-   the brief, edit JSON. You should almost never edit code to change content.
-3. **Everything you mark, save or note stays in your browser.** No account, no
-   database, nothing to leak.
-4. **No portfolio total.** The config holds no share counts, so nothing in
-   Sightline knows or shows what your holdings are worth. You see your tickers
-   and how they moved.
+2. **Nothing private ever goes in.** No calendar, no accounts, no finances, no
+   share counts, no cost basis. The published page is world-readable by
+   design, and Mind Mint is meant to be a link you can hand to anyone without
+   thinking about it. If a feature needs private data, it doesn't belong here.
+3. **What's in it lives in `config/profile.json`.** To change the brief, edit
+   JSON. You should almost never edit code to change content.
+4. **Everything you mark, save or note stays in your browser.** Those never
+   reach the server or the repo, so your notes stay yours even though the page
+   is public.
 
 ## What's real and what isn't
 

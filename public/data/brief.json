@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-27T22:30:58.608Z",
+    "generatedAt": "2026-12-27T22:46:43.445Z",
     "edition": "Sunday, December 27, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -947,9 +947,7 @@
         231.59,
         231.4
       ],
-      "note": "Core. Services margin is the thesis.",
-      "costBasis": 154.2,
-      "returnPct": 50.1
+      "note": "Core. Services margin is the thesis."
     },
     {
       "symbol": "MSFT",
@@ -979,9 +977,7 @@
         439.19,
         438.12
       ],
-      "note": "Azure + Copilot attach rate.",
-      "costBasis": 310,
-      "returnPct": 41.3
+      "note": "Azure + Copilot attach rate."
     },
     {
       "symbol": "BRK.B",
@@ -1011,9 +1007,7 @@
         471.27,
         471.05
       ],
-      "note": "Ballast. Watching the cash pile.",
-      "costBasis": 362.5,
-      "returnPct": 29.9
+      "note": "Ballast. Watching the cash pile."
     },
     {
       "symbol": "VTI",
@@ -1043,9 +1037,7 @@
         298.57,
         298.77
       ],
-      "note": "The boring engine.",
-      "costBasis": 241,
-      "returnPct": 24
+      "note": "The boring engine."
     },
     {
       "symbol": "O",
@@ -1075,9 +1067,7 @@
         54.32,
         54.18
       ],
-      "note": "REIT income. Rate-sensitive.",
-      "costBasis": 56.4,
-      "returnPct": -3.9
+      "note": "REIT income. Rate-sensitive."
     }
   ],
   "watchlist": [
@@ -1252,10 +1242,10 @@
     },
     {
       "date": "2026-12-27",
-      "type": "personal",
+      "type": "policy",
       "importance": "medium",
-      "label": "Four days left to harvest losses",
-      "detail": "Anything you want to realize against 2026 gains has to settle by the 31st."
+      "label": "Last week to realize 2026 gains and losses",
+      "detail": "US trades must settle by December 31 to count against this tax year."
     },
     {
       "date": "2026-12-28",

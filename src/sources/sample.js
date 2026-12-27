@@ -125,8 +125,7 @@ export function holdings(entries) {
       ...q,
       note: e.note || '',
       // Per-ticker return, if you told us what you paid. Never a portfolio total.
-      costBasis: e.costBasis ?? null,
-      returnPct: e.costBasis ? Number((((p.last - e.costBasis) / e.costBasis) * 100).toFixed(1)) : null
+      note: e.note ?? null
     };
   });
 }
@@ -156,7 +155,7 @@ export function happenings() {
   // Types drive the tag; importance drives the dot.
   return [
     { date: '2026-12-27', type: 'market',   importance: 'low',    label: 'Markets closed — Sunday', detail: 'Futures reopen at 6pm ET.' },
-    { date: '2026-12-27', type: 'personal', importance: 'medium', label: 'Four days left to harvest losses', detail: 'Anything you want to realize against 2026 gains has to settle by the 31st.' },
+    { date: '2026-12-27', type: 'policy', importance: 'medium', label: 'Last week to realize 2026 gains and losses', detail: 'US trades must settle by December 31 to count against this tax year.' },
 
     { date: '2026-12-28', type: 'econ',     importance: 'low',    label: 'Dallas Fed manufacturing', detail: 'Regional survey. A temperature check, not a mover.' },
     { date: '2026-12-28', type: 'market',   importance: 'low',    label: 'Thin holiday liquidity', detail: 'Low volume exaggerates moves all week. Discount what you see.' },
