@@ -23,7 +23,8 @@ page fetches `data/brief.json`, and browsers block that over `file://`.
 ## How it fits together
 
 ```
-config/profile.json   ← YOU edit this. Holdings, watchlist, feeds, topics.
+config/profile.json   ← YOU edit this. Holdings, watchlist, feeds, topics, city.
+config/library.json   ← YOU edit this. Quotes and Big Ideas you want to keep.
         │
         ▼
 src/build.js          ← Runs on a schedule. Calls the sources, writes one file.
@@ -61,6 +62,11 @@ Anything still `false` is filled from `src/sources/sample.js` with invented
 data, and the page shows a loud banner saying so. Flip one to `true` when its
 real source lands.
 
+**Two sections are already real:** the closing quote and the Big Ideas. They
+come from `config/library.json`, a list you curate rather than an API you
+call, so there is nothing to wire. The build rotates through them by date —
+the same one all day, a different one tomorrow. Add your own and delete mine.
+
 ## Scripts
 
 | Command | What it does |
@@ -83,3 +89,5 @@ everything, and clicking an individual row overrides either.
 
 **What's Happening** switches between today, the next week and the next five
 weeks, with the exact date range always shown under the tabs.
+
+Click the weather in the masthead to drop down the week ahead.

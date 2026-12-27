@@ -294,6 +294,25 @@ export function voices() {
   ];
 }
 
+export function weather(location) {
+  return {
+    location: location || 'Your city',
+    now: { temp: 38, feelsLike: 33, condition: 'Partly cloudy', icon: 'partly' },
+    today: {
+      high: 47, low: 31, precipChance: 10,
+      sunrise: '6:52a', sunset: '4:38p',
+      summary: 'Cold start, mild by mid-afternoon. Wind out of the southwest. No rain until Tuesday.'
+    },
+    days: [
+      { date: '2026-12-28', high: 51, low: 36, condition: 'Cloudy',       icon: 'cloudy', precipChance: 20 },
+      { date: '2026-12-29', high: 44, low: 38, condition: 'Rain',         icon: 'rain',   precipChance: 80 },
+      { date: '2026-12-30', high: 39, low: 27, condition: 'Clearing',     icon: 'clear',  precipChance: 10 },
+      { date: '2026-12-31', high: 42, low: 26, condition: 'Sunny',        icon: 'clear',  precipChance: 0 },
+      { date: '2027-01-01', high: 36, low: 24, condition: 'Snow showers', icon: 'snow',   precipChance: 60 }
+    ]
+  };
+}
+
 export function challenge() {
   return {
     steelman: {

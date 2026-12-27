@@ -22,6 +22,7 @@ client-side poll for quotes only and leave the rest of the architecture alone.
 
 ```
 meta       edition label, generated time, brand, which sections are still sample
+weather    now, today (high/low/summary/sun), days[] for the week ahead
 markets    status, tape[], groups[] (indices, rates, commodities, fx)
 holdings   tickers you own, with an optional per-ticker return
 watchlist  tickers with thesis and trigger
@@ -30,6 +31,8 @@ trends     title, summary, whyItMatters, series{label, unit, points[]}
 stories    headline, topic, source, summary, whyItMatters, weight
 voices     posts, essays and podcast episodes
 challenge  steelman, twoTakes, learn, number
+bigIdeas   two a day, rotated out of config/library.json
+quote      one a day, rotated out of config/library.json
 ```
 
 Every quote-shaped object is `{ symbol, name, last, change, changePct, spark[] }`,

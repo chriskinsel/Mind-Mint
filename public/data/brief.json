@@ -1,19 +1,21 @@
 {
   "meta": {
-    "generatedAt": "2026-12-27T21:39:36.961Z",
+    "generatedAt": "2026-12-27T21:47:53.379Z",
     "edition": "Sunday, December 27, 2026",
     "brand": {
       "name": "Mind Mint",
       "tagline": "Something sharp, first thing",
       "reader": "Chris",
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "location": "Nashville, TN"
     },
     "dataMode": "sample",
     "sampleSections": [
       "quotes",
       "news",
       "happenings",
-      "voices"
+      "voices",
+      "weather"
     ],
     "today": "2026-12-27",
     "topics": [
@@ -55,6 +57,65 @@
       "showChallenge": true,
       "weekendEdition": true
     }
+  },
+  "weather": {
+    "location": "Nashville, TN",
+    "now": {
+      "temp": 38,
+      "feelsLike": 33,
+      "condition": "Partly cloudy",
+      "icon": "partly"
+    },
+    "today": {
+      "high": 47,
+      "low": 31,
+      "precipChance": 10,
+      "sunrise": "6:52a",
+      "sunset": "4:38p",
+      "summary": "Cold start, mild by mid-afternoon. Wind out of the southwest. No rain until Tuesday."
+    },
+    "days": [
+      {
+        "date": "2026-12-28",
+        "high": 51,
+        "low": 36,
+        "condition": "Cloudy",
+        "icon": "cloudy",
+        "precipChance": 20
+      },
+      {
+        "date": "2026-12-29",
+        "high": 44,
+        "low": 38,
+        "condition": "Rain",
+        "icon": "rain",
+        "precipChance": 80
+      },
+      {
+        "date": "2026-12-30",
+        "high": 39,
+        "low": 27,
+        "condition": "Clearing",
+        "icon": "clear",
+        "precipChance": 10
+      },
+      {
+        "date": "2026-12-31",
+        "high": 42,
+        "low": 26,
+        "condition": "Sunny",
+        "icon": "clear",
+        "precipChance": 0
+      },
+      {
+        "date": "2027-01-01",
+        "high": 36,
+        "low": 24,
+        "condition": "Snow showers",
+        "icon": "snow",
+        "precipChance": 60
+      }
+    ]
   },
   "markets": {
     "status": "closed",
@@ -1634,5 +1695,28 @@
       "label": "Existing-home sales, annualized",
       "context": "Near the lowest since 1995, with a population about 25% larger. The market is not cheap or expensive. It is closed."
     }
-  }
+  },
+  "quote": {
+    "text": "Survival is the only road to riches.",
+    "author": "Peter Bernstein",
+    "source": ""
+  },
+  "bigIdeas": [
+    {
+      "id": "convexity",
+      "title": "Convexity",
+      "claim": "Prefer bets where you know the worst case and don't know the best.",
+      "explain": "A convex position loses a little when wrong and gains a lot when right. The asymmetry matters more than the probability: you can be wrong most of the time and still come out well ahead. Its opposite — collecting small steady gains while carrying an unbounded loss — feels safe right up until the day it isn't.",
+      "origin": "Nassim Taleb, Antifragile",
+      "soWhat": "Audit each holding for which shape it has. Anything that pays you reliably and could lose everything at once deserves far more scrutiny than its track record suggests."
+    },
+    {
+      "id": "base-rates",
+      "title": "Base rates",
+      "claim": "Start with what usually happens, then adjust. Not the other way round.",
+      "explain": "Asked whether a company will grow 30% a year for a decade, most people reason from the story — the product, the founder, the market. The better starting point is the historical record: of all companies that have ever tried, what share managed it? That number is small, and it should anchor the estimate before any detail about this particular company moves it.",
+      "origin": "Kahneman and Tversky; applied to markets by Michael Mauboussin",
+      "soWhat": "For any forecast you're relying on, find the base rate first. The gap between the base rate and your estimate is the size of the bet you're actually making on this case being special."
+    }
+  ]
 }

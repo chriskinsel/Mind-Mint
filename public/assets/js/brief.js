@@ -5,6 +5,7 @@
 
 import { store } from './store.js';
 import { sparkline, trendChart } from './sparkline.js';
+import { weatherIcon } from './icons.js';
 
 const $  = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -90,6 +91,79 @@ function renderMasthead(meta) {
     $('#sample-banner').hidden = false;
     $('#sample-sections').textContent = meta.sampleSections.join(', ');
   }
+}
+
+/* ---- weather -------------------------------------------------------- */
+
+function renderWeather(wx) {
+  if (!wx) return;
+  const detail = $('#weather-detail');
+
+  const chip = h('button', {
+    class: 'wx-chip', type: 'button',
+    'aria-expanded': 'false', 'aria-controls': 'weather-detail',
+    title: 'Show the week'
+  },
+    weatherIcon(wx.now.icon, 17),
+    h('span', { class: 'wx-chip__temp' }, `${wx.now.temp}\u00B0`),
+    h('span', {}, wx.now.condition),
+    h('span', { class: 'wx-chip__hilo' }, `${wx.today.high}/${wx.today.low}`)
+  );
+
+  chip.addEventListener('click', () => {
+    const open = detail.hidden;
+    detail.hidden = !open;
+    chip.setAttribute('aria-expanded', String(open));
+  });
+
+  $('#weather-slot').replaceChildren(chip);
+
+  detail.replaceChildren(
+    h('p', { class: 'wx-summary' },
+      h('b', {}, `${wx.location}. `),
+      wx.today.summary,
+      ` Feels like ${wx.now.feelsLike}\u00B0. Sunrise ${wx.today.sunrise}, sunset ${wx.today.sunset}.`
+    ),
+    h('div', { class: 'wx-days' }, ...wx.days.map((d) =>
+      h('div', { class: 'wx-day' },
+        h('span', { class: 'wx-day__name' }, fmtDay(d.date, { weekday: 'short' })),
+        weatherIcon(d.icon, 22),
+        h('span', { class: 'wx-day__temps' }, h('b', {}, `${d.high}\u00B0`), ' ', h('span', {}, `${d.low}\u00B0`)),
+        h('span', { class: 'wx-day__pop' }, d.precipChance >= 20 ? `${d.precipChance}%` : '')
+      )
+    ))
+  );
+}
+
+/* ---- big ideas and the last word ------------------------------------ */
+
+function renderBigIdeas(ideas) {
+  if (!ideas || !ideas.length) { $('#bigideas').hidden = true; return; }
+
+  $('#bigideas-body').replaceChildren(...ideas.map((idea, i) =>
+    h('article', { class: 'idea' },
+      h('span', { class: 'idea__num' }, String(i + 1).padStart(2, '0')),
+      h('div', { class: 'idea__body' },
+        h('span', { class: 'idea__title' }, idea.title),
+        h('p', { class: 'idea__claim' }, idea.claim),
+        h('p', { class: 'idea__explain' }, idea.explain),
+        h('p', { class: 'why why--signal' }, h('b', {}, 'What to do with it'), idea.soWhat),
+        idea.origin && h('p', { class: 'idea__origin' }, idea.origin)
+      )
+    )
+  ));
+}
+
+function renderQuote(q) {
+  if (!q) { $('#last-word').hidden = true; return; }
+  $('#last-word').replaceChildren(
+    h('span', { class: 'eyebrow' }, 'The last word'),
+    h('blockquote', { class: 'last-word__quote' }, `\u201C${q.text}\u201D`),
+    h('p', { class: 'last-word__attr' },
+      h('b', {}, q.author),
+      q.source && h('span', {}, ` \u00B7 ${q.source}`)
+    )
+  );
 }
 
 /* ---- tickers -------------------------------------------------------- */
@@ -495,6 +569,7 @@ async function boot() {
   todayYmd = brief.meta.today;
 
   renderMasthead(brief.meta);
+  renderWeather(brief.weather);
   renderMarkets(brief.markets);
   renderHoldings(brief.holdings);
   renderWatchlist(brief.watchlist);
@@ -502,7 +577,9 @@ async function boot() {
   renderStories(brief.stories, brief.meta.topics);
   renderTrends(brief.trends);
   renderVoices(brief.voices);
+  renderBigIdeas(brief.bigIdeas);
   renderChallenge(brief.challenge);
+  renderQuote(brief.quote);
   renderTray();
   wireControls();
 }

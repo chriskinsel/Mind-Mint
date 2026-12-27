@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mind Mint</title>
-<meta name="claude:search" content="Mind Mint is a personal morning brief built to be read at a glance: one scannable line per item, with the detail opening in place only when you click it. It holds a ticker tape, your holdings and watchlist with sparklines, a what-is-happening panel switchable between today, this week and this month, charted trends, headlines filtered by topic, essays and podcasts, and a daily Challenge with a steelman argument, two opposing takes and one term to learn. It looks like a newspaper front page keeping a trading terminal's numbers.">
+<meta name="claude:search" content="Mind Mint is a personal morning brief built to be read at a glance: one scannable line per item, with the detail opening in place only when you click it. It holds today's weather and the week ahead, a ticker tape, your holdings and watchlist with sparklines, a what-is-happening panel switchable between today, this week and this month, charted trends, headlines filtered by topic, two Big Ideas a day, a Challenge section that argues against you, and a closing quote. It looks like a newspaper front page keeping a trading terminal's numbers.">
 <meta name="description" content="A personal morning brief: markets, news, and ideas on one page.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,10 @@
       <span><strong id="greeting">Good morning</strong></span>
       <span id="edition"></span>
       <span id="market-status"></span>
+      <span id="weather-slot"></span>
     </div>
+
+    <div class="wx-detail" id="weather-detail" hidden></div>
 
     <div class="sample-banner" id="sample-banner" hidden>
       <b>Sample edition</b>
@@ -110,6 +113,14 @@
         <div class="panel__body" id="trends-body"></div>
       </section>
 
+      <section class="panel" id="bigideas">
+        <div class="panel__head">
+          <h2 class="panel__title">Big Ideas</h2>
+          <span class="panel__meta">Two a day, from your library</span>
+        </div>
+        <div class="panel__body" id="bigideas-body"></div>
+      </section>
+
       <section class="panel" id="challenge">
         <div class="panel__head">
           <h2 class="panel__title">The Challenge</h2>
@@ -158,6 +169,8 @@
   </div>
 
   <!-- ============================================================ colophon -->
+  <section class="last-word" id="last-word"></section>
+
   <footer class="colophon">
     <span>Built from <code>config/profile.json</code>. Nothing you mark or note leaves this browser.</span>
     <span><span class="kbd">j</span> <span class="kbd">k</span> move · <span class="kbd">x</span> read · <span class="kbd">s</span> save</span>

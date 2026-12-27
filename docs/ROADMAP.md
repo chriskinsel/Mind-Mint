@@ -12,6 +12,8 @@ half-wired.
       light and dark
 - [x] Every section as a scannable row with detail that opens in place
 - [x] What's Happening across today / week / month
+- [x] Weather in the masthead, with the week on click
+- [x] Big Ideas and a closing quote, both real from config/library.json
 - [x] Sample edition so the layout is visible before any source is real
 - [x] Pick the name
 - [ ] Put it on GitHub and deploy to GitHub Pages
@@ -28,6 +30,10 @@ Replace `sample.markets()`, `sample.holdings()` and `sample.watchlist()`.
       **Finnhub** (free key, 60/min), **Polygon** (paid, best).
 - [ ] `src/sources/rates.js` — FRED for yields and mortgage rates. Free key,
       no rate limit worth worrying about.
+- [ ] `src/sources/weather.js` — **Open-Meteo**. Free, no key, no sign-up, no
+      attribution required. Takes a latitude and longitude, returns current
+      conditions and a daily forecast. This is the easiest real source in the
+      whole project; do it first to prove the pipeline end to end.
 - [ ] Cache responses in `.cache/` so a rebuild during development doesn't
       burn the daily quota.
 - [ ] Flip `WIRED.quotes = true`.

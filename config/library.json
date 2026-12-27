@@ -1,0 +1,86 @@
+{
+  "_comment": "Your library. Unlike the market and news sections, nothing here comes from an API — it's a list you curate, so it's real from the first day. The build rotates through it by date, so you get a different one each morning and the same one all day.",
+
+  "_attribution_note": "Quote attributions drift badly on the internet. These are ones I could source with reasonable confidence, with the work named where I know it. Delete any you can't stand behind, and add your own.",
+
+  "quotes": [
+    { "text": "The investor's chief problem — and even his worst enemy — is likely to be himself.",
+      "author": "Benjamin Graham", "source": "The Intelligent Investor" },
+
+    { "text": "It is remarkable how much long-term advantage people like us have gotten by trying to be consistently not stupid, instead of trying to be very intelligent.",
+      "author": "Charlie Munger", "source": "" },
+
+    { "text": "In the business world, the rearview mirror is always clearer than the windshield.",
+      "author": "Warren Buffett", "source": "Shareholder letter" },
+
+    { "text": "The first principle is that you must not fool yourself — and you are the easiest person to fool.",
+      "author": "Richard Feynman", "source": "Caltech commencement, 1974" },
+
+    { "text": "Nothing in life is as important as you think it is while you are thinking about it.",
+      "author": "Daniel Kahneman", "source": "Thinking, Fast and Slow" },
+
+    { "text": "We suffer more often in imagination than in reality.",
+      "author": "Seneca", "source": "Letters from a Stoic" },
+
+    { "text": "Survival is the only road to riches.",
+      "author": "Peter Bernstein", "source": "" },
+
+    { "text": "You can't predict. You can prepare.",
+      "author": "Howard Marks", "source": "Memo title, 2001" },
+
+    { "text": "If you are distressed by anything external, the pain is not due to the thing itself, but to your own estimate of it.",
+      "author": "Marcus Aurelius", "source": "Meditations (Long translation)" },
+
+    { "text": "Experience is what you got when you didn't get what you wanted.",
+      "author": "Howard Marks", "source": "" },
+
+    { "text": "It is not the strongest of the species that survives, but the one most responsive to change.",
+      "author": "Leon Megginson", "source": "Paraphrasing Darwin, 1963 — often misattributed to Darwin himself" },
+
+    { "text": "Far more money has been lost by investors preparing for corrections, or trying to anticipate corrections, than has been lost in corrections themselves.",
+      "author": "Peter Lynch", "source": "" }
+  ],
+
+  "bigIdeas": [
+    {
+      "id": "second-order",
+      "title": "Second-order thinking",
+      "claim": "Being right isn't enough. You have to be right about something the crowd has wrong.",
+      "explain": "First-order thinking says: this is a good company, so I'll buy it. Second-order thinking asks: everyone already knows it's a good company, so what is in the price, and what would have to be true for it to be mispriced anyway? If your view and the consensus are the same, you can be completely correct and still make nothing.",
+      "origin": "Howard Marks, The Most Important Thing",
+      "soWhat": "Before you act on a thesis, write down what the market believes instead. If you can't state the other side, you don't have a position — you have an opinion everyone shares."
+    },
+    {
+      "id": "reflexivity",
+      "title": "Reflexivity",
+      "claim": "Prices don't just reflect fundamentals. They change them.",
+      "explain": "A rising stock price lets a company raise cheap capital, hire better people and buy competitors — which genuinely improves the fundamentals that justified the price. It runs in reverse too: a falling price raises borrowing costs and drives away customers. The feedback loop means there is no fixed 'true value' sitting underneath, waiting to be discovered.",
+      "origin": "George Soros, The Alchemy of Finance",
+      "soWhat": "In any business that depends on continuous access to capital — banks, REITs, high-growth tech, anything leveraged — the price is part of the fundamentals. Treat a sustained decline as information, not just noise."
+    },
+    {
+      "id": "time-horizon",
+      "title": "Time-horizon arbitrage",
+      "claim": "Your only durable edge over professionals is that nobody can fire you.",
+      "explain": "A fund manager with a bad year loses clients, so they can't hold a position through two years of being wrong even when they're right. You can. That structural impatience is a real, persistent inefficiency, and it is almost the only one available to an individual. Every other edge — information, speed, modelling — belongs to people with more of it than you.",
+      "origin": "Widely discussed; the clearest versions come from Ben Inker at GMO and from Marks's work on cycles",
+      "soWhat": "Stop competing where you lose. You will not out-trade a hedge fund on a quarter. You can out-wait one on a decade. Build the portfolio that lets you actually do that, which mostly means not needing the money."
+    },
+    {
+      "id": "convexity",
+      "title": "Convexity",
+      "claim": "Prefer bets where you know the worst case and don't know the best.",
+      "explain": "A convex position loses a little when wrong and gains a lot when right. The asymmetry matters more than the probability: you can be wrong most of the time and still come out well ahead. Its opposite — collecting small steady gains while carrying an unbounded loss — feels safe right up until the day it isn't.",
+      "origin": "Nassim Taleb, Antifragile",
+      "soWhat": "Audit each holding for which shape it has. Anything that pays you reliably and could lose everything at once deserves far more scrutiny than its track record suggests."
+    },
+    {
+      "id": "base-rates",
+      "title": "Base rates",
+      "claim": "Start with what usually happens, then adjust. Not the other way round.",
+      "explain": "Asked whether a company will grow 30% a year for a decade, most people reason from the story — the product, the founder, the market. The better starting point is the historical record: of all companies that have ever tried, what share managed it? That number is small, and it should anchor the estimate before any detail about this particular company moves it.",
+      "origin": "Kahneman and Tversky; applied to markets by Michael Mauboussin",
+      "soWhat": "For any forecast you're relying on, find the base rate first. The gap between the base rate and your estimate is the size of the bet you're actually making on this case being special."
+    }
+  ]
+}
