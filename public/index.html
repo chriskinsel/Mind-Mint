@@ -8,8 +8,8 @@
 <meta name="description" content="A personal morning brief: markets, news, and ideas on one page.">
 
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f1f1ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081B30" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/brief.css">
 </head>
 
@@ -31,12 +31,16 @@
 
   <!-- ============================================================ masthead -->
   <header class="masthead">
-    <h1 class="masthead__name" id="brand-name">Mind Mint</h1>
+    <div class="masthead__brand">
+      <svg class="masthead__mark" viewBox="0 0 192 154" fill="currentColor" aria-hidden="true"><polygon points="0,0 7,0 96,69 185,0 192,0 192,154 173,154 173,34 96,92 19,34 19,154 0,154"/><polygon points="34,65 96,111 155,65 158,65 158,154 139,154 139,103 96,136 53,103 53,154 34,154"/></svg>
+      <span class="masthead__word" id="brand-name">Mind Mint</span>
+    </div>
+
+    <p class="masthead__date" id="edition"></p>
+    <h1 class="masthead__hero" id="greeting">Good morning</h1>
     <p class="masthead__tagline" id="brand-tagline"></p>
 
     <div class="masthead__rule">
-      <span><strong id="greeting">Good morning</strong></span>
-      <span id="edition"></span>
       <span id="market-status"></span>
       <span id="weather-slot"></span>
     </div>

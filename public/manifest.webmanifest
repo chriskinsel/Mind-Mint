@@ -1,13 +1,13 @@
 {
   "name": "Mind Mint",
   "short_name": "Mind Mint",
-  "description": "Something sharp, first thing. Markets, news and ideas on one page.",
+  "description": "Refresh your mind. Markets, news and ideas on one page.",
   "start_url": "./",
   "scope": "./",
   "id": "mind-mint",
   "display": "standalone",
-  "background_color": "#f1f1ec",
-  "theme_color": "#f1f1ec",
+  "background_color": "#081B30",
+  "theme_color": "#F7F9FC",
   "categories": ["news", "finance", "productivity"],
   "icons": [
     { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
