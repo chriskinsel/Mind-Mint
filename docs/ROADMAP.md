@@ -6,17 +6,19 @@ half-wired.
 ## Week 1 — The shell (done)
 
 - [x] Project structure, build pipeline, dev server
-- [x] Full page design: tape, portfolio, watchlist, markets, calendar, trends,
+- [x] Full page design: tape, holdings, watchlist, markets, happenings, trends,
       stories, voices, challenge
-- [x] Brief/Deep, topic filters, mark-read, saved tray, notes, keyboard nav,
+- [x] Glance/Expand, topic filters, mark-read, saved tray, notes, keyboard nav,
       light and dark
+- [x] Every section as a scannable row with detail that opens in place
+- [x] What's Happening across today / week / month
 - [x] Sample edition so the layout is visible before any source is real
 - [ ] Pick the final name
 - [ ] Put it on GitHub and deploy to GitHub Pages
 
 ## Week 2 — Real market data
 
-Replace `sample.markets()`, `sample.portfolio()` and `sample.watchlist()`.
+Replace `sample.markets()`, `sample.holdings()` and `sample.watchlist()`.
 
 - [ ] `src/sources/quotes.js` — quotes and daily history for every symbol in
       `config/profile.json`
@@ -45,10 +47,10 @@ Replace `sample.stories()`.
       it at build time from the story text, then keep a human veto.
 - [ ] Flip `WIRED.news = true`.
 
-## Week 4 — The calendar and the challenge
+## Week 4 — Happenings and the challenge
 
-- [ ] `src/sources/calendar.js` — earnings dates for your symbols, the econ
-      release schedule, FOMC dates
+- [ ] `src/sources/happenings.js` — earnings dates for your symbols, the econ
+      release schedule, FOMC dates, market holidays
 - [ ] Generate The Challenge from the day's stories and your positions rather
       than hand-writing it
 - [ ] Term-of-the-day rotation that doesn't repeat for a year

@@ -45,13 +45,16 @@ Three rules keep this simple enough to stay in your head:
    the brief, edit JSON. You should almost never edit code to change content.
 3. **Everything you mark, save or note stays in your browser.** No account, no
    database, nothing to leak.
+4. **No portfolio total.** The config holds no share counts, so nothing in
+   Sightline knows or shows what your holdings are worth. You see your tickers
+   and how they moved.
 
 ## What's real and what isn't
 
 `src/build.js` has a `WIRED` map at the top:
 
 ```js
-const WIRED = { quotes: false, news: false, calendar: false, voices: false };
+const WIRED = { quotes: false, news: false, happenings: false, voices: false };
 ```
 
 Anything still `false` is filled from `src/sources/sample.js` with invented
@@ -74,5 +77,9 @@ real source lands.
 | `x` | Mark read |
 | `s` | Save to the tray |
 
-**Brief** is the five-minute read. **Deep** adds every summary and every
-"why it matters".
+The page is built to be glanced at. Every item is one line; click any line to
+open its detail in place. **Glance** closes everything, **Expand** opens
+everything, and clicking an individual row overrides either.
+
+**What's Happening** switches between today, the next week and the next five
+weeks, with the exact date range always shown under the tabs.

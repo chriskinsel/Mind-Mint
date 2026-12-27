@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sightline</title>
-<meta name="claude:search" content="Sightline is a personal morning brief on one webpage: a live ticker tape, a portfolio and watchlist with sparklines, an economic and earnings calendar, charted trends, news sorted by topic, essays and podcasts from favourite thinkers, and a daily Challenge section with a steelman argument, two opposing takes and one term to learn. Readers switch between a brief and a deep edition, filter news by topic, mark stories read, and star items into a saved tray. It looks like a newspaper front page keeping a trading terminal's numbers.">
+<meta name="claude:search" content="Sightline is a personal morning brief built to be read at a glance: one scannable line per item, with the detail opening in place only when you click it. It holds a ticker tape, your holdings and watchlist with sparklines, a what-is-happening panel switchable between today, this week and this month, charted trends, headlines filtered by topic, essays and podcasts, and a daily Challenge with a steelman argument, two opposing takes and one term to learn. It looks like a newspaper front page keeping a trading terminal's numbers.">
 <meta name="description" content="A personal morning brief: markets, news, and ideas on one page.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,6 @@
       <span><strong id="greeting">Good morning</strong></span>
       <span id="edition"></span>
       <span id="market-status"></span>
-      <span id="generated"></span>
     </div>
 
     <div class="sample-banner" id="sample-banner" hidden>
@@ -55,11 +54,11 @@
   <!-- ============================================================ controls -->
   <div class="controls">
     <div class="controls__group">
-      <span class="segmented" id="mode-switch" role="group" aria-label="Edition length">
-        <button type="button" data-mode="brief" aria-pressed="true">Brief</button>
-        <button type="button" data-mode="deep" aria-pressed="false">Deep</button>
+      <span class="segmented" id="mode-switch" role="group" aria-label="How much to show">
+        <button type="button" data-mode="brief" aria-pressed="true" title="Headlines only">Glance</button>
+        <button type="button" data-mode="deep" aria-pressed="false" title="Open every row">Expand</button>
       </span>
-      <span class="panel__meta">Brief is the five-minute read. Deep adds the analysis.</span>
+      <span class="panel__meta">Click any line to open it</span>
     </div>
 
     <div class="controls__group">
@@ -76,6 +75,22 @@
 
     <main class="column">
 
+      <section class="panel" id="happenings">
+        <div class="panel__head">
+          <h2 class="panel__title">What's Happening</h2>
+          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
+        </div>
+        <div class="panel__body">
+          <div class="tabs" id="tabs" role="tablist" aria-label="How far ahead to look">
+            <button role="tab" type="button" id="tab-today" data-scope="today" aria-selected="true">Today <span class="tabs__count"></span></button>
+            <button role="tab" type="button" id="tab-week"  data-scope="week"  aria-selected="false">Week <span class="tabs__count"></span></button>
+            <button role="tab" type="button" id="tab-month" data-scope="month" aria-selected="false">Month <span class="tabs__count"></span></button>
+          </div>
+          <p class="scope-range" id="scope-range"></p>
+          <div id="happenings-body"></div>
+        </div>
+      </section>
+
       <section class="panel" id="stories">
         <div class="panel__head">
           <h2 class="panel__title">The Read</h2>
@@ -89,7 +104,7 @@
 
       <section class="panel" id="trends">
         <div class="panel__head">
-          <h2 class="panel__title">Trends Worth Tracking</h2>
+          <h2 class="panel__title">Trends</h2>
           <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
         </div>
         <div class="panel__body" id="trends-body"></div>
@@ -98,14 +113,14 @@
       <section class="panel" id="challenge">
         <div class="panel__head">
           <h2 class="panel__title">The Challenge</h2>
-          <span class="panel__meta">Arguments against what you probably believe</span>
+          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
         </div>
         <div class="panel__body challenge-grid" id="challenge-body"></div>
       </section>
 
       <section class="panel" id="voices">
         <div class="panel__head">
-          <h2 class="panel__title">Voices &amp; Ideas</h2>
+          <h2 class="panel__title">Voices</h2>
           <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
         </div>
         <div class="panel__body" id="voices-body"></div>
@@ -115,21 +130,12 @@
 
     <aside class="rail">
 
-      <section class="panel" id="portfolio">
+      <section class="panel" id="holdings">
         <div class="panel__head">
-          <h2 class="panel__title">Your Positions</h2>
-          <span class="panel__meta" id="pf-asof"></span>
+          <h2 class="panel__title">Your Tickers</h2>
+          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
         </div>
-        <div class="panel__body">
-          <div class="pf-summary">
-            <div>
-              <span class="eyebrow">Market value</span>
-              <div class="pf-summary__value num" id="pf-value"></div>
-            </div>
-            <div class="pf-summary__delta num" id="pf-delta"></div>
-          </div>
-          <div id="portfolio-body"></div>
-        </div>
+        <div class="panel__body" id="holdings-body"></div>
       </section>
 
       <section class="panel" id="watchlist">
@@ -148,27 +154,13 @@
         <div class="panel__body" id="markets-body"></div>
       </section>
 
-      <section class="panel" id="calendar">
-        <div class="panel__head">
-          <h2 class="panel__title">What's Coming</h2>
-          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
-        </div>
-        <div class="panel__body" id="calendar-body"></div>
-      </section>
-
     </aside>
   </div>
 
   <!-- ============================================================ colophon -->
   <footer class="colophon">
-    <p>
-      <strong>Sightline</strong> is built from <code>config/profile.json</code> and rebuilt by
-      <code>npm run build</code>. Nothing you mark, save or note leaves this browser.
-    </p>
-    <p>
-      Keyboard: <span class="kbd">j</span> <span class="kbd">k</span> move through stories,
-      <span class="kbd">x</span> marks one read, <span class="kbd">s</span> saves it.
-    </p>
+    <span>Built from <code>config/profile.json</code>. Nothing you mark or note leaves this browser.</span>
+    <span><span class="kbd">j</span> <span class="kbd">k</span> move · <span class="kbd">x</span> read · <span class="kbd">s</span> save</span>
   </footer>
 </div>
 

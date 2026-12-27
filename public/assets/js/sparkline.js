@@ -30,12 +30,9 @@ export function sparkline(points, direction) {
   const xy = scale(points, W, H);
   const line = xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
 
+  // No area fill here: at 48 pixels wide a filled shape reads as a blob
+  // rather than a direction. The trend charts below are wide enough for one.
   svg.append(
-    el('polygon', {
-      points: `0,${H} ${line} ${W},${H}`,
-      fill: stroke,
-      'fill-opacity': '0.12'
-    }),
     el('polyline', {
       points: line, fill: 'none', stroke,
       'stroke-width': '1.25',

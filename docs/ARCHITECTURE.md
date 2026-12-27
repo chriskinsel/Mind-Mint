@@ -23,9 +23,9 @@ client-side poll for quotes only and leave the rest of the architecture alone.
 ```
 meta       edition label, generated time, brand, which sections are still sample
 markets    status, tape[], groups[] (indices, rates, commodities, fx)
-portfolio  totalValue, dayChange, positions[]
-watchlist  entries with thesis and trigger
-calendar   dated events with importance
+holdings   tickers you own, with an optional per-ticker return
+watchlist  tickers with thesis and trigger
+happenings dated events with type and importance, a month out
 trends     title, summary, whyItMatters, series{label, unit, points[]}
 stories    headline, topic, source, summary, whyItMatters, weight
 voices     posts, essays and podcast episodes
@@ -34,6 +34,18 @@ challenge  steelman, twoTakes, learn, number
 
 Every quote-shaped object is `{ symbol, name, last, change, changePct, spark[] }`,
 so one render function draws them all.
+
+Sightline never computes what your holdings are worth. There are no share
+counts in the config and no portfolio total anywhere in the data. You get the
+tickers you own and how they moved; what that adds up to is your business, and
+keeping it out means the page is safe to leave open on a screen.
+
+## The row
+
+Every section below the masthead renders the same component: a single
+scannable line, with detail that opens in place. `row()` in
+`public/assets/js/brief.js` builds all of them. Glance mode closes every row;
+Expand opens every row the reader hasn't explicitly closed.
 
 ## Adding a source
 

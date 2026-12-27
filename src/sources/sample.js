@@ -18,16 +18,21 @@ function seeded(seed) {
   };
 }
 
-// A 30-point random walk ending at `last`, drifting by `pct` overall.
+// A 20-point random walk ending at `last`, drifting by `pct` overall.
+// Low noise on purpose: at 54 pixels wide, a jagged line reads as static.
 function walk(last, pct, seed) {
   const rand = seeded(seed);
   const start = last / (1 + pct / 100);
   const points = [];
-  for (let i = 0; i < 30; i++) {
-    const t = i / 29;
+  // Scale the wobble to the size of the day's move, with a small floor,
+  // so a 0.1% day doesn't render as a seismograph.
+  const wobble = Math.max(Math.abs(last - start) * 0.5, Math.abs(last) * 0.0009);
+  let drift = 0;
+  for (let i = 0; i < 20; i++) {
+    const t = i / 19;
     const trend = start + (last - start) * t;
-    const noise = (rand() - 0.5) * Math.abs(last) * 0.012;
-    points.push(Number((trend + noise).toFixed(2)));
+    drift = drift * 0.72 + (rand() - 0.5) * wobble;
+    points.push(Number((trend + drift).toFixed(2)));
   }
   points[points.length - 1] = last;
   return points;
@@ -104,46 +109,26 @@ export function markets() {
   };
 }
 
-export function portfolio(holdings) {
+export function holdings(entries) {
   const priced = {
-    'AAPL':  { name: 'Apple',             last: 231.40, changePct: 0.52, seed: 301 },
-    'MSFT':  { name: 'Microsoft',         last: 438.12, changePct: 0.91, seed: 302 },
-    'BRK.B': { name: 'Berkshire Hathaway',last: 471.05, changePct: -0.18, seed: 303 },
-    'VTI':   { name: 'Vanguard Total Mkt',last: 298.77, changePct: 0.34, seed: 304 },
-    'O':     { name: 'Realty Income',     last:  54.18, changePct: -1.42, seed: 305 }
+    'AAPL':  { name: 'Apple',              last: 231.40, changePct: 0.52, seed: 301 },
+    'MSFT':  { name: 'Microsoft',          last: 438.12, changePct: 0.91, seed: 302 },
+    'BRK.B': { name: 'Berkshire Hathaway', last: 471.05, changePct: -0.18, seed: 303 },
+    'VTI':   { name: 'Vanguard Total Mkt', last: 298.77, changePct: 0.34, seed: 304 },
+    'O':     { name: 'Realty Income',      last:  54.18, changePct: -1.42, seed: 305 }
   };
 
-  const positions = holdings.map((h) => {
-    const p = priced[h.symbol] || { name: h.symbol, last: 100, changePct: 0, seed: 399 };
-    const q = quote(h.symbol, p.name, p.last, p.changePct, p.seed);
-    const value = Number((h.shares * p.last).toFixed(2));
-    const gain = Number(((p.last - h.costBasis) * h.shares).toFixed(2));
+  return entries.map((e) => {
+    const p = priced[e.symbol] || { name: e.symbol, last: 100, changePct: 0, seed: 399 };
+    const q = quote(e.symbol, p.name, p.last, p.changePct, p.seed);
     return {
       ...q,
-      shares: h.shares,
-      costBasis: h.costBasis,
-      note: h.note || '',
-      value,
-      dayChange: Number((h.shares * q.change).toFixed(2)),
-      totalGain: gain,
-      totalGainPct: Number((((p.last - h.costBasis) / h.costBasis) * 100).toFixed(2))
+      note: e.note || '',
+      // Per-ticker return, if you told us what you paid. Never a portfolio total.
+      costBasis: e.costBasis ?? null,
+      returnPct: e.costBasis ? Number((((p.last - e.costBasis) / e.costBasis) * 100).toFixed(1)) : null
     };
   });
-
-  const totalValue = positions.reduce((a, p) => a + p.value, 0);
-  positions.forEach((p) => { p.weight = Number(((p.value / totalValue) * 100).toFixed(1)); });
-  positions.sort((a, b) => b.value - a.value);
-
-  const dayChange = positions.reduce((a, p) => a + p.dayChange, 0);
-
-  return {
-    asOf: '2026-12-26T21:00:00Z',
-    totalValue: Number(totalValue.toFixed(2)),
-    dayChange: Number(dayChange.toFixed(2)),
-    dayChangePct: Number(((dayChange / (totalValue - dayChange)) * 100).toFixed(2)),
-    totalGain: Number(positions.reduce((a, p) => a + p.totalGain, 0).toFixed(2)),
-    positions
-  };
 }
 
 export function watchlist(entries) {
@@ -166,17 +151,54 @@ export function watchlist(entries) {
   });
 }
 
-export function calendar() {
+export function happenings() {
+  // Dated things worth knowing about, from today out through the next month.
+  // Types drive the tag; importance drives the dot.
   return [
-    { date: '2026-12-28', type: 'econ',     importance: 'low',    label: 'Dallas Fed manufacturing',   detail: 'Regional survey. A temperature check, not a mover.' },
-    { date: '2026-12-29', type: 'econ',     importance: 'medium', label: 'Case-Shiller home prices',    detail: 'October reading. Your real-estate read on whether price declines are broadening.' },
-    { date: '2026-12-30', type: 'econ',     importance: 'medium', label: 'Pending home sales',          detail: 'Leads existing-home sales by about six weeks.' },
-    { date: '2026-12-31', type: 'policy',   importance: 'high',   label: 'Fiscal year-end tax deadline',detail: 'Last day for tax-loss harvesting and charitable gifts.' },
-    { date: '2027-01-02', type: 'econ',     importance: 'medium', label: 'ISM manufacturing',           detail: 'First real datapoint of the new year. 50 is the line.' },
-    { date: '2027-01-06', type: 'econ',     importance: 'high',   label: 'December jobs report',        detail: 'The number that reprices the front end of the curve.' },
-    { date: '2027-01-13', type: 'econ',     importance: 'high',   label: 'December CPI',                detail: 'Core services ex-housing is the line item that matters.' },
-    { date: '2027-01-14', type: 'earnings', importance: 'high',   label: 'Big banks kick off earnings', detail: 'Net interest margin and loan-loss provisions. The economy, told sideways.' },
-    { date: '2027-01-27', type: 'fed',      importance: 'high',   label: 'FOMC decision',               detail: 'Two-day meeting. Watch the dot plot more than the decision.' }
+    { date: '2026-12-27', type: 'market',   importance: 'low',    label: 'Markets closed — Sunday', detail: 'Futures reopen at 6pm ET.' },
+    { date: '2026-12-27', type: 'personal', importance: 'medium', label: 'Four days left to harvest losses', detail: 'Anything you want to realize against 2026 gains has to settle by the 31st.' },
+
+    { date: '2026-12-28', type: 'econ',     importance: 'low',    label: 'Dallas Fed manufacturing', detail: 'Regional survey. A temperature check, not a mover.' },
+    { date: '2026-12-28', type: 'market',   importance: 'low',    label: 'Thin holiday liquidity', detail: 'Low volume exaggerates moves all week. Discount what you see.' },
+
+    { date: '2026-12-29', type: 'econ',     importance: 'medium', label: 'Case-Shiller home prices', detail: 'October reading. Your read on whether price declines are broadening past the Sun Belt.' },
+    { date: '2026-12-29', type: 'econ',     importance: 'low',    label: 'Consumer confidence', detail: 'The expectations sub-index leads spending by about a quarter.' },
+
+    { date: '2026-12-30', type: 'econ',     importance: 'medium', label: 'Pending home sales', detail: 'Leads existing-home sales by roughly six weeks. Matters for your O position.' },
+    { date: '2026-12-30', type: 'econ',     importance: 'low',    label: 'Weekly jobless claims', detail: 'Pulled forward for the holiday.' },
+
+    { date: '2026-12-31', type: 'policy',   importance: 'high',   label: 'Tax year ends', detail: 'Last day for loss harvesting, charitable gifts, and 2026 IRA conversions.' },
+    { date: '2026-12-31', type: 'market',   importance: 'low',    label: 'Final session of 2026', detail: 'Early close in bonds at 2pm ET.' },
+
+    { date: '2027-01-01', type: 'market',   importance: 'low',    label: 'New Year\u2019s Day — markets closed', detail: '' },
+    { date: '2027-01-01', type: 'policy',   importance: 'medium', label: 'State tax changes take effect', detail: 'Several state income and property tax changes begin today.' },
+
+    { date: '2027-01-02', type: 'econ',     importance: 'medium', label: 'ISM manufacturing', detail: 'First real datapoint of the year. 50 is the line between expansion and contraction.' },
+
+    { date: '2027-01-06', type: 'econ',     importance: 'high',   label: 'December jobs report', detail: 'The number that reprices the front end of the curve. Watch average hourly earnings more than the headline.' },
+    { date: '2027-01-06', type: 'fed',      importance: 'medium', label: 'FOMC minutes', detail: 'Minutes from the December meeting. Look for how many members wanted to hold.' },
+
+    { date: '2027-01-08', type: 'econ',     importance: 'low',    label: 'Consumer credit', detail: 'Revolving balances are the tell on whether the consumer is stretching.' },
+
+    { date: '2027-01-13', type: 'econ',     importance: 'high',   label: 'December CPI', detail: 'Core services ex-housing is the line item that moves rates. Everything else is noise.' },
+
+    { date: '2027-01-14', type: 'earnings', importance: 'high',   label: 'Big banks open earnings season', detail: 'Net interest margin and loan-loss provisions. The economy, told sideways.' },
+    { date: '2027-01-14', type: 'earnings', importance: 'high',   label: 'UNH reports Q4', detail: 'On your watchlist. Medical loss ratio is the number that decides the story.' },
+
+    { date: '2027-01-15', type: 'econ',     importance: 'medium', label: 'Retail sales', detail: 'The holiday verdict.' },
+
+    { date: '2027-01-18', type: 'market',   importance: 'low',    label: 'MLK Day — markets closed', detail: '' },
+
+    { date: '2027-01-21', type: 'earnings', importance: 'medium', label: 'PLD reports Q4', detail: 'On your watchlist. Same-store net operating income and leasing spreads.' },
+
+    { date: '2027-01-26', type: 'econ',     importance: 'medium', label: 'Case-Shiller home prices', detail: 'November reading.' },
+
+    { date: '2027-01-27', type: 'fed',      importance: 'high',   label: 'FOMC decision, day one', detail: 'Two-day meeting begins.' },
+    { date: '2027-01-28', type: 'fed',      importance: 'high',   label: 'FOMC decision and press conference', detail: 'The dot plot tells you more than the decision does.' },
+    { date: '2027-01-28', type: 'earnings', importance: 'high',   label: 'AAPL reports Q1', detail: 'You own it. Services revenue and China.' },
+
+    { date: '2027-01-29', type: 'econ',     importance: 'high',   label: 'Q4 GDP, first estimate', detail: 'Watch final sales to private domestic purchasers, not the headline.' },
+    { date: '2027-01-29', type: 'earnings', importance: 'high',   label: 'MSFT reports Q2', detail: 'You own it. Azure growth rate and capex guidance.' }
   ];
 }
 

@@ -20,7 +20,7 @@ const OUT = resolve(root, 'public/data/brief.json');
 const WIRED = {
   quotes: false,
   news: false,
-  calendar: false,
+  happenings: false,
   voices: false
 };
 
@@ -45,18 +45,19 @@ async function build() {
       brand: profile.brand,
       dataMode: unwired.length ? 'sample' : 'live',
       sampleSections: unwired,
+      today: new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(now),
       topics: profile.topics,
       preferences: profile.preferences
     },
 
-    markets:   WIRED.quotes   ? null : sample.markets(),
-    portfolio: WIRED.quotes   ? null : sample.portfolio(profile.holdings),
-    watchlist: WIRED.quotes   ? null : sample.watchlist(profile.watchlist),
-    calendar:  WIRED.calendar ? null : sample.calendar(),
-    trends:    sample.trends(),
-    stories:   WIRED.news     ? null : sample.stories(),
-    voices:    WIRED.voices   ? null : sample.voices(),
-    challenge: sample.challenge()
+    markets:    WIRED.quotes     ? null : sample.markets(),
+    holdings:   WIRED.quotes     ? null : sample.holdings(profile.holdings),
+    watchlist:  WIRED.quotes     ? null : sample.watchlist(profile.watchlist),
+    happenings: WIRED.happenings ? null : sample.happenings(),
+    trends:     sample.trends(),
+    stories:    WIRED.news       ? null : sample.stories(),
+    voices:     WIRED.voices     ? null : sample.voices(),
+    challenge:  sample.challenge()
   };
 
   await mkdir(dirname(OUT), { recursive: true });

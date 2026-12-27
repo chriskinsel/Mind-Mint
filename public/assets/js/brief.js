@@ -1,7 +1,7 @@
-// Renders the brief from data/brief.json and wires up the controls.
+// Renders the brief from data/brief.json.
 //
-// The shape of brief.json is the contract between the pipeline (src/) and this
-// page. Change it in one place and you change it in both.
+// One idea runs through this file: everything is a scannable row, and detail
+// opens in place. Nothing long is visible until you ask for it.
 
 import { store } from './store.js';
 import { sparkline, trendChart } from './sparkline.js';
@@ -11,47 +11,68 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 /* ------------------------------------------------------------ formatting -- */
 
-const money = (n, digits = 2) =>
-  n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits });
-
-const compact = (n) =>
-  n.toLocaleString('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 });
-
 const pct = (n) => `${n > 0 ? '+' : ''}${n.toFixed(2)}%`;
-
 const signClass = (n) => (n > 0 ? 'up' : n < 0 ? 'down' : 'flat');
 
-const num = (n, unit) => {
-  if (unit === '%') return `${n.toFixed(2)}%`;
-  if (unit === '$' || unit === undefined) return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  return n.toLocaleString('en-US');
-};
+const price = (n, unit) =>
+  unit === '%' ? `${n.toFixed(2)}%`
+               : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 function ago(iso) {
   const mins = Math.round((Date.now() - new Date(iso)) / 60000);
-  if (mins < 1) return 'just now';
-  if (mins < 60) return `${mins}m ago`;
+  if (mins < 60) return `${Math.max(mins, 1)}m`;
   const hrs = Math.round(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
-  return `${Math.round(hrs / 24)}d ago`;
+  return hrs < 24 ? `${hrs}h` : `${Math.round(hrs / 24)}d`;
 }
 
-const shortDate = (iso) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const asDate = (ymd) => new Date(`${ymd}T12:00:00Z`);
+const ymd = (d) => d.toISOString().slice(0, 10);
+const shift = (ymdStr, days) => {
+  const d = asDate(ymdStr);
+  d.setUTCDate(d.getUTCDate() + days);
+  return ymd(d);
+};
+const fmtDay = (ymdStr, opts) =>
+  asDate(ymdStr).toLocaleDateString('en-US', { timeZone: 'UTC', ...opts });
 
-/* Build an element from a tag, attributes and children. Keeps render code flat. */
 function h(tag, attrs = {}, ...kids) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v === false || v === null || v === undefined) continue;
     if (k === 'class') node.className = v;
-    else if (k === 'html') node.innerHTML = v;
     else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
     else node.setAttribute(k, v === true ? '' : v);
   }
   for (const kid of kids.flat()) {
     if (kid === null || kid === undefined || kid === false) continue;
     node.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return node;
+}
+
+/* --------------------------------------------------------------- the row -- */
+
+// A scannable line that opens in place. `trigger` is what you always see;
+// `detail` is what appears when you click. `marks` sit outside the button
+// because a button can't contain other buttons.
+function row(className, { trigger, detail = null, marks = null, attrs = {} }) {
+  const node = h('article', { class: `row ${className}`, ...attrs });
+  const hasDetail = detail && detail.filter(Boolean).length;
+
+  const head = hasDetail
+    ? h('button', { class: 'row__trigger', type: 'button', 'aria-expanded': 'false' }, ...trigger)
+    : h('div', { class: 'row__trigger' }, ...trigger);
+
+  node.append(head);
+  if (marks) node.append(h('div', { class: 'row__marks' }, ...marks));
+
+  if (hasDetail) {
+    node.append(h('div', { class: 'row__detail' }, ...detail));
+    head.addEventListener('click', () => {
+      const open = node.dataset.open !== 'true';
+      node.dataset.open = String(open);
+      head.setAttribute('aria-expanded', String(open));
+    });
   }
   return node;
 }
@@ -64,7 +85,6 @@ function renderMasthead(meta) {
   document.title = `${meta.brand.name} — ${meta.edition}`;
   $('#edition').textContent = meta.edition;
   $('#greeting').textContent = meta.brand.reader ? `Good morning, ${meta.brand.reader}` : 'Good morning';
-  $('#generated').textContent = `built ${ago(meta.generatedAt)}`;
 
   if (meta.dataMode === 'sample') {
     $('#sample-banner').hidden = false;
@@ -72,148 +92,156 @@ function renderMasthead(meta) {
   }
 }
 
-function quoteRow(q) {
-  return h('div', { class: 'quote-row' },
-    h('span', { class: 'quote-row__name' },
-      h('span', { class: 'quote-row__label' }, q.name),
-      h('span', { class: 'quote-row__sub num' }, q.symbol)
+/* ---- tickers -------------------------------------------------------- */
+
+function quoteTrigger(q) {
+  return [
+    h('span', { class: 'q-row__id' },
+      h('span', { class: 'q-row__sym' }, q.symbol),
+      h('span', { class: 'q-row__name' }, q.name)
     ),
     sparkline(q.spark, q.changePct),
-    h('span', { class: 'quote-row__nums' },
-      h('span', { class: `quote-row__last num` }, num(q.last, q.unit)),
-      h('span', { class: `quote-row__delta num ${signClass(q.changePct)}` }, pct(q.changePct))
+    h('span', { class: 'q-row__nums' },
+      h('span', { class: 'q-row__last' }, price(q.last, q.unit)),
+      h('span', { class: `q-row__delta ${signClass(q.changePct)}` }, pct(q.changePct))
     )
-  );
+  ];
 }
 
-function renderTape(markets) {
-  const strip = $('#tape-strip');
-  strip.replaceChildren(...markets.tape.map((q) =>
-    h('span', { class: 'tape__item' },
-      h('span', { class: 'tape__label' }, q.name),
-      h('span', { class: 'tape__last num' }, num(q.last, q.unit)),
-      h('span', { class: `tape__delta num ${signClass(q.changePct)}` }, pct(q.changePct))
-    )
-  ));
-  $('#market-status').textContent = markets.statusNote;
-}
+function renderHoldings(holdings) {
+  $('#holdings-body').replaceChildren(...holdings.map((p) => {
+    const id = p.symbol.replace(/\W/g, '');
+    const field = h('textarea', {
+      class: 'note-field', id: `note-${id}`,
+      placeholder: 'Anything you want to remember about this one…',
+      oninput: (e) => store.setNote(p.symbol, e.target.value)
+    });
+    field.value = store.note(p.symbol);
 
-function renderMarkets(markets) {
-  const body = $('#markets-body');
-  body.replaceChildren(...markets.groups.flatMap((g) => [
-    h('h3', { class: 'eyebrow group-label' }, g.label),
-    ...g.items.map(quoteRow)
-  ]));
-}
-
-function renderPortfolio(pf) {
-  $('#pf-value').textContent = compact(pf.totalValue);
-  const delta = $('#pf-delta');
-  delta.className = `pf-summary__delta num ${signClass(pf.dayChange)}`;
-  delta.textContent = `${pf.dayChange > 0 ? '+' : ''}${money(pf.dayChange, 0)} · ${pct(pf.dayChangePct)}`;
-  $('#pf-asof').textContent = `close ${shortDate(pf.asOf.slice(0, 10))}`;
-
-  const body = $('#portfolio-body');
-  body.replaceChildren(...pf.positions.flatMap((p) => {
-    const detailId = `pos-${p.symbol.replace(/\W/g, '')}`;
-
-    const detail = h('div', { class: 'position-detail', id: detailId, hidden: true },
-      h('dl', { class: 'kv' },
-        h('div', {}, h('dt', {}, 'Shares'),     h('dd', {}, p.shares)),
-        h('div', {}, h('dt', {}, 'Last'),       h('dd', {}, money(p.last))),
-        h('div', {}, h('dt', {}, 'Cost basis'), h('dd', {}, money(p.costBasis))),
-        h('div', {}, h('dt', {}, 'Value'),      h('dd', {}, money(p.value, 0))),
-        h('div', {}, h('dt', {}, 'Day'),        h('dd', { class: signClass(p.dayChange) }, money(p.dayChange, 0))),
-        h('div', {}, h('dt', {}, 'Total gain'), h('dd', { class: signClass(p.totalGain) }, `${money(p.totalGain, 0)} (${pct(p.totalGainPct)})`))
-      ),
-      p.note && h('p', { class: 'why' }, h('b', {}, 'Your thesis'), p.note),
-      h('label', {},
-        h('span', { class: 'eyebrow' }, 'Note'),
-        h('textarea', {
-          class: 'note-field',
-          id: `note-${p.symbol.replace(/\W/g, '')}`,
-          placeholder: 'Anything you want to remember about this position…',
-          oninput: (e) => store.setNote(p.symbol, e.target.value)
-        })
-      )
-    );
-
-    $$('textarea', detail).forEach((t) => { t.value = store.note(p.symbol); });
-
-    const row = h('button', {
-      class: 'position',
-      type: 'button',
-      'aria-expanded': 'false',
-      'aria-controls': detailId,
-      onclick: () => {
-        const open = detail.hidden;
-        detail.hidden = !open;
-        row.setAttribute('aria-expanded', String(open));
-      }
-    },
-      h('span', { class: 'quote-row__name' },
-        h('span', { class: 'position__sym' }, p.symbol),
-        h('span', { class: 'position__name' }, `${p.name} · ${p.weight}%`),
-        h('span', { class: 'position__weight' }, h('i', { style: `width:${p.weight}%` }))
-      ),
-      sparkline(p.spark, p.changePct),
-      h('span', { class: 'quote-row__nums' },
-        h('span', { class: 'quote-row__last num' }, money(p.last)),
-        h('span', { class: `quote-row__delta num ${signClass(p.changePct)}` }, pct(p.changePct))
-      )
-    );
-
-    return [row, detail];
+    return row('q-row', {
+      trigger: quoteTrigger(p),
+      detail: [
+        p.returnPct !== null && h('div', { class: 'kv' },
+          h('span', {}, 'Your cost'), h('b', {}, price(p.costBasis)),
+          h('span', {}, 'Return'), h('b', { class: signClass(p.returnPct) }, `${p.returnPct > 0 ? '+' : ''}${p.returnPct}%`)
+        ),
+        p.note && h('p', { class: 'why why--signal' }, h('b', {}, 'Your thesis'), p.note),
+        field
+      ]
+    });
   }));
 }
 
 function renderWatchlist(items) {
   $('#watchlist-body').replaceChildren(...items.map((w) =>
-    h('div', { class: 'watch-item' },
-      h('div', { class: 'watch-item__top' },
-        h('span', { class: 'watch-item__sym' }, w.symbol),
-        h('span', { class: `num ${signClass(w.changePct)}` }, `${money(w.last)} · ${pct(w.changePct)}`)
-      ),
-      h('p', { class: 'watch-item__thesis' }, w.thesis),
-      w.trigger && h('span', { class: 'watch-item__trigger' }, w.trigger),
-      w.nextEvent && h('p', { class: 'watch-item__next' }, w.nextEvent)
-    )
-  ));
-}
-
-function renderCalendar(items) {
-  $('#calendar-body').replaceChildren(...items.map((c) =>
-    h('div', { class: 'cal-item' },
-      h('span', { class: 'cal-item__date' }, shortDate(c.date)),
-      h('div', {},
-        h('span', { class: 'cal-item__label' },
-          h('span', { class: `dot dot--${c.importance}`, title: `${c.importance} importance` }),
-          c.label
-        ),
-        h('p', { class: 'cal-item__detail' }, c.detail)
-      )
-    )
-  ));
-}
-
-function renderTrends(trends) {
-  $('#trends-body').replaceChildren(...trends.map((t) => {
-    const pts = t.series.points;
-    return h('article', { class: 'trend' },
-      h('h3', { class: 'trend__title' }, t.title),
-      h('div', { class: 'trend__chart' },
-        trendChart(pts),
-        h('div', { class: 'trend__axis' },
-          h('span', { class: 'num' }, `${pts[0]}${t.series.unit}`),
-          h('span', {}, t.series.label),
-          h('span', { class: 'num' }, `${pts.at(-1)}${t.series.unit}`)
+    row('q-row', {
+      trigger: quoteTrigger(w),
+      detail: [
+        w.thesis && h('p', {}, w.thesis),
+        h('div', { class: 'kv' },
+          w.trigger && h('span', { class: 'trigger-badge' }, w.trigger),
+          w.nextEvent && h('span', {}, w.nextEvent)
         )
-      ),
-      h('p', { class: 'trend__body' }, t.summary),
-      h('p', { class: 'why' }, h('b', {}, 'Why it matters to you'), t.whyItMatters)
-    );
-  }));
+      ]
+    })
+  ));
 }
+
+function renderMarkets(markets) {
+  $('#tape-strip').replaceChildren(...markets.tape.map((q) =>
+    h('span', { class: 'tape__item' },
+      h('span', { class: 'tape__label' }, q.name),
+      h('span', { class: 'tape__last num' }, price(q.last, q.unit)),
+      h('span', { class: `tape__delta num ${signClass(q.changePct)}` }, pct(q.changePct))
+    )
+  ));
+  $('#market-status').textContent = markets.statusNote;
+
+  $('#markets-body').replaceChildren(...markets.groups.flatMap((g) => [
+    h('h3', { class: 'eyebrow group-label' }, g.label),
+    ...g.items.map((q) => row('q-row', {
+      trigger: quoteTrigger(q),
+      detail: q.note ? [h('p', {}, q.note)] : null
+    }))
+  ]));
+}
+
+/* ---- happenings ----------------------------------------------------- */
+
+// Today / this week / this month, measured forward from the edition date.
+const SCOPES = {
+  today: { label: 'Today', days: 0,  title: 'Just today' },
+  week:  { label: 'Week',  days: 6,  title: 'Today and the next six days' },
+  month: { label: 'Month', days: 34, title: 'Today and the next five weeks' }
+};
+
+let allHappenings = [];
+let todayYmd = '';
+
+function inScope(scope) {
+  const last = shift(todayYmd, SCOPES[scope].days);
+  return allHappenings.filter((e) => e.date >= todayYmd && e.date <= last);
+}
+
+function dayLabel(date) {
+  if (date === todayYmd) return 'Today';
+  if (date === shift(todayYmd, 1)) return 'Tomorrow';
+  return fmtDay(date, { weekday: 'long' });
+}
+
+function renderHappenings(scope) {
+  const events = inScope(scope);
+  const body = $('#happenings-body');
+
+  if (!events.length) {
+    const next = allHappenings.find((e) => e.date >= todayYmd);
+    body.replaceChildren(h('p', { class: 'empty' },
+      next
+        ? `Nothing ${scope === 'today' ? 'today' : 'in this window'}. Next up: ${next.label}, ${fmtDay(next.date, { month: 'short', day: 'numeric' })}.`
+        : 'Nothing scheduled.'
+    ));
+    return;
+  }
+
+  const byDay = new Map();
+  for (const e of events) {
+    if (!byDay.has(e.date)) byDay.set(e.date, []);
+    byDay.get(e.date).push(e);
+  }
+
+  const out = [];
+  for (const [date, items] of byDay) {
+    // In the Today view a date header is just noise.
+    if (scope !== 'today') {
+      out.push(h('div', { class: `day-head ${date === todayYmd ? 'day-head--today' : ''}` },
+        h('b', {}, dayLabel(date)),
+        h('span', {}, fmtDay(date, { month: 'short', day: 'numeric' }))
+      ));
+    }
+    out.push(...items.map((e) => row('hap-row', {
+      trigger: [
+        h('span', { class: `dot dot--${e.importance}`, title: `${e.importance} importance` }),
+        h('span', { class: 'row__title' }, e.label),
+        h('span', { class: 'type-tag' }, e.type)
+      ],
+      detail: e.detail ? [h('p', {}, e.detail)] : null
+    })));
+  }
+  body.replaceChildren(...out);
+
+  const last = shift(todayYmd, SCOPES[scope].days);
+  $('#scope-range').textContent = scope === 'today'
+    ? fmtDay(todayYmd, { weekday: 'long', month: 'long', day: 'numeric' })
+    : `${fmtDay(todayYmd, { month: 'short', day: 'numeric' })} – ${fmtDay(last, { month: 'short', day: 'numeric' })}`;
+
+  for (const [key, meta] of Object.entries(SCOPES)) {
+    $(`#tab-${key} .tabs__count`).textContent = inScope(key).length;
+    $(`#tab-${key}`).setAttribute('aria-selected', String(key === scope));
+    $(`#tab-${key}`).title = meta.title;
+  }
+}
+
+/* ---- the read ------------------------------------------------------- */
 
 function renderStories(stories, topics) {
   $('#filters').replaceChildren(
@@ -224,61 +252,76 @@ function renderStories(stories, topics) {
   const label = Object.fromEntries(topics.map((t) => [t.id, t.label]));
 
   $('#stories-body').replaceChildren(...stories.map((s) => {
-    const read  = h('button', { class: 'mark', type: 'button', 'aria-pressed': String(store.isRead(s.id)), title: 'Mark as read' }, '✓');
-    const save  = h('button', { class: 'mark mark--save', type: 'button', 'aria-pressed': String(store.isSaved(s.id)), title: 'Save for later' }, '★');
+    const read = h('button', { class: 'mark', type: 'button', 'aria-pressed': String(store.isRead(s.id)), title: 'Mark read (x)' }, '✓');
+    const save = h('button', { class: 'mark mark--save', type: 'button', 'aria-pressed': String(store.isSaved(s.id)), title: 'Save for later (s)' }, '★');
 
-    const article = h('article', {
-      class: `story ${s.weight === 'lead' ? 'story--lead' : ''}`,
-      'data-topic': s.topic,
-      'data-id': s.id,
-      'data-read': String(store.isRead(s.id)),
-      tabindex: '-1'
-    },
-      h('div', { class: 'story__marks' }, read, save),
-      h('div', {},
-        h('div', { class: 'story__kicker' },
-          h('span', { class: 'topic-tag' }, label[s.topic] || s.topic),
-          h('span', { class: 'story__source' }, `${s.source} · ${ago(s.publishedAt)} · ${s.readMinutes} min`)
-        ),
-        h('h3', { class: 'story__headline' },
-          s.url ? h('a', { href: s.url, rel: 'noopener' }, s.headline) : s.headline
-        ),
-        h('p', { class: 'story__summary' }, s.summary),
-        s.whyItMatters && h('p', { class: 'why' }, h('b', {}, 'Why it matters'), s.whyItMatters)
-      )
-    );
+    const node = row(`news-row ${s.weight === 'lead' ? 'news-row--lead' : ''}`, {
+      attrs: { 'data-topic': s.topic, 'data-id': s.id, 'data-read': String(store.isRead(s.id)), tabindex: '-1' },
+      trigger: [
+        h('span', { class: 'topic-tag' }, label[s.topic] || s.topic),
+        h('span', { class: 'row__title' }, s.headline),
+        h('span', { class: 'row__meta' }, `${ago(s.publishedAt)} · ${s.readMinutes}m`)
+      ],
+      marks: [read, save],
+      detail: [
+        h('p', {}, s.summary),
+        s.whyItMatters && h('p', { class: 'why' }, h('b', {}, 'Why it matters'), s.whyItMatters),
+        s.url && h('p', {}, h('a', { href: s.url, rel: 'noopener' }, `Read it at ${s.source} →`))
+      ]
+    });
 
     read.addEventListener('click', () => {
       const on = store.toggleRead(s.id);
       read.setAttribute('aria-pressed', String(on));
-      article.dataset.read = String(on);
+      node.dataset.read = String(on);
     });
-
     save.addEventListener('click', () => {
       const on = store.toggleSaved(s.id, { title: s.headline, source: s.source, url: s.url });
       save.setAttribute('aria-pressed', String(on));
       renderTray();
     });
 
-    return article;
+    return node;
+  }));
+}
+
+function renderTrends(trends) {
+  $('#trends-body').replaceChildren(...trends.map((t) => {
+    const pts = t.series.points;
+    const chart = trendChart(pts, { height: 64 });
+    chart.classList.add('chart');
+    return row('trend-row', {
+      trigger: [
+        h('span', { class: 'row__title' }, t.title),
+        chart,
+        h('span', { class: 'trend__axis' },
+          h('span', {}, `${pts[0]}${t.series.unit}`),
+          h('span', {}, t.series.label),
+          h('span', {}, `${pts.at(-1)}${t.series.unit}`)
+        )
+      ],
+      detail: [
+        h('p', {}, t.summary),
+        h('p', { class: 'why' }, h('b', {}, 'Why it matters to you'), t.whyItMatters)
+      ]
+    });
   }));
 }
 
 function renderVoices(voices) {
   $('#voices-body').replaceChildren(...voices.map((v) =>
-    h('article', { class: 'voice' },
-      h('div', { class: 'voice__meta' },
+    row('voice-row', {
+      trigger: [
         h('span', { class: 'voice__kind' }, v.kind),
-        h('span', { class: 'voice__author' }, v.author),
-        h('span', { class: 'voice__outlet' },
-          [v.handle, v.outlet, v.durationMinutes && `${v.durationMinutes} min`].filter(Boolean).join(' · ')
-        ),
-        h('span', { class: 'voice__outlet' }, ago(v.publishedAt))
-      ),
-      h('h3', { class: 'voice__title' }, v.url ? h('a', { href: v.url, rel: 'noopener' }, v.title) : v.title),
-      h('p', { class: 'voice__excerpt' }, v.excerpt),
-      v.takeaway && h('p', { class: 'voice__takeaway' }, v.takeaway)
-    )
+        h('span', { class: 'row__title' }, v.title),
+        h('span', { class: 'row__meta' }, `${v.author} · ${ago(v.publishedAt)}`)
+      ],
+      detail: [
+        h('p', {}, v.excerpt),
+        v.takeaway && h('p', { class: 'why why--signal' }, h('b', {}, 'Takeaway'), v.takeaway),
+        v.url && h('p', {}, h('a', { href: v.url, rel: 'noopener' }, `Open at ${v.outlet} →`))
+      ]
+    })
   ));
 }
 
@@ -290,30 +333,42 @@ function renderChallenge(c) {
       h('p', { class: 'big-number__context' }, c.number.context)
     ),
 
-    h('section', { class: 'module' },
-      h('span', { class: 'eyebrow' }, 'Steelman'),
-      h('h3', { class: 'module__title' }, c.steelman.claim),
-      h('p', {}, h('strong', {}, 'What almost everyone thinks: '), c.steelman.consensus),
-      h('p', {}, c.steelman.theOtherSide),
-      h('p', { class: 'module__question' }, c.steelman.question)
-    ),
+    h('div', { class: 'module' }, row('', {
+      trigger: [
+        h('span', { class: 'eyebrow' }, 'Steelman'),
+        h('span', { class: 'row__title' }, c.steelman.claim)
+      ],
+      detail: [
+        h('p', {}, h('b', {}, 'What almost everyone thinks: '), c.steelman.consensus),
+        h('p', {}, c.steelman.theOtherSide),
+        h('p', { class: 'module__question' }, c.steelman.question)
+      ]
+    })),
 
-    h('section', { class: 'module' },
-      h('span', { class: 'eyebrow' }, 'Two takes'),
-      h('h3', { class: 'module__title' }, c.twoTakes.subject),
-      h('div', { class: 'takes' },
-        h('div', { class: 'take take--a' }, h('b', {}, c.twoTakes.sideA.label), h('p', {}, c.twoTakes.sideA.text)),
-        h('div', { class: 'take take--b' }, h('b', {}, c.twoTakes.sideB.label), h('p', {}, c.twoTakes.sideB.text))
-      )
-    ),
+    h('div', { class: 'module' }, row('', {
+      trigger: [
+        h('span', { class: 'eyebrow' }, 'Two takes'),
+        h('span', { class: 'row__title' }, c.twoTakes.subject)
+      ],
+      detail: [
+        h('div', { class: 'takes' },
+          h('div', { class: 'take take--a' }, h('b', {}, c.twoTakes.sideA.label), h('p', {}, c.twoTakes.sideA.text)),
+          h('div', { class: 'take take--b' }, h('b', {}, c.twoTakes.sideB.label), h('p', {}, c.twoTakes.sideB.text))
+        )
+      ]
+    })),
 
-    h('section', { class: 'module' },
-      h('span', { class: 'eyebrow' }, 'Learn one thing'),
-      h('h3', { class: 'module__title' }, c.learn.term),
-      h('p', {}, c.learn.definition),
-      h('p', {}, h('strong', {}, 'Why you care: '), c.learn.why),
-      h('p', {}, h('strong', {}, 'In practice: '), c.learn.example)
-    )
+    h('div', { class: 'module' }, row('', {
+      trigger: [
+        h('span', { class: 'eyebrow' }, 'Learn one thing'),
+        h('span', { class: 'row__title' }, c.learn.term)
+      ],
+      detail: [
+        h('p', {}, c.learn.definition),
+        h('p', {}, h('b', {}, 'Why you care: '), c.learn.why),
+        h('p', {}, h('b', {}, 'In practice: '), c.learn.example)
+      ]
+    }))
   );
 }
 
@@ -326,23 +381,27 @@ function renderTray() {
           i.url ? h('a', { href: i.url, rel: 'noopener' }, i.title) : h('span', {}, i.title),
           h('span', {}, i.source)
         ))
-      : h('p', { class: 'tray__empty' }, 'Nothing saved yet. Press ★ on a story to keep it here.')
+      : h('p', { class: 'empty' }, 'Nothing saved. Press ★ on a row to keep it here.')
   );
 }
 
 /* --------------------------------------------------------------- controls -- */
 
-function wireControls() {
-  // Brief / Deep
-  const mode = store.get('mode') || document.body.dataset.mode || 'brief';
-  setMode(mode);
-  $$('#mode-switch button').forEach((b) =>
-    b.addEventListener('click', () => setMode(b.dataset.mode))
-  );
+function setMode(mode) {
+  document.body.dataset.mode = mode;
+  store.set('mode', mode);
+  // Switching mode clears per-row overrides, so the toggle always wins.
+  $$('.row[data-open]').forEach((r) => r.removeAttribute('data-open'));
+  $$('.row__trigger[aria-expanded]').forEach((t) => t.setAttribute('aria-expanded', String(mode === 'deep')));
+  $$('#mode-switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+}
 
-  // Theme
-  const saved = store.get('theme');
-  if (saved) document.documentElement.setAttribute('data-theme', saved);
+function wireControls() {
+  setMode(store.get('mode') || 'brief');
+  $$('#mode-switch button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+  const savedTheme = store.get('theme');
+  if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
   $('#theme-toggle').addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme')
       || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -351,16 +410,19 @@ function wireControls() {
     store.set('theme', next);
   });
 
-  // Topic filters
   $('#filters').addEventListener('click', (e) => {
     const chip = e.target.closest('.chip');
     if (!chip) return;
     $$('#filters .chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
     const topic = chip.dataset.topic;
-    $$('.story').forEach((s) => { s.hidden = topic !== 'all' && s.dataset.topic !== topic; });
+    $$('.news-row').forEach((s) => { s.hidden = topic !== 'all' && s.dataset.topic !== topic; });
   });
 
-  // Collapse any panel
+  $('#tabs').addEventListener('click', (e) => {
+    const tab = e.target.closest('[role="tab"]');
+    if (tab) renderHappenings(tab.dataset.scope);
+  });
+
   $$('.panel__toggle').forEach((btn) => {
     btn.addEventListener('click', () => {
       const panel = btn.closest('.panel');
@@ -371,7 +433,6 @@ function wireControls() {
     });
   });
 
-  // Saved tray
   $('#tray-toggle').addEventListener('click', () => {
     const tray = $('#tray');
     tray.hidden = !tray.hidden;
@@ -382,44 +443,31 @@ function wireControls() {
     $('#tray-toggle').setAttribute('aria-pressed', 'false');
   });
 
-  // Search filters stories by headline text
   $('#search').addEventListener('input', (e) => {
     const q = e.target.value.trim().toLowerCase();
-    $$('.story').forEach((s) => {
-      s.hidden = Boolean(q) && !s.textContent.toLowerCase().includes(q);
-    });
+    $$('.news-row').forEach((s) => { s.hidden = Boolean(q) && !s.textContent.toLowerCase().includes(q); });
   });
 
   wireKeyboard();
 }
 
-function setMode(mode) {
-  document.body.dataset.mode = mode;
-  store.set('mode', mode);
-  $$('#mode-switch button').forEach((b) =>
-    b.setAttribute('aria-pressed', String(b.dataset.mode === mode))
-  );
-}
-
-// j / k move through stories, x marks read, s saves. Reading a brief should
-// not require a mouse.
+// j/k move, Enter opens, x marks read, s saves.
 function wireKeyboard() {
   let cursor = -1;
   addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
 
-    const visible = $$('.story').filter((s) => !s.hidden);
+    const visible = $$('.news-row').filter((s) => !s.hidden);
     if (!visible.length) return;
 
     if (e.key === 'j' || e.key === 'k') {
       e.preventDefault();
       cursor = Math.max(0, Math.min(visible.length - 1, cursor + (e.key === 'j' ? 1 : -1)));
-      const target = visible[cursor];
-      target.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      target.focus({ preventScroll: true });
+      visible[cursor].scrollIntoView({ block: 'center', behavior: 'smooth' });
+      visible[cursor].focus({ preventScroll: true });
     } else if (e.key === 'x' || e.key === 's') {
-      const story = e.target.closest?.('.story') || visible[cursor];
+      const story = e.target.closest?.('.news-row') || visible[cursor];
       if (!story) return;
       e.preventDefault();
       $(e.key === 'x' ? '.mark' : '.mark--save', story).click();
@@ -438,19 +486,21 @@ async function boot() {
   } catch (err) {
     $('#load-error').hidden = false;
     $('#load-error-detail').textContent =
-      `Couldn't read data/brief.json (${err.message}). Run "npm run build", then reload. ` +
-      `Opening index.html straight from the file system won't work either — use "npm start".`;
+      `Couldn't read data/brief.json (${err.message}). Run "npm start" — opening index.html ` +
+      `straight from the file system won't work, because browsers block fetch over file://.`;
     return;
   }
 
+  allHappenings = brief.happenings;
+  todayYmd = brief.meta.today;
+
   renderMasthead(brief.meta);
-  renderTape(brief.markets);
   renderMarkets(brief.markets);
-  renderPortfolio(brief.portfolio);
+  renderHoldings(brief.holdings);
   renderWatchlist(brief.watchlist);
-  renderCalendar(brief.calendar);
-  renderTrends(brief.trends);
+  renderHappenings('today');
   renderStories(brief.stories, brief.meta.topics);
+  renderTrends(brief.trends);
   renderVoices(brief.voices);
   renderChallenge(brief.challenge);
   renderTray();
