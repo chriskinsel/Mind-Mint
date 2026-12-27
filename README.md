@@ -75,6 +75,23 @@ the same one all day, a different one tomorrow. Add your own and delete mine.
 | `npm run serve` | Serves `public/` without rebuilding |
 | `npm start` | Both |
 
+## Putting it on your phone
+
+Mind Mint is an installable app. Once it's hosted at a real URL (GitHub Pages
+is free and takes minutes), you get an icon on your home screen, a fullscreen
+launch with no browser bars, and the last brief readable with no signal.
+
+- **iPhone / iPad** — open the URL in Safari, tap Share, then *Add to Home
+  Screen*. It must be Safari; Chrome on iOS can't install it.
+- **Android** — Chrome offers *Install app* in its menu, or Add to Home Screen.
+- **Mac / Windows** — Chrome and Edge show an install icon in the address bar.
+
+Offline, the service worker serves the last brief it saved and the page says
+so at the top, so yesterday's numbers can never pass for today's.
+
+This needs real hosting. It won't work from a local file, and it won't work in
+a preview sandbox — service workers require a proper origin.
+
 ## Reading it
 
 | Key | Action |

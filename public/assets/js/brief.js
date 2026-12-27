@@ -87,6 +87,16 @@ function renderMasthead(meta) {
   $('#edition').textContent = meta.edition;
   $('#greeting').textContent = meta.brand.reader ? `Good morning, ${meta.brand.reader}` : 'Good morning';
 
+  // Offline, the service worker serves the last brief it saw. Say so rather
+  // than letting yesterday's numbers pass for today's.
+  const hoursOld = (Date.now() - new Date(meta.generatedAt)) / 3600000;
+  if (hoursOld > 20) {
+    $('#stale-banner').hidden = false;
+    $('#stale-detail').textContent =
+      `This is the brief from ${meta.edition}, saved on this device. ` +
+      `Reconnect and reload to get today's.`;
+  }
+
   if (meta.dataMode === 'sample') {
     $('#sample-banner').hidden = false;
     $('#sample-sections').textContent = meta.sampleSections.join(', ');
@@ -559,9 +569,11 @@ async function boot() {
     brief = await res.json();
   } catch (err) {
     $('#load-error').hidden = false;
-    $('#load-error-detail').textContent =
-      `Couldn't read data/brief.json (${err.message}). Run "npm start" — opening index.html ` +
-      `straight from the file system won't work, because browsers block fetch over file://.`;
+    $('#load-error-detail').textContent = navigator.onLine
+      ? `Couldn't read data/brief.json (${err.message}). Run "npm start" — opening index.html ` +
+        `straight from the file system won't work, because browsers block fetch over file://.`
+      : `You're offline and no brief has been saved on this device yet. ` +
+        `Open Mind Mint once with a connection and it will work offline after that.`;
     return;
   }
 

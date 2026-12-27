@@ -16,7 +16,8 @@ half-wired.
 - [x] Big Ideas and a closing quote, both real from config/library.json
 - [x] Sample edition so the layout is visible before any source is real
 - [x] Pick the name
-- [ ] Put it on GitHub and deploy to GitHub Pages
+- [x] Installable as a home-screen app: manifest, icons, offline service worker
+- [ ] Put it on GitHub and deploy to GitHub Pages — the install needs a real URL
 
 ## Week 2 — Real market data
 

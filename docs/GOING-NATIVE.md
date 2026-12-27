@@ -45,16 +45,19 @@ That is a real, working backend. Not a compromise.
 
 ## The three routes, cheapest first
 
-### 1. Progressive Web App — about a day
+### 1. Progressive Web App — **done, waiting on a URL**
 
-Add a web manifest and a service worker. You get an icon on your home screen,
-a fullscreen launch with no browser chrome, and the last brief readable
-offline. On iOS 16.4 and later, a home-screen PWA can even receive push
-notifications.
+The manifest, icons and service worker are built. You get an icon on your home
+screen, a fullscreen launch with no browser chrome, and the last brief
+readable offline. On iOS 16.4 and later, a home-screen PWA can also receive
+push notifications.
 
 No Apple account, no review, no cost, and it works on Android identically.
-**This is almost certainly the right first move**, and it's the one that gets
-Mind Mint onto your phone fastest.
+
+The one remaining requirement is **a real URL**. Service workers only run on a
+proper origin — not from a local file, not in a preview sandbox. GitHub Pages
+supplies one free, which is why hosting is the next step rather than a later
+one.
 
 What you don't get: an App Store listing, and no way for anyone to find it
 except by you sending them a link.
