@@ -15,6 +15,7 @@ import { quoteOfTheDay, bigIdeas } from './sources/library.js';
 import { fetchWeather } from './sources/weather.js';
 import { fetchNews, USER_AGENT } from './sources/news.js';
 import { fetchHappenings } from './sources/happenings.js';
+import { fetchVoices } from './sources/voices.js';
 import { fetchQuotes } from './sources/quotes.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,11 +30,20 @@ const OUT = resolve(root, 'public/data/brief.json');
 const QUOTE_KEY = process.env.FINNHUB_KEY || process.env.ALPHAVANTAGE_KEY || '';
 const QUOTE_PROVIDER = process.env.FINNHUB_KEY ? 'finnhub' : 'alphavantage';
 
+// Essays and podcasts are one section on the page, so they are one list here,
+// each entry carrying the kind it is. Voices stays unwired while the list is
+// empty: a section with nothing in it should fall back and say so, not publish
+// a deliberate blank.
+const voiceFeeds = (profile) => [
+  ...(profile.feeds.essays ?? []).map((f) => ({ kind: 'essay', ...f })),
+  ...(profile.feeds.podcasts ?? []).map((f) => ({ kind: 'podcast', ...f }))
+];
+
 const WIRED = {
   quotes: Boolean(QUOTE_KEY),
   news: true,
   happenings: true,
-  voices: false,
+  voices: false,   // set from the config below, once there is a list
   // These two called sample data directly and sat outside WIRED, so the
   // banner reported three sample sections when there were five. A banner
   // that under-reports is worse than no banner.
@@ -77,6 +87,9 @@ async function build() {
 
   // Fetch first, then build meta — sampleSections has to reflect what the
   // sources actually returned, not what WIRED hoped for.
+  // The config decides this one, not a constant.
+  WIRED.voices = voiceFeeds(profile).length > 0;
+
   const weather    = await source('weather',    () => fetchWeather(profile.brand),
                                                 () => sample.weather(profile.brand.location));
   const markets    = await source('quotes',     () => { throw new Error('not implemented'); },
@@ -90,7 +103,7 @@ async function build() {
                                                 () => sample.happenings());
   const stories    = await source('news',       () => fetchNews(profile.feeds.news, profile.topics),
                                                 () => sample.stories());
-  const voices     = await source('voices',     () => { throw new Error('not implemented'); },
+  const voices     = await source('voices',     () => fetchVoices(voiceFeeds(profile)),
                                                 () => sample.voices());
   const trends     = await source('trends',     () => { throw new Error('not implemented'); },
                                                 () => sample.trends());
