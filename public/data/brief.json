@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T21:02:50.832Z",
+    "generatedAt": "2026-12-28T21:08:35.530Z",
     "edition": "Monday, December 28, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -12,7 +12,6 @@
     "dataMode": "sample",
     "sampleSections": [
       "quotes",
-      "happenings",
       "voices",
       "trends",
       "challenge"
@@ -802,200 +801,39 @@
   ],
   "happenings": [
     {
-      "date": "2026-12-27",
-      "type": "market",
-      "importance": "low",
-      "label": "Markets closed — Sunday",
-      "detail": "Futures reopen at 6pm ET."
-    },
-    {
-      "date": "2026-12-27",
-      "type": "policy",
-      "importance": "medium",
-      "label": "Last week to realize 2026 gains and losses",
-      "detail": "US trades must settle by December 31 to count against this tax year."
-    },
-    {
-      "date": "2026-12-28",
-      "type": "econ",
-      "importance": "low",
-      "label": "Dallas Fed manufacturing",
-      "detail": "Regional survey. A temperature check, not a mover."
-    },
-    {
-      "date": "2026-12-28",
-      "type": "market",
-      "importance": "low",
-      "label": "Thin holiday liquidity",
-      "detail": "Low volume exaggerates moves all week. Discount what you see."
-    },
-    {
-      "date": "2026-12-29",
-      "type": "econ",
-      "importance": "medium",
-      "label": "Case-Shiller home prices",
-      "detail": "October reading. Your read on whether price declines are broadening past the Sun Belt."
-    },
-    {
-      "date": "2026-12-29",
-      "type": "econ",
-      "importance": "low",
-      "label": "Consumer confidence",
-      "detail": "The expectations sub-index leads spending by about a quarter."
-    },
-    {
-      "date": "2026-12-30",
-      "type": "econ",
-      "importance": "medium",
-      "label": "Pending home sales",
-      "detail": "Leads existing-home sales by roughly six weeks. Matters for your O position."
-    },
-    {
-      "date": "2026-12-30",
-      "type": "econ",
-      "importance": "low",
-      "label": "Weekly jobless claims",
-      "detail": "Pulled forward for the holiday."
-    },
-    {
-      "date": "2026-12-31",
-      "type": "policy",
-      "importance": "high",
-      "label": "Tax year ends",
-      "detail": "Last day for loss harvesting, charitable gifts, and 2026 IRA conversions."
-    },
-    {
       "date": "2026-12-31",
       "type": "market",
-      "importance": "low",
-      "label": "Final session of 2026",
-      "detail": "Early close in bonds at 2pm ET."
+      "importance": "medium",
+      "label": "Q4 ends",
+      "detail": "Index rebalancing and window dressing distort the last sessions of a quarter."
     },
     {
       "date": "2027-01-01",
       "type": "market",
       "importance": "low",
       "label": "New Year’s Day — markets closed",
-      "detail": ""
-    },
-    {
-      "date": "2027-01-01",
-      "type": "policy",
-      "importance": "medium",
-      "label": "State tax changes take effect",
-      "detail": "Several state income and property tax changes begin today."
-    },
-    {
-      "date": "2027-01-02",
-      "type": "econ",
-      "importance": "medium",
-      "label": "ISM manufacturing",
-      "detail": "First real datapoint of the year. 50 is the line between expansion and contraction."
-    },
-    {
-      "date": "2027-01-06",
-      "type": "econ",
-      "importance": "high",
-      "label": "December jobs report",
-      "detail": "The number that reprices the front end of the curve. Watch average hourly earnings more than the headline."
-    },
-    {
-      "date": "2027-01-06",
-      "type": "fed",
-      "importance": "medium",
-      "label": "FOMC minutes",
-      "detail": "Minutes from the December meeting. Look for how many members wanted to hold."
-    },
-    {
-      "date": "2027-01-08",
-      "type": "econ",
-      "importance": "low",
-      "label": "Consumer credit",
-      "detail": "Revolving balances are the tell on whether the consumer is stretching."
-    },
-    {
-      "date": "2027-01-13",
-      "type": "econ",
-      "importance": "high",
-      "label": "December CPI",
-      "detail": "Core services ex-housing is the line item that moves rates. Everything else is noise."
-    },
-    {
-      "date": "2027-01-14",
-      "type": "earnings",
-      "importance": "high",
-      "label": "Big banks open earnings season",
-      "detail": "Net interest margin and loan-loss provisions. The economy, told sideways."
-    },
-    {
-      "date": "2027-01-14",
-      "type": "earnings",
-      "importance": "high",
-      "label": "UNH reports Q4",
-      "detail": "On your watchlist. Medical loss ratio is the number that decides the story."
+      "detail": "US equity and bond markets are shut. Futures keep their own hours."
     },
     {
       "date": "2027-01-15",
-      "type": "econ",
-      "importance": "medium",
-      "label": "Retail sales",
-      "detail": "The holiday verdict."
+      "type": "market",
+      "importance": "low",
+      "label": "Monthly options expiry",
+      "detail": "Single-stock and index options settle at the open."
     },
     {
       "date": "2027-01-18",
       "type": "market",
       "importance": "low",
-      "label": "MLK Day — markets closed",
-      "detail": ""
-    },
-    {
-      "date": "2027-01-21",
-      "type": "earnings",
-      "importance": "medium",
-      "label": "PLD reports Q4",
-      "detail": "On your watchlist. Same-store net operating income and leasing spreads."
-    },
-    {
-      "date": "2027-01-26",
-      "type": "econ",
-      "importance": "medium",
-      "label": "Case-Shiller home prices",
-      "detail": "November reading."
+      "label": "Martin Luther King Jr. Day — markets closed",
+      "detail": "US equity and bond markets are shut. Futures keep their own hours."
     },
     {
       "date": "2027-01-27",
       "type": "fed",
       "importance": "high",
-      "label": "FOMC decision, day one",
-      "detail": "Two-day meeting begins."
-    },
-    {
-      "date": "2027-01-28",
-      "type": "fed",
-      "importance": "high",
-      "label": "FOMC decision and press conference",
-      "detail": "The dot plot tells you more than the decision does."
-    },
-    {
-      "date": "2027-01-28",
-      "type": "earnings",
-      "importance": "high",
-      "label": "AAPL reports Q1",
-      "detail": "You own it. Services revenue and China."
-    },
-    {
-      "date": "2027-01-29",
-      "type": "econ",
-      "importance": "high",
-      "label": "Q4 GDP, first estimate",
-      "detail": "Watch final sales to private domestic purchasers, not the headline."
-    },
-    {
-      "date": "2027-01-29",
-      "type": "earnings",
-      "importance": "high",
-      "label": "MSFT reports Q2",
-      "detail": "You own it. Azure growth rate and capex guidance."
+      "label": "FOMC decision",
+      "detail": "Rate decision at 2pm ET. No projections and no press conference, so the statement wording is the whole story."
     }
   ],
   "trends": [

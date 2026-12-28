@@ -13,7 +13,8 @@ import { fileURLToPath } from 'node:url';
 import * as sample from './sources/sample.js';
 import { quoteOfTheDay, bigIdeas } from './sources/library.js';
 import { fetchWeather } from './sources/weather.js';
-import { fetchNews } from './sources/news.js';
+import { fetchNews, USER_AGENT } from './sources/news.js';
+import { fetchHappenings } from './sources/happenings.js';
 import { fetchQuotes } from './sources/quotes.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,7 +32,7 @@ const QUOTE_PROVIDER = process.env.FINNHUB_KEY ? 'finnhub' : 'alphavantage';
 const WIRED = {
   quotes: Boolean(QUOTE_KEY),
   news: true,
-  happenings: false,
+  happenings: true,
   voices: false,
   // These two called sample data directly and sat outside WIRED, so the
   // banner reported three sample sections when there were five. A banner
@@ -85,7 +86,7 @@ async function build() {
                                                 () => sample.watchlist(profile.watchlist));
   const movers     = await source('quotes',     () => { throw new Error('not implemented'); },
                                                 () => sample.movers());
-  const happenings = await source('happenings', () => { throw new Error('not implemented'); },
+  const happenings = await source('happenings', () => fetchHappenings({ userAgent: USER_AGENT }),
                                                 () => sample.happenings());
   const stories    = await source('news',       () => fetchNews(profile.feeds.news, profile.topics),
                                                 () => sample.stories());

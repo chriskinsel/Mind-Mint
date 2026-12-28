@@ -278,9 +278,29 @@ function dayLabel(date) {
   return fmtDay(date, { weekday: 'long' });
 }
 
+// The tab counts, the date range and aria-selected describe the tabs, not the
+// list, so they are set before the list is built. They used to live at the end
+// of this function, after the early return for an empty scope — so a quiet day
+// left the counts blank, the range stale and the wrong tab marked selected to
+// a screen reader. A real calendar has empty days; the chrome cannot depend on
+// there being something to show.
+function renderScopeChrome(scope) {
+  const last = shift(todayYmd, SCOPES[scope].days);
+  $('#scope-range').textContent = scope === 'today'
+    ? fmtDay(todayYmd, { weekday: 'long', month: 'long', day: 'numeric' })
+    : `${fmtDay(todayYmd, { month: 'short', day: 'numeric' })} – ${fmtDay(last, { month: 'short', day: 'numeric' })}`;
+
+  for (const [key, meta] of Object.entries(SCOPES)) {
+    $(`#tab-${key} .tabs__count`).textContent = inScope(key).length;
+    $(`#tab-${key}`).setAttribute('aria-selected', String(key === scope));
+    $(`#tab-${key}`).title = meta.title;
+  }
+}
+
 function renderHappenings(scope) {
   const events = inScope(scope);
   const body = $('#happenings-body');
+  renderScopeChrome(scope);
 
   if (!events.length) {
     const next = allHappenings.find((e) => e.date >= todayYmd);
@@ -318,16 +338,6 @@ function renderHappenings(scope) {
   }
   body.replaceChildren(...out);
 
-  const last = shift(todayYmd, SCOPES[scope].days);
-  $('#scope-range').textContent = scope === 'today'
-    ? fmtDay(todayYmd, { weekday: 'long', month: 'long', day: 'numeric' })
-    : `${fmtDay(todayYmd, { month: 'short', day: 'numeric' })} – ${fmtDay(last, { month: 'short', day: 'numeric' })}`;
-
-  for (const [key, meta] of Object.entries(SCOPES)) {
-    $(`#tab-${key} .tabs__count`).textContent = inScope(key).length;
-    $(`#tab-${key}`).setAttribute('aria-selected', String(key === scope));
-    $(`#tab-${key}`).title = meta.title;
-  }
 }
 
 /* ---- the read ------------------------------------------------------- */
