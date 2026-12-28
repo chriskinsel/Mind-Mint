@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T21:48:12.975Z",
+    "generatedAt": "2026-12-28T23:01:07.428Z",
     "edition": "Monday, December 28, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -59,7 +59,7 @@
   "weather": {
     "location": "Nashville, Tennessee",
     "now": {
-      "temp": 42,
+      "temp": 41,
       "feelsLike": 38,
       "condition": "Overcast",
       "icon": "cloudy"
@@ -70,15 +70,15 @@
       "precipChance": 1,
       "sunrise": "6:57a",
       "sunset": "4:40p",
-      "summary": "Near today's high already; 37° tonight. Dry all week."
+      "summary": "Steady around 43°. Dry all week."
     },
     "days": [
       {
         "date": "2026-12-29",
         "high": 42,
         "low": 31,
-        "precipChance": 3,
-        "condition": "Cloudy",
+        "precipChance": 4,
+        "condition": "Overcast",
         "icon": "cloudy"
       },
       {
@@ -939,18 +939,6 @@
       "id": "s2",
       "topic": "geopolitics",
       "weight": "lead",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/world/cuba-strikes-put-russia-china-iran-notice-trump-revives-monroe-doctrine",
-      "publishedAt": "2026-12-28T20:52:52.000Z",
-      "readMinutes": null,
-      "headline": "Cuba strikes put Russia, China and Iran on notice as Trump revives Monroe Doctrine",
-      "summary": "President Donald Trump's Cuba strikes target Russian and Chinese intelligence footholds, but experts say Moscow and Beijing may stop at protests.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s3",
-      "topic": "geopolitics",
-      "weight": "standard",
       "source": "NPR",
       "url": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
       "publishedAt": "2026-12-28T16:42:44.000Z",
@@ -960,7 +948,7 @@
       "whyItMatters": null
     },
     {
-      "id": "s4",
+      "id": "s3",
       "topic": "politics",
       "weight": "standard",
       "source": "NPR",
@@ -969,6 +957,18 @@
       "readMinutes": null,
       "headline": "Will strikes on Cuba pressure the new Congress to reassert its power over war?",
       "summary": "The Constitution gives Congress the authority to declare war. But it has often been hesitant to rein in presidents who expand their powers as \"commander in chief.\" A new congress could change that.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s4",
+      "topic": "geopolitics",
+      "weight": "standard",
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/world/cuba-strikes-put-russia-china-iran-notice-trump-revives-monroe-doctrine",
+      "publishedAt": "2026-12-28T20:52:52.000Z",
+      "readMinutes": null,
+      "headline": "Cuba strikes put Russia, China and Iran on notice as Trump revives Monroe Doctrine",
+      "summary": "President Donald Trump's Cuba strikes target Russian and Chinese intelligence footholds, but experts say Moscow and Beijing may stop at protests.",
       "whyItMatters": null
     },
     {
@@ -1037,6 +1037,19 @@
     {
       "id": "v2",
       "kind": "podcast",
+      "author": "Jocko Willink",
+      "handle": "",
+      "outlet": "Jocko Podcast",
+      "publishedAt": "2026-12-28T08:05:06.000Z",
+      "url": "http://jockopodcast.com",
+      "title": "Jocko Underground: Jocko Underground 241: Would You Tell Your Friend His Wife is Cheating?",
+      "excerpt": ">Join Jocko Underground Full Episodes< Whether to tell a friend that his wife may be cheating on him. Dealing with an aggressive neighbor and knowing when physical confrontation is justified. Starting Jiu-Jitsu with a demanding job, family obligations, and limited training time.…",
+      "durationMinutes": 11,
+      "takeaway": null
+    },
+    {
+      "id": "v3",
+      "kind": "podcast",
       "author": "Jay Shetty",
       "handle": "",
       "outlet": "On Purpose",
@@ -1048,7 +1061,7 @@
       "takeaway": null
     },
     {
-      "id": "v3",
+      "id": "v4",
       "kind": "podcast",
       "author": "Lewis Howes",
       "handle": "",
@@ -1061,7 +1074,7 @@
       "takeaway": null
     },
     {
-      "id": "v4",
+      "id": "v5",
       "kind": "podcast",
       "author": "Steven Bartlett",
       "handle": "",
@@ -1074,7 +1087,7 @@
       "takeaway": null
     },
     {
-      "id": "v5",
+      "id": "v6",
       "kind": "podcast",
       "author": "Chris Williamson",
       "handle": "",
@@ -1083,19 +1096,6 @@
       "url": "https://prfx.byspotify.com/e/pscrb.fm/rss/p/claritaspod.com/measure/traffic.megaphone.fm/SIXMSB5772853582.mp3",
       "title": "17 Lessons For 2027 - #1195",
       "excerpt": "Get my free End Of Year Review Template here - https://chriswillx.com/review/ It’s the end of 2026 and to celebrate I thought I’d run through some of the best lessons I’ve picked up over the last 12 months. This year has had over…",
-      "durationMinutes": 79,
-      "takeaway": null
-    },
-    {
-      "id": "v6",
-      "kind": "podcast",
-      "author": "Mel Robbins",
-      "handle": "",
-      "outlet": "The Mel Robbins Podcast",
-      "publishedAt": "2026-12-28T05:05:00.000Z",
-      "url": "https://www.melrobbins.com/episode/episode-474",
-      "title": "If You Only Do One Thing for Yourself This Year, Make It This: The 2027 Reset",
-      "excerpt": "If you only do one thing for yourself this year, make it this: The 2027 Reset. In this very special episode, Mel is inviting you to pull up a chair at her dining room table in Vermont, where she’s sitting down with…",
       "durationMinutes": 79,
       "takeaway": null
     }
