@@ -33,6 +33,11 @@ const WIRED = {
   news: true,
   happenings: false,
   voices: false,
+  // These two called sample data directly and sat outside WIRED, so the
+  // banner reported three sample sections when there were five. A banner
+  // that under-reports is worse than no banner.
+  trends: false,
+  challenge: false,
   weather: true
 };
 
@@ -86,6 +91,10 @@ async function build() {
                                                 () => sample.stories());
   const voices     = await source('voices',     () => { throw new Error('not implemented'); },
                                                 () => sample.voices());
+  const trends     = await source('trends',     () => { throw new Error('not implemented'); },
+                                                () => sample.trends());
+  const challenge  = await source('challenge',  () => { throw new Error('not implemented'); },
+                                                () => sample.challenge());
 
   const unwired = Object.keys(WIRED).filter((k) => !liveNow.has(k));
 
@@ -106,10 +115,10 @@ async function build() {
     watchlist,
     movers,
     happenings,
-    trends:     sample.trends(),
+    trends,
     stories,
     voices,
-    challenge:  sample.challenge(),
+    challenge,
 
     // Curated, not fetched. Real from day one.
     quote:      quoteOfTheDay(library, editionYmd),

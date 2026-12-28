@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T20:53:27.728Z",
+    "generatedAt": "2026-12-28T21:02:50.832Z",
     "edition": "Monday, December 28, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -13,7 +13,9 @@
     "sampleSections": [
       "quotes",
       "happenings",
-      "voices"
+      "voices",
+      "trends",
+      "challenge"
     ],
     "today": "2026-12-28",
     "topics": [
@@ -93,7 +95,7 @@
         "date": "2026-12-31",
         "high": 52,
         "low": 35,
-        "precipChance": 2,
+        "precipChance": 3,
         "condition": "Mostly clear",
         "icon": "clear"
       },
@@ -101,7 +103,7 @@
         "date": "2027-01-01",
         "high": 55,
         "low": 39,
-        "precipChance": 26,
+        "precipChance": 24,
         "condition": "Overcast",
         "icon": "cloudy"
       },
@@ -109,7 +111,7 @@
         "date": "2027-01-02",
         "high": 55,
         "low": 49,
-        "precipChance": 21,
+        "precipChance": 24,
         "condition": "Cloudy",
         "icon": "cloudy"
       }
@@ -1086,6 +1088,18 @@
   "stories": [
     {
       "id": "s1",
+      "topic": "geopolitics",
+      "weight": "lead",
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/world/cuba-strikes-put-russia-china-iran-notice-trump-revives-monroe-doctrine",
+      "publishedAt": "2026-12-28T20:52:52.000Z",
+      "readMinutes": null,
+      "headline": "Cuba strikes put Russia, China and Iran on notice as Trump revives Monroe Doctrine",
+      "summary": "President Donald Trump's Cuba strikes target Russian and Chinese intelligence footholds, but experts say Moscow and Beijing may stop at protests.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s2",
       "topic": "politics",
       "weight": "lead",
       "source": "NPR",
@@ -1097,9 +1111,9 @@
       "whyItMatters": null
     },
     {
-      "id": "s2",
+      "id": "s3",
       "topic": "geopolitics",
-      "weight": "lead",
+      "weight": "standard",
       "source": "NPR",
       "url": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
       "publishedAt": "2026-12-28T16:42:44.000Z",
@@ -1109,7 +1123,7 @@
       "whyItMatters": null
     },
     {
-      "id": "s3",
+      "id": "s4",
       "topic": "national",
       "weight": "standard",
       "source": "Fox News",
@@ -1118,18 +1132,6 @@
       "readMinutes": null,
       "headline": "Dangerous medical advice given by digital health tools in Harvard study",
       "summary": "A Harvard Medical School study found AI chatbots gave unsafe medical advice when users pushed back, even dropping ER referrals in chest pain cases.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s4",
-      "topic": "geopolitics",
-      "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/politics/vance-misses-second-major-trump-military-briefing-year-cuba-strikes-rubio-flanks-trump",
-      "publishedAt": "2026-12-28T19:00:02.000Z",
-      "readMinutes": null,
-      "headline": "Vance misses second major Trump military briefing in a year after Cuba strikes while Rubio flanks Trump",
-      "summary": "JD Vance was absent from Donald Trump's Mar-a-Lago appearance after the Havana Harbor strike, but a source says he was kept fully apprised of it.",
       "whyItMatters": null
     },
     {
@@ -1170,14 +1172,14 @@
     },
     {
       "id": "s8",
-      "topic": "national",
+      "topic": "geopolitics",
       "weight": "standard",
       "source": "Fox News",
-      "url": "https://www.foxnews.com/politics/cuba-denies-developing-drone-weapons-attack-us-calls-emergency-un-meeting",
-      "publishedAt": "2026-12-28T18:33:09.000Z",
+      "url": "https://www.foxnews.com/politics/vance-misses-second-major-trump-military-briefing-year-cuba-strikes-rubio-flanks-trump",
+      "publishedAt": "2026-12-28T19:00:02.000Z",
       "readMinutes": null,
-      "headline": "Cuba denies developing drone weapons to attack US, calls for emergency UN meeting",
-      "summary": "Cuban Ambassador Ernesto Soberon Guzman denies Cuba built weapons to strike the U.S., calls America the \"only aggressor,\" and demands emergency U.N. talks.",
+      "headline": "Vance misses second major Trump military briefing in a year after Cuba strikes while Rubio flanks Trump",
+      "summary": "JD Vance was absent from Donald Trump's Mar-a-Lago appearance after the Havana Harbor strike, but a source says he was kept fully apprised of it.",
       "whyItMatters": null
     }
   ],
