@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T20:19:17.802Z",
+    "generatedAt": "2026-12-28T20:20:58.406Z",
     "edition": "Monday, December 28, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -13,7 +13,8 @@
     "sampleSections": [
       "quotes",
       "happenings",
-      "voices"
+      "voices",
+      "weather"
     ],
     "today": "2026-12-28",
     "topics": [
@@ -57,61 +58,61 @@
     }
   },
   "weather": {
-    "location": "Nashville, Tennessee",
+    "location": "Nashville, TN",
     "now": {
-      "temp": 43,
-      "feelsLike": 38,
-      "condition": "Overcast",
-      "icon": "cloudy"
+      "temp": 38,
+      "feelsLike": 33,
+      "condition": "Partly cloudy",
+      "icon": "partly"
     },
     "today": {
-      "high": 43,
-      "low": 37,
-      "precipChance": 1,
-      "sunrise": "6:57a",
-      "sunset": "4:40p",
-      "summary": "Near today's high already; 37° tonight. Dry all week."
+      "high": 47,
+      "low": 31,
+      "precipChance": 10,
+      "sunrise": "6:52a",
+      "sunset": "4:38p",
+      "summary": "Cold start, mild by mid-afternoon. Wind out of the southwest. No rain until Tuesday."
     },
     "days": [
       {
-        "date": "2026-12-29",
-        "high": 42,
-        "low": 31,
-        "precipChance": 3,
+        "date": "2026-12-28",
+        "high": 51,
+        "low": 36,
         "condition": "Cloudy",
-        "icon": "cloudy"
+        "icon": "cloudy",
+        "precipChance": 20
+      },
+      {
+        "date": "2026-12-29",
+        "high": 44,
+        "low": 38,
+        "condition": "Rain",
+        "icon": "rain",
+        "precipChance": 80
       },
       {
         "date": "2026-12-30",
-        "high": 47,
-        "low": 31,
-        "precipChance": 0,
-        "condition": "Overcast",
-        "icon": "cloudy"
+        "high": 39,
+        "low": 27,
+        "condition": "Clearing",
+        "icon": "clear",
+        "precipChance": 10
       },
       {
         "date": "2026-12-31",
-        "high": 52,
-        "low": 35,
-        "precipChance": 2,
-        "condition": "Mostly clear",
-        "icon": "clear"
+        "high": 42,
+        "low": 26,
+        "condition": "Sunny",
+        "icon": "clear",
+        "precipChance": 0
       },
       {
         "date": "2027-01-01",
-        "high": 55,
-        "low": 39,
-        "precipChance": 26,
-        "condition": "Overcast",
-        "icon": "cloudy"
-      },
-      {
-        "date": "2027-01-02",
-        "high": 55,
-        "low": 49,
-        "precipChance": 21,
-        "condition": "Cloudy",
-        "icon": "cloudy"
+        "high": 36,
+        "low": 24,
+        "condition": "Snow showers",
+        "icon": "snow",
+        "precipChance": 60
       }
     ]
   },
@@ -1086,6 +1087,18 @@
   "stories": [
     {
       "id": "s1",
+      "topic": "politics",
+      "weight": "lead",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c3lyyerrvewqo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-28T20:12:48.000Z",
+      "readMinutes": null,
+      "headline": "Trump chose a limited strike on Cuba - but what comes next is unclear",
+      "summary": "The US president's rationale for the attack will be tested in the weeks ahead, writes Washington correspondent Daniel Bush.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s2",
       "topic": "national",
       "weight": "lead",
       "source": "Fox News",
@@ -1097,9 +1110,9 @@
       "whyItMatters": null
     },
     {
-      "id": "s2",
+      "id": "s3",
       "topic": "national",
-      "weight": "lead",
+      "weight": "standard",
       "source": "Fox News",
       "url": "https://www.foxnews.com/us/michael-ruiz-lindsay-clancy-wants-cameras-retrial-prosecutors-dont",
       "publishedAt": "2026-12-28T20:06:20.000Z",
@@ -1109,75 +1122,63 @@
       "whyItMatters": null
     },
     {
-      "id": "s3",
-      "topic": "national",
-      "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/health/dangerous-medical-advice-given-digital-health-tools-harvard-study",
-      "publishedAt": "2026-12-28T19:05:54.000Z",
-      "readMinutes": null,
-      "headline": "Dangerous medical advice given by digital health tools in Harvard study",
-      "summary": "A Harvard Medical School study found AI chatbots gave unsafe medical advice when users pushed back, even dropping ER referrals in chest pain cases.",
-      "whyItMatters": null
-    },
-    {
       "id": "s4",
-      "topic": "geopolitics",
+      "topic": "politics",
       "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/politics/vance-misses-second-major-trump-military-briefing-year-cuba-strikes-rubio-flanks-trump",
-      "publishedAt": "2026-12-28T19:00:02.000Z",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/28/nx-s1-6094055/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war",
+      "publishedAt": "2026-12-28T19:30:58.000Z",
       "readMinutes": null,
-      "headline": "Vance misses second major Trump military briefing in a year after Cuba strikes while Rubio flanks Trump",
-      "summary": "JD Vance was absent from Donald Trump's Mar-a-Lago appearance after the Havana Harbor strike, but a source says he was kept fully apprised of it.",
+      "headline": "Will strikes on Cuba pressure the new Congress to reassert its power over war?",
+      "summary": "The Constitution gives Congress the authority to declare war. But it has often been hesitant to rein in presidents who expand their powers as \"commander in chief.\" A new congress could change that.",
       "whyItMatters": null
     },
     {
       "id": "s5",
-      "topic": "national",
+      "topic": "geopolitics",
       "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/politics/venezuela-opposition-leader-machado-throws-support-behind-trump-strikes-against-cuba-democrats-push-back",
-      "publishedAt": "2026-12-28T18:57:59.000Z",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
+      "publishedAt": "2026-12-28T16:42:44.000Z",
       "readMinutes": null,
-      "headline": "Venezuela opposition leader Machado throws support behind Trump strikes against Cuba as Democrats push back",
-      "summary": "María Corina Machado, a 2025 Nobel Peace Prize laureate, backs Donald Trump's Cuba strikes, calling the island's freedom a moral imperative.",
+      "headline": "Photos: See the aftermath and reaction to U.S. strikes on Cuba",
+      "summary": "President Trump said the U.S. military attacked and destroyed a Cuban drone facility and naval shipyard at the port of Havana.",
       "whyItMatters": null
     },
     {
       "id": "s6",
-      "topic": "national",
+      "topic": "tech",
       "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/politics/cuba-denies-developing-drone-weapons-attack-us-calls-emergency-un-meeting",
-      "publishedAt": "2026-12-28T18:33:09.000Z",
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+      "publishedAt": "2026-12-28T13:00:38.000Z",
       "readMinutes": null,
-      "headline": "Cuba denies developing drone weapons to attack US, calls for emergency UN meeting",
-      "summary": "Cuban Ambassador Ernesto Soberon Guzman denies Cuba built weapons to strike the U.S., calls America the \"only aggressor,\" and demands emergency U.N. talks.",
+      "headline": "2026 was the year that AI changed security forever",
+      "summary": "The good, the bad, and the hype of AI's role in today's security regimens.",
       "whyItMatters": null
     },
     {
       "id": "s7",
-      "topic": "national",
+      "topic": "tech",
       "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/us/michael-ruiz-idaho-victims-friend-offers-explanation-roommate-delayed-911-call-police-video",
-      "publishedAt": "2026-12-28T18:24:19.000Z",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-28T08:29:23.000Z",
       "readMinutes": null,
-      "headline": "MICHAEL RUIZ: Idaho victims' friend offers explanation for roommate's delayed 911 call in police video",
-      "summary": "New police interviews in the University of Idaho murders reveal why Dylan Mortensen waited nearly 12 hours to call 911 after seeing an intruder.",
+      "headline": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "summary": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
       "whyItMatters": null
     },
     {
       "id": "s8",
       "topic": "national",
       "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/us/woman-traveling-home-christmas-killed-police-officer-mysterious-encounter-family-outraged",
-      "publishedAt": "2026-12-28T17:43:23.000Z",
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
+      "publishedAt": "2026-12-28T19:35:02.000Z",
       "readMinutes": null,
-      "headline": "Woman traveling home for Christmas killed by police officer in mysterious encounter as family left outraged",
-      "summary": "Katherine \"Katie\" Timmerman was fatally shot by a Burns police officer now on administrative leave, as her family says they've been kept in the dark.",
+      "headline": "Scientists turned fish cells into lasers",
+      "summary": "No word on whether the fish were ill-tempered, before or after the lasers.",
       "whyItMatters": null
     }
   ],
