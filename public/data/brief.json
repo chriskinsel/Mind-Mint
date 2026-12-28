@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T20:20:58.406Z",
+    "generatedAt": "2026-12-28T20:33:26.665Z",
     "edition": "Monday, December 28, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -13,8 +13,7 @@
     "sampleSections": [
       "quotes",
       "happenings",
-      "voices",
-      "weather"
+      "voices"
     ],
     "today": "2026-12-28",
     "topics": [
@@ -58,61 +57,61 @@
     }
   },
   "weather": {
-    "location": "Nashville, TN",
+    "location": "Nashville, Tennessee",
     "now": {
-      "temp": 38,
-      "feelsLike": 33,
-      "condition": "Partly cloudy",
-      "icon": "partly"
+      "temp": 43,
+      "feelsLike": 38,
+      "condition": "Overcast",
+      "icon": "cloudy"
     },
     "today": {
-      "high": 47,
-      "low": 31,
-      "precipChance": 10,
-      "sunrise": "6:52a",
-      "sunset": "4:38p",
-      "summary": "Cold start, mild by mid-afternoon. Wind out of the southwest. No rain until Tuesday."
+      "high": 43,
+      "low": 37,
+      "precipChance": 1,
+      "sunrise": "6:57a",
+      "sunset": "4:40p",
+      "summary": "Near today's high already; 37° tonight. Dry all week."
     },
     "days": [
       {
-        "date": "2026-12-28",
-        "high": 51,
-        "low": 36,
-        "condition": "Cloudy",
-        "icon": "cloudy",
-        "precipChance": 20
-      },
-      {
         "date": "2026-12-29",
-        "high": 44,
-        "low": 38,
-        "condition": "Rain",
-        "icon": "rain",
-        "precipChance": 80
+        "high": 42,
+        "low": 31,
+        "precipChance": 3,
+        "condition": "Cloudy",
+        "icon": "cloudy"
       },
       {
         "date": "2026-12-30",
-        "high": 39,
-        "low": 27,
-        "condition": "Clearing",
-        "icon": "clear",
-        "precipChance": 10
+        "high": 47,
+        "low": 31,
+        "precipChance": 0,
+        "condition": "Overcast",
+        "icon": "cloudy"
       },
       {
         "date": "2026-12-31",
-        "high": 42,
-        "low": 26,
-        "condition": "Sunny",
-        "icon": "clear",
-        "precipChance": 0
+        "high": 52,
+        "low": 35,
+        "precipChance": 2,
+        "condition": "Mostly clear",
+        "icon": "clear"
       },
       {
         "date": "2027-01-01",
-        "high": 36,
-        "low": 24,
-        "condition": "Snow showers",
-        "icon": "snow",
-        "precipChance": 60
+        "high": 55,
+        "low": 39,
+        "precipChance": 26,
+        "condition": "Overcast",
+        "icon": "cloudy"
+      },
+      {
+        "date": "2027-01-02",
+        "high": 55,
+        "low": 49,
+        "precipChance": 21,
+        "condition": "Cloudy",
+        "icon": "cloudy"
       }
     ]
   },
@@ -1089,42 +1088,6 @@
       "id": "s1",
       "topic": "politics",
       "weight": "lead",
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/articles/c3lyyerrvewqo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-28T20:12:48.000Z",
-      "readMinutes": null,
-      "headline": "Trump chose a limited strike on Cuba - but what comes next is unclear",
-      "summary": "The US president's rationale for the attack will be tested in the weeks ahead, writes Washington correspondent Daniel Bush.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s2",
-      "topic": "national",
-      "weight": "lead",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/media/washington-dad-wins-75k-settlement-suing-school-district-sons-lgbtq-lessons",
-      "publishedAt": "2026-12-28T20:10:47.000Z",
-      "readMinutes": null,
-      "headline": "Washington dad wins $75K settlement after suing school district over son's LGBTQ lessons",
-      "summary": "The Lake Washington School District will pay $75,000 and honor religious opt-outs from LGBTQ instruction under a settlement with Konstantin Averkiev.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s3",
-      "topic": "national",
-      "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/us/michael-ruiz-lindsay-clancy-wants-cameras-retrial-prosecutors-dont",
-      "publishedAt": "2026-12-28T20:06:20.000Z",
-      "readMinutes": null,
-      "headline": "MICHAEL RUIZ: Lindsay Clancy wants cameras at her retrial — and prosecutors don't",
-      "summary": "Kevin Reddington says prosecutors offered no evidence cameras hurt Lindsay Clancy's first trial, calling real video the answer to false clips.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s4",
-      "topic": "politics",
-      "weight": "standard",
       "source": "NPR",
       "url": "https://www.npr.org/2026/12/28/nx-s1-6094055/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war",
       "publishedAt": "2026-12-28T19:30:58.000Z",
@@ -1134,9 +1097,9 @@
       "whyItMatters": null
     },
     {
-      "id": "s5",
+      "id": "s2",
       "topic": "geopolitics",
-      "weight": "standard",
+      "weight": "lead",
       "source": "NPR",
       "url": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
       "publishedAt": "2026-12-28T16:42:44.000Z",
@@ -1146,39 +1109,75 @@
       "whyItMatters": null
     },
     {
-      "id": "s6",
-      "topic": "tech",
+      "id": "s3",
+      "topic": "national",
       "weight": "standard",
-      "source": "Ars Technica",
-      "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
-      "publishedAt": "2026-12-28T13:00:38.000Z",
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/health/dangerous-medical-advice-given-digital-health-tools-harvard-study",
+      "publishedAt": "2026-12-28T19:05:54.000Z",
       "readMinutes": null,
-      "headline": "2026 was the year that AI changed security forever",
-      "summary": "The good, the bad, and the hype of AI's role in today's security regimens.",
+      "headline": "Dangerous medical advice given by digital health tools in Harvard study",
+      "summary": "A Harvard Medical School study found AI chatbots gave unsafe medical advice when users pushed back, even dropping ER referrals in chest pain cases.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s4",
+      "topic": "geopolitics",
+      "weight": "standard",
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/politics/vance-misses-second-major-trump-military-briefing-year-cuba-strikes-rubio-flanks-trump",
+      "publishedAt": "2026-12-28T19:00:02.000Z",
+      "readMinutes": null,
+      "headline": "Vance misses second major Trump military briefing in a year after Cuba strikes while Rubio flanks Trump",
+      "summary": "JD Vance was absent from Donald Trump's Mar-a-Lago appearance after the Havana Harbor strike, but a source says he was kept fully apprised of it.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s5",
+      "topic": "markets",
+      "weight": "standard",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "publishedAt": "2026-12-21T21:00:00.000Z",
+      "readMinutes": null,
+      "headline": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "summary": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "whyItMatters": null
+    },
+    {
+      "id": "s6",
+      "topic": "markets",
+      "weight": "standard",
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+      "publishedAt": "2026-12-17T20:30:00.000Z",
+      "readMinutes": null,
+      "headline": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "summary": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
       "whyItMatters": null
     },
     {
       "id": "s7",
-      "topic": "tech",
+      "topic": "national",
       "weight": "standard",
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-28T08:29:23.000Z",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/28/nx-s1-6093984/world-react-us-attack-cuba",
+      "publishedAt": "2026-12-28T15:00:24.000Z",
       "readMinutes": null,
-      "headline": "Trump says he will not sign bill that puts tight limits on AI chip exports",
-      "summary": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
+      "headline": "World leaders react to U.S. attack on Cuba, predominantly with condemnation",
+      "summary": "From U.S. ally France, to regional powers Mexico and Brazil, international condemnation was swift after the U.S. launched \"a precision strike\" against Cuba overnight.",
       "whyItMatters": null
     },
     {
       "id": "s8",
       "topic": "national",
       "weight": "standard",
-      "source": "Ars Technica",
-      "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
-      "publishedAt": "2026-12-28T19:35:02.000Z",
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/politics/cuba-denies-developing-drone-weapons-attack-us-calls-emergency-un-meeting",
+      "publishedAt": "2026-12-28T18:33:09.000Z",
       "readMinutes": null,
-      "headline": "Scientists turned fish cells into lasers",
-      "summary": "No word on whether the fish were ill-tempered, before or after the lasers.",
+      "headline": "Cuba denies developing drone weapons to attack US, calls for emergency UN meeting",
+      "summary": "Cuban Ambassador Ernesto Soberon Guzman denies Cuba built weapons to strike the U.S., calls America the \"only aggressor,\" and demands emergency U.N. talks.",
       "whyItMatters": null
     }
   ],

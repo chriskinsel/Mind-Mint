@@ -93,28 +93,34 @@
       {
         "url": "https://www.federalreserve.gov/feeds/press_all.xml",
         "source": "Federal Reserve",
-        "maxAgeHours": 336
+        "maxAgeHours": 336,
+        "tier": 1
       },
       {
         "url": "https://feeds.npr.org/1001/rss.xml",
-        "source": "NPR"
+        "source": "NPR",
+        "tier": 2
       },
       {
         "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
-        "source": "BBC"
+        "source": "BBC",
+        "tier": 2
       },
       {
         "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
-        "source": "Fox News"
+        "source": "Fox News",
+        "tier": 3
       },
       {
         "url": "https://feeds.arstechnica.com/arstechnica/index",
-        "source": "Ars Technica"
+        "source": "Ars Technica",
+        "tier": 3
       }
     ],
     "essays": [],
     "podcasts": [],
-    "_dead": "Removed after testing: feeds.a.dj.com (every WSJ path frozen ~700 days, service shut down) and finance.yahoo.com/news/rssindex (404). Verify a feed returns something dated this week before trusting it."
+    "_dead": "Removed after testing: feeds.a.dj.com (every WSJ path frozen ~700 days, service shut down) and finance.yahoo.com/news/rssindex (404). Verify a feed returns something dated this week before trusting it.",
+    "_tiers": "tier 1 = primary source (speaks for itself), 2 = major newsroom, 3 = everything else. Tier is what a source IS, not how often it publishes, and it stops the most recent story being treated as the most important one."
   },
   "voices": {
     "_comment": "People whose thinking you want in front of you. 'x' handles need an X/Twitter source we haven't solved yet; 'rss' works today.",

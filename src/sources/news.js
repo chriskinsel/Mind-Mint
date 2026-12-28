@@ -113,7 +113,13 @@ export function toIso(raw) {
 export const TOPIC_WORDS = {
   markets:    ['stocks', 'shares', 'equities', 'bond', 'yield', 'treasury', 'earnings',
                's&p', 'nasdaq', 'dow', 'index', 'rally', 'selloff', 'inflation', 'fed',
-               'rate cut', 'rate hike', 'ipo', 'dividend', 'oil', 'crude', 'gold'],
+               'rate cut', 'rate hike', 'ipo', 'dividend', 'oil', 'crude', 'gold',
+               // A central bank writes about markets in the language of bank
+               // supervision, so its own releases missed every word above and
+               // landed in "national".
+               'federal reserve', 'fomc', 'monetary policy', 'capital requirement',
+               'stress test', 'basel', 'bank supervision', 'discount rate',
+               'enforcement action', 'reserve bank', 'liquidity', 'refunding'],
   tech:       ['ai', 'artificial intelligence', 'chip', 'semiconductor', 'software',
                'cloud', 'startup', 'app', 'data center', 'model', 'openai', 'nvidia',
                'apple', 'google', 'microsoft', 'meta', 'amazon'],
@@ -145,7 +151,11 @@ export function looksLikeJunk(item, extra = []) {
   return [...JUNK_PATHS, ...extra].some((frag) => url.includes(frag));
 }
 
-export function classify(item, fallback = 'national') {
+// Returns the best topic and how strongly it matched. The strength matters:
+// a story matching nothing is not merely hard to file, it is usually not for
+// this brief at all — "Scientists turned fish cells into lasers" arrived via
+// the fallback and sat in a professional morning brief.
+export function topicMatch(item, fallback = 'national') {
   const hay = `${item.headline} ${item.summary}`.toLowerCase();
   let best = null;
   let bestScore = 0;
@@ -158,8 +168,10 @@ export function classify(item, fallback = 'national') {
     }, 0);
     if (score > bestScore) { best = topic; bestScore = score; }
   }
-  return bestScore > 0 ? best : fallback;
+  return { topic: bestScore > 0 ? best : fallback, matched: bestScore };
 }
+
+export const classify = (item, fallback = 'national') => topicMatch(item, fallback).topic;
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -189,6 +201,54 @@ export function dedupe(items) {
 // the badge, until something actually fetches article bodies.
 export const readMinutes = () => null;
 
+// Opinion wearing the costume of reporting. Outlets mark a column in the
+// headline rather than the URL: Fox prefixes the columnist in capitals
+// ("MICHAEL RUIZ: ...") and suffixes others with "| Bobby Burack". A column
+// may be worth reading, but it should not lead a brief ahead of a wire report.
+const COLUMN_MARKS = [
+  /^[A-Z][A-Z.\s'-]{3,30}:/,        // ALLCAPS byline prefix
+  /\|\s*[A-Z][a-z]+\s+[A-Z][a-z]+\s*$/ // "| Firstname Lastname" suffix
+];
+
+export function looksLikeColumn(item) {
+  const h = item.headline ?? '';
+  const url = (item.url ?? '').toLowerCase();
+  return COLUMN_MARKS.some((re) => re.test(h))
+    || ['/opinion/', '/commentary/', '/columns/', '/media/'].some((f) => url.includes(f));
+}
+
+// What a source is, not how often it publishes. A central bank describing its
+// own decision outranks a feature about fish, however recent the fish.
+// Set `tier` per feed in config; unset means tier 3.
+const TIER_SCORE = { 1: 1.0, 2: 0.65, 3: 0.35 };
+
+// Freshness decays rather than cliff-edges, so a six-hour-old wire report can
+// still outrank a ten-minute-old human-interest piece.
+function freshness(publishedAt, now) {
+  if (!publishedAt) return 0.3;                 // undated: present but not promoted
+  const hours = Math.max(0, (now - Date.parse(publishedAt)) / 3600000);
+  if (!Number.isFinite(hours)) return 0.3;
+  return 1 / (1 + hours / 8);                   // ~0.5 at 8h, ~0.25 at 24h
+}
+
+// The three things that decide a story's place, and their relative say.
+// Freshness leads because this is a morning brief, but not by so much that it
+// alone decides the lead — which was the whole bug.
+const W_FRESH = 1.0;
+const W_TIER = 0.9;
+const W_TOPIC = 0.5;
+const COLUMN_PENALTY = 0.45;
+const OFF_TOPIC_PENALTY = 0.6;
+
+export function score(item, { weightOf = {}, now = Date.now(), maxTopicWeight = 3 } = {}) {
+  const tier = TIER_SCORE[item.tier] ?? TIER_SCORE[3];
+  const topic = (weightOf[item.topic] ?? 1) / (maxTopicWeight || 1);
+  const base = freshness(item.publishedAt, now) * W_FRESH + tier * W_TIER + topic * W_TOPIC;
+  return base
+    - (looksLikeColumn(item) ? COLUMN_PENALTY : 0)
+    - (item.matched === 0 ? OFF_TOPIC_PENALTY : 0);
+}
+
 // How stale a story can be and still belong in a morning brief. A feed that
 // has not updated since last week should not fill the page.
 const MAX_AGE_HOURS = 48;
@@ -207,19 +267,17 @@ const PASSES = [{ perSource: 2, perTopic: 2 }, { perSource: Infinity, perTopic: 
 
 export function selectStories(items, topics = [], limit = 8, { now = Date.now() } = {}) {
   const weightOf = Object.fromEntries(topics.map((t) => [t.id, t.weight ?? 1]));
-  const cutoff = now - MAX_AGE_HOURS * 3600 * 1000;
+  const maxTopicWeight = Math.max(1, ...topics.map((t) => t.weight ?? 1));
 
   const ranked = dedupe(items.filter((it) => !looksLikeJunk(it)))
-    .map((it) => ({ ...it, topic: classify(it) }))
+    .map((it) => ({ ...it, ...topicMatch(it) }))
     // An undated story is kept: some feeds omit the date, and dropping them
     // would silently lose whole outlets.
     .filter((it) => !it.publishedAt
       || Date.parse(it.publishedAt) >= now - ageLimitFor(it, MAX_AGE_HOURS) * 3600 * 1000)
-    .sort((a, b) => {
-      const byTime = (Date.parse(b.publishedAt ?? 0) || 0) - (Date.parse(a.publishedAt ?? 0) || 0);
-      if (byTime !== 0) return byTime;
-      return (weightOf[b.topic] ?? 1) - (weightOf[a.topic] ?? 1);
-    });
+    .map((it) => ({ ...it, _score: score(it, { weightOf, now, maxTopicWeight }) }))
+    .sort((a, b) => b._score - a._score
+      || (Date.parse(b.publishedAt ?? 0) || 0) - (Date.parse(a.publishedAt ?? 0) || 0));
 
   const picked = [];
   const taken = new Set();
@@ -277,9 +335,12 @@ export async function fetchNews(feeds = [], topics = [], { fetchImpl = fetch, li
         }
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const maxAgeHours = typeof feed === 'string' ? undefined : feed.maxAgeHours;
-      collected.push(...parseFeed(await res.text(), name)
-        .map((it) => (Number.isFinite(maxAgeHours) ? { ...it, maxAgeHours } : it)));
+      const { maxAgeHours, tier } = typeof feed === 'string' ? {} : feed;
+      collected.push(...parseFeed(await res.text(), name).map((it) => ({
+        ...it,
+        ...(Number.isFinite(maxAgeHours) ? { maxAgeHours } : {}),
+        ...(Number.isFinite(tier) ? { tier } : {})
+      })));
     } catch (err) {
       // One dead outlet is not a dead brief.
       failures.push(`${name || url}: ${err.message}`);
