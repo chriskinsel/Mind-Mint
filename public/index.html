@@ -160,28 +160,22 @@
 
     <aside class="rail">
 
-      <section class="panel" id="holdings">
-        <div class="panel__head">
-          <h2 class="panel__title">Following</h2>
-          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
-        </div>
-        <div class="panel__body" id="holdings-body"></div>
-      </section>
-
       <section class="panel" id="watchlist">
         <div class="panel__head">
-          <h2 class="panel__title">On Watch</h2>
+          <h2 class="panel__title">Watchlist</h2>
           <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
         </div>
+        <div class="wl-key" aria-hidden="true"><span></span><span>30d</span><span>Today</span><span>Month</span></div>
         <div class="panel__body" id="watchlist-body"></div>
       </section>
 
-      <section class="panel" id="markets">
+      <section class="panel" id="movers">
         <div class="panel__head">
-          <h2 class="panel__title">Markets</h2>
+          <h2 class="panel__title">Movers</h2>
           <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
         </div>
-        <div class="panel__body" id="markets-body"></div>
+        <p class="panel__note">The day's biggest moves outside your list.</p>
+        <div class="panel__body" id="movers-body"></div>
       </section>
 
     </aside>

@@ -618,22 +618,68 @@ body[data-mode="deep"] .row:not([data-open="false"]) .row__detail { display: gri
 
 /* ------------------------------------------------------------- tickers -- */
 
-.q-row .row__trigger {
-  grid-template-columns: minmax(0, 1fr) 48px 4.75rem;
+/* Watchlist rows run two lines: a narrow rail cannot carry a name and three
+   figures on one. */
+.wl-row .row__trigger { display: grid; gap: 3px; padding: var(--s2) 0; }
+
+.wl__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); }
+.wl__sym  { font-family: var(--mono); font-size: 0.8125rem; font-weight: 600; letter-spacing: -0.01em; }
+.wl__last { font-family: var(--mono); font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.wl__bot, .wl-key {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px 3.25rem 3.25rem;
   align-items: center;
-  padding: 6px 0;
+  gap: var(--s2);
 }
 
-.q-row__id { min-width: 0; display: grid; gap: 1px; }
-.q-row__sym { font-family: var(--mono); font-size: 0.8125rem; font-weight: 600; letter-spacing: -0.01em; }
-.q-row__name {
+.wl__name {
   font-size: 0.6875rem; color: var(--ink-faint);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
-.q-row__nums { text-align: right; white-space: nowrap; display: grid; gap: 1px; }
-.q-row__last  { font-family: var(--mono); font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.q-row__delta { font-family: var(--mono); font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
+.wl__day, .wl__mo {
+  font-family: var(--mono); font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap;
+}
+.wl__mo { opacity: 0.75; }
+
+/* The column key, printed once instead of on every row. */
+.wl-key {
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding-bottom: var(--s1);
+}
+.wl-key span:nth-child(2) { text-align: center; }
+.wl-key span:nth-child(3), .wl-key span:nth-child(4) { text-align: right; }
+
+/* ------------------------------------------------------------- movers -- */
+
+.panel__note {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  margin: calc(var(--s2) * -1) 0 var(--s3);
+}
+
+.mv-row .row__trigger {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding: var(--s2) 0;
+}
+
+.mv__id { min-width: 0; display: grid; gap: 1px; }
+.mv__sym  { font-family: var(--mono); font-size: 0.8125rem; font-weight: 600; letter-spacing: -0.01em; }
+.mv__name {
+  font-size: 0.6875rem; color: var(--ink-faint);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.mv__delta {
+  font-family: var(--mono); font-size: 0.875rem; font-weight: 600;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
 
 .spark { display: block; width: 48px; height: 18px; }
 

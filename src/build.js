@@ -57,8 +57,8 @@ async function build() {
 
     weather:    WIRED.weather    ? null : sample.weather(profile.brand.location),
     markets:    WIRED.quotes     ? null : sample.markets(),
-    holdings:   WIRED.quotes     ? null : sample.holdings(profile.holdings),
     watchlist:  WIRED.quotes     ? null : sample.watchlist(profile.watchlist),
+    movers:     WIRED.quotes     ? null : sample.movers(),
     happenings: WIRED.happenings ? null : sample.happenings(),
     trends:     sample.trends(),
     stories:    WIRED.news       ? null : sample.stories(),

@@ -23,9 +23,10 @@ client-side poll for quotes only and leave the rest of the architecture alone.
 ```
 meta       edition label, generated time, brand, which sections are still sample
 weather    now, today (high/low/summary/sun), days[] for the week ahead
-markets    status, tape[], groups[] (indices, rates, commodities, fx)
-holdings   tickers you own, with an optional per-ticker return
-watchlist  tickers with thesis and trigger
+markets    status, statusNote, nextEvent, tape[]
+watchlist  tickers with last, changePct (today), monthPct, a 30-day spark,
+           a note on why it's there and an optional trigger
+movers     the day's biggest moves market-wide, each with a one-line reason
 happenings dated events with type and importance, a month out
 trends     title, summary, whyItMatters, series{label, unit, points[]}
 stories    headline, topic, source, summary, whyItMatters, weight
@@ -36,12 +37,19 @@ quote      one a day, rotated out of config/library.json
 ```
 
 Every quote-shaped object is `{ symbol, name, last, change, changePct, spark[] }`,
-so one render function draws them all.
+so one render function draws them all. Watchlist rows add `monthPct`, and their
+`spark` spans the month rather than the day, so the shape and the month figure
+beside it tell the same story.
 
-Sightline never computes what your holdings are worth. There are no share
-counts in the config and no portfolio total anywhere in the data. You get the
-tickers you own and how they moved; what that adds up to is your business, and
-keeping it out means the page is safe to leave open on a screen.
+Nothing in here is a position. No share counts, no cost basis, no returns, no
+portfolio total — the config has nowhere to put them. `brief.json` is published
+to a public URL on every build and every past edition stays in git, so the rule
+is not a preference: anything private would be permanently published. The
+watchlist is a list of things worth watching, which is an opinion, not a
+holding.
+
+`movers` is deliberately market-wide rather than drawn from the watchlist. The
+question it answers is what moved that you weren't already watching.
 
 ## The row
 

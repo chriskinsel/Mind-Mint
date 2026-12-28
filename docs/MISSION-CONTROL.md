@@ -40,8 +40,9 @@ and verified; the content is entirely fictional. That is the whole backlog.
    never run — it isn't imported by the build and the hosts were only just
    allowed. Smallest possible first real source, and a working template for
    the rest.
-2. **Markets.** Real quotes for the tape, Following, On Watch and the Markets
-   rail. One free-tier key, fetched once per build.
+2. **Markets.** Real quotes for the tape, the watchlist and movers. One
+   free-tier key, fetched once per build. Movers needs a gainers/losers
+   endpoint or a universe to rank, which most free tiers do provide.
 3. **News.** The biggest single lift, and the one that removes `Placeholder:`
    from the page. RSS, so no key and no per-call limit.
 4. **The story format.** The brand book's *What happened / Why it matters /

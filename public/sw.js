@@ -10,7 +10,7 @@
 // So on a plane you get yesterday's brief rather than a blank page, and on
 // wifi you always get today's.
 
-const VERSION = 'mind-mint-v3';
+const VERSION = 'mind-mint-v4';
 const SHELL = `${VERSION}-shell`;
 const DATA  = `${VERSION}-data`;
 const FONTS = `${VERSION}-fonts`;

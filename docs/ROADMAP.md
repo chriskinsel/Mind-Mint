@@ -6,7 +6,7 @@ half-wired.
 ## Week 1 — The shell (done)
 
 - [x] Project structure, build pipeline, dev server
-- [x] Full page design: tape, holdings, watchlist, markets, happenings, trends,
+- [x] Full page design: tape, watchlist, movers, happenings, trends,
       stories, voices, challenge
 - [x] Glance/Expand, topic filters, mark-read, saved tray, notes, keyboard nav,
       light and dark
@@ -21,7 +21,7 @@ half-wired.
 
 ## Week 2 — Real market data
 
-Replace `sample.markets()`, `sample.holdings()` and `sample.watchlist()`.
+Replace `sample.markets()`, `sample.watchlist()` and `sample.movers()`.
 
 - [ ] `src/sources/quotes.js` — quotes and daily history for every symbol in
       `config/profile.json`

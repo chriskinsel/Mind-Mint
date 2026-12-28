@@ -178,51 +178,68 @@ function renderQuote(q) {
 
 /* ---- tickers -------------------------------------------------------- */
 
-function quoteTrigger(q) {
+// Two lines per row, because a rail is narrow and three figures abreast of a
+// name does not fit: symbol and price on top, then name, month shape, and the
+// two changes. The sparkline spans the month so it matches the month figure
+// beside it rather than telling a second, shorter story.
+function watchTrigger(q) {
   return [
-    h('span', { class: 'q-row__id' },
-      h('span', { class: 'q-row__sym' }, q.symbol),
-      h('span', { class: 'q-row__name' }, q.name)
+    h('span', { class: 'wl__top' },
+      h('span', { class: 'wl__sym' }, q.symbol),
+      h('span', { class: 'wl__last' }, price(q.last, q.unit))
     ),
-    sparkline(q.spark, q.changePct),
-    h('span', { class: 'q-row__nums' },
-      h('span', { class: 'q-row__last' }, price(q.last, q.unit)),
-      h('span', { class: `q-row__delta ${signClass(q.changePct)}` }, pct(q.changePct))
+    h('span', { class: 'wl__bot' },
+      h('span', { class: 'wl__name' }, q.name),
+      sparkline(q.spark, q.monthPct),
+      h('span', { class: `wl__day ${signClass(q.changePct)}` }, pct(q.changePct)),
+      h('span', { class: `wl__mo ${signClass(q.monthPct)}` }, pct(q.monthPct))
     )
   ];
 }
 
-function renderHoldings(holdings) {
-  $('#holdings-body').replaceChildren(...holdings.map((p) => {
-    const id = p.symbol.replace(/\W/g, '');
+function renderWatchlist(items) {
+  if (!items || !items.length) { $('#watchlist').hidden = true; return; }
+  $('#watchlist').hidden = false;
+  $('#watchlist-body').replaceChildren(...items.map((w) => {
+    const id = w.symbol.replace(/\W/g, '');
     const field = h('textarea', {
       class: 'note-field', id: `note-${id}`,
       placeholder: 'Anything you want to remember about this one…',
-      oninput: (e) => store.setNote(p.symbol, e.target.value)
+      oninput: (e) => store.setNote(w.symbol, e.target.value)
     });
-    field.value = store.note(p.symbol);
+    field.value = store.note(w.symbol);
 
-    return row('q-row', {
-      trigger: quoteTrigger(p),
+    return row('wl-row', {
+      trigger: watchTrigger(w),
       detail: [
-        p.note && h('p', { class: 'why why--signal' }, h('b', {}, 'Why it\'s here'), p.note),
+        w.note && h('p', { class: 'why why--signal' }, h('b', {}, 'Why it\'s here'), w.note),
+        w.trigger && h('div', { class: 'kv' },
+          h('span', { class: 'trigger-badge' }, w.trigger)
+        ),
         field
       ]
     });
   }));
 }
 
-function renderWatchlist(items) {
-  $('#watchlist-body').replaceChildren(...items.map((w) =>
-    row('q-row', {
-      trigger: quoteTrigger(w),
-      detail: [
-        w.thesis && h('p', {}, w.thesis),
-        h('div', { class: 'kv' },
-          w.trigger && h('span', { class: 'trigger-badge' }, w.trigger),
-          w.nextEvent && h('span', {}, w.nextEvent)
-        )
-      ]
+// Market-wide, deliberately: the question this answers is what moved that you
+// weren't already watching. The reason sits in the detail like every other
+// row on the page, so Expand opens all six at once.
+function renderMovers(movers) {
+  // A visitor who was here before the contract changed can be holding a
+  // cached brief with no movers in it. Hide the panel rather than throw.
+  if (!movers || !movers.length) { $('#movers').hidden = true; return; }
+  $('#movers').hidden = false;
+  $('#movers-body').replaceChildren(...movers.map((m) =>
+    row('mv-row', {
+      trigger: [
+        h('span', { class: 'mv__id' },
+          h('span', { class: 'mv__sym' }, m.symbol),
+          h('span', { class: 'mv__name' }, m.name)
+        ),
+        h('span', { class: `mv__delta ${signClass(m.changePct)}` }, pct(m.changePct))
+      ],
+      detail: [m.why && h('p', {}, m.why)]
     })
   ));
 }
@@ -236,14 +253,6 @@ function renderMarkets(markets) {
     )
   ));
   $('#market-status').textContent = markets.statusNote;
-
-  $('#markets-body').replaceChildren(...markets.groups.flatMap((g) => [
-    h('h3', { class: 'eyebrow group-label' }, g.label),
-    ...g.items.map((q) => row('q-row', {
-      trigger: quoteTrigger(q),
-      detail: q.note ? [h('p', {}, q.note)] : null
-    }))
-  ]));
 }
 
 /* ---- happenings ----------------------------------------------------- */
@@ -579,8 +588,8 @@ async function boot() {
   renderMasthead(brief.meta);
   renderWeather(brief.weather);
   renderMarkets(brief.markets);
-  renderHoldings(brief.holdings);
   renderWatchlist(brief.watchlist);
+  renderMovers(brief.movers);
   renderHappenings('today');
   renderStories(brief.stories, brief.meta.topics);
   renderTrends(brief.trends);

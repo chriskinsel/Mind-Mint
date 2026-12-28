@@ -64,90 +64,54 @@ export function markets() {
       quote('CL=F',  'WTI',         71.44, -0.85, 106),
       quote('GC=F',  'Gold',      2718.30, 0.44, 107),
       quote('BTC-USD','Bitcoin',  97240.00, 1.92, 108)
-    ],
-
-    groups: [
-      {
-        id: 'indices', label: 'Indices',
-        items: [
-          quote('^GSPC', 'S&P 500',  6184.21, 0.31, 201),
-          quote('^IXIC', 'Nasdaq',  20412.88, 0.58, 202),
-          quote('^DJI',  'Dow',     44980.10, -0.12, 203),
-          quote('^RUT',  'Russell 2000', 2341.55, -0.74, 204),
-          quote('^VIX',  'VIX',        14.62, -3.40, 205)
-        ]
-      },
-      {
-        id: 'rates', label: 'Rates & credit',
-        items: [
-          quote('DGS2',  '2-year',   4.11, 0.74, 206, { unit: '%' }),
-          quote('DGS10', '10-year',  4.38, 1.15, 207, { unit: '%' }),
-          quote('DGS30', '30-year',  4.61, 0.88, 208, { unit: '%' }),
-          quote('T10Y2Y','10Y–2Y spread', 0.27, 7.20, 209, { unit: '%', note: 'Positive. Un-inverted since 2024.' }),
-          quote('MORTGAGE30US', '30Y mortgage', 6.54, -0.30, 210, { unit: '%' })
-        ]
-      },
-      {
-        id: 'commodities', label: 'Commodities',
-        items: [
-          quote('CL=F', 'WTI crude',   71.44, -0.85, 211, { unit: '$' }),
-          quote('GC=F', 'Gold',      2718.30, 0.44, 212, { unit: '$' }),
-          quote('HG=F', 'Copper',       4.41, 1.34, 213, { unit: '$' }),
-          quote('NG=F', 'Nat gas',      3.12, -2.10, 214, { unit: '$' })
-        ]
-      },
-      {
-        id: 'fx', label: 'FX & crypto',
-        items: [
-          quote('DX-Y.NYB', 'Dollar index', 104.82, -0.22, 215),
-          quote('EURUSD=X', 'EUR/USD',        1.0712, 0.18, 216),
-          quote('BTC-USD',  'Bitcoin',    97240.00, 1.92, 217),
-          quote('ETH-USD',  'Ethereum',     3418.60, 2.44, 218)
-        ]
-      }
     ]
   };
 }
 
-export function holdings(entries) {
+export function watchlist(entries) {
+  // Day move and month-to-date move for each symbol. Both invented.
   const priced = {
-    'AAPL':  { name: 'Apple',              last: 231.40, changePct: 0.52, seed: 301 },
-    'MSFT':  { name: 'Microsoft',          last: 438.12, changePct: 0.91, seed: 302 },
-    'BRK.B': { name: 'Berkshire Hathaway', last: 471.05, changePct: -0.18, seed: 303 },
-    'VTI':   { name: 'Vanguard Total Mkt', last: 298.77, changePct: 0.34, seed: 304 },
-    'O':     { name: 'Realty Income',      last:  54.18, changePct: -1.42, seed: 305 }
+    'AAPL':  { name: 'Apple',               last: 231.40, day:  0.52, month:  4.1, seed: 301 },
+    'MSFT':  { name: 'Microsoft',           last: 438.12, day:  0.91, month:  2.8, seed: 302 },
+    'BRK.B': { name: 'Berkshire Hathaway',  last: 471.05, day: -0.18, month:  1.4, seed: 303 },
+    'VTI':   { name: 'Vanguard Total Mkt',  last: 298.77, day:  0.34, month:  2.2, seed: 304 },
+    'NVDA':  { name: 'NVIDIA',              last: 141.22, day:  1.84, month: -3.6, seed: 305 },
+    'O':     { name: 'Realty Income',       last:  54.18, day: -1.42, month: -5.1, seed: 306 },
+    'TLT':   { name: '20+ Yr Treasury',     last:  88.14, day: -0.61, month: -2.9, seed: 307 },
+    'URA':   { name: 'Uranium ETF',         last:  34.90, day:  2.21, month:  8.7, seed: 308 }
   };
 
   return entries.map((e) => {
-    const p = priced[e.symbol] || { name: e.symbol, last: 100, changePct: 0, seed: 399 };
-    const q = quote(e.symbol, p.name, p.last, p.changePct, p.seed);
+    const p = priced[e.symbol] || { name: e.symbol, last: 100, day: 0, month: 0, seed: 399 };
     return {
-      ...q,
-      note: e.note || '',
-      // Per-ticker return, if you told us what you paid. Never a portfolio total.
-      note: e.note ?? null
+      ...quote(e.symbol, p.name, p.last, p.day, p.seed),
+      // The sparkline spans the month, so the shape and the month figure
+      // below it tell the same story rather than two different ones.
+      spark: walk(p.last, p.month, p.seed + 50),
+      monthPct: p.month,
+      note: e.note ?? null,
+      trigger: e.trigger ?? null
     };
   });
 }
 
-export function watchlist(entries) {
-  const priced = {
-    'NVDA': { name: 'NVIDIA',        last: 141.22, changePct: 1.84, seed: 401, nextEvent: 'Q4 earnings · Feb 18' },
-    'UNH':  { name: 'UnitedHealth',  last: 318.40, changePct: -0.92, seed: 402, nextEvent: 'Q4 earnings · Jan 14' },
-    'PLD':  { name: 'Prologis',      last: 108.75, changePct: -1.10, seed: 403, nextEvent: 'Q4 earnings · Jan 21' },
-    'TLT':  { name: '20+ Yr Treasury',last: 88.14, changePct: -0.61, seed: 404, nextEvent: 'FOMC · Jan 27–28' },
-    'URA':  { name: 'Uranium ETF',   last:  34.90, changePct: 2.21, seed: 405, nextEvent: 'No scheduled catalyst' }
-  };
-
-  return entries.map((e) => {
-    const p = priced[e.symbol] || { name: e.symbol, last: 100, changePct: 0, seed: 499, nextEvent: '' };
-    return {
-      ...quote(e.symbol, p.name, p.last, p.changePct, p.seed),
-      thesis: e.thesis || '',
-      trigger: e.trigger || '',
-      nextEvent: p.nextEvent
-    };
-  });
+// The day's most notable moves, market-wide — not from the watchlist. The
+// point of this section is what moved that you weren't already watching.
+export function movers() {
+  const rows = [
+    ['SMCI', 'Super Micro',       41.80,  9.2, 'Raised full-year guidance on datacenter orders'],
+    ['LULU', 'Lululemon',        298.14, -7.6, 'Holiday comparable sales came in short'],
+    ['RIVN', 'Rivian',            14.62,  6.8, 'Smaller quarterly loss than expected'],
+    ['DG',   'Dollar General',    78.33, -5.3, 'Cut the margin outlook on heavier markdowns'],
+    ['MU',   'Micron',           112.07,  4.1, 'Memory pricing guidance above consensus'],
+    ['PFE',  'Pfizer',            25.91, -4.2, 'Late-stage trial missed its primary endpoint']
+  ];
+  return rows
+    .map(([symbol, name, last, changePct, why], i) => ({
+      ...quote(symbol, name, last, changePct, 600 + i),
+      why
+    }))
+    .sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct));
 }
 
 export function happenings() {
