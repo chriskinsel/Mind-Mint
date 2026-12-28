@@ -118,9 +118,62 @@
       }
     ],
     "essays": [],
-    "podcasts": [],
+    "podcasts": [
+      {
+        "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn",
+        "author": "Steven Bartlett",
+        "outlet": "The Diary Of A CEO"
+      },
+      {
+        "url": "https://feeds.megaphone.fm/modernwisdom",
+        "author": "Chris Williamson",
+        "outlet": "Modern Wisdom"
+      },
+      {
+        "url": "https://feeds.megaphone.fm/hubermanlab",
+        "author": "Andrew Huberman",
+        "outlet": "Huberman Lab"
+      },
+      {
+        "url": "https://feeds.megaphone.fm/on-purpose",
+        "author": "Jay Shetty",
+        "outlet": "On Purpose"
+      },
+      {
+        "url": "https://feeds.simplecast.com/AAvup9Zz",
+        "author": "Lewis Howes",
+        "outlet": "The School of Greatness"
+      },
+      {
+        "url": "https://rss.art19.com/tim-ferriss-show",
+        "author": "Tim Ferriss",
+        "outlet": "The Tim Ferriss Show"
+      },
+      {
+        "url": "https://rss2.flightcast.com/zz5nwp81tktx53wb8fw6qq7j.xml",
+        "author": "Alex Hormozi",
+        "outlet": "The Game"
+      },
+      {
+        "url": "https://feeds.simplecast.com/UCwaTX1J",
+        "author": "Mel Robbins",
+        "outlet": "The Mel Robbins Podcast"
+      },
+      {
+        "url": "https://rss2.flightcast.com/tqy28xwphexirbmvwo2x9b9s.xml",
+        "author": "Leila Hormozi",
+        "outlet": "Build"
+      },
+      {
+        "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/0e563f45-9d14-4ce8-8ef0-ae32006cd7e7/0d4cc74d-fff7-4b89-8818-ae32006cd7f0/podcast.rss",
+        "author": "Malcolm Gladwell",
+        "outlet": "Revisionist History"
+      }
+    ],
     "_dead": "Removed after testing: feeds.a.dj.com (every WSJ path frozen ~700 days, service shut down) and finance.yahoo.com/news/rssindex (404). Verify a feed returns something dated this week before trusting it.",
-    "_tiers": "tier 1 = primary source (speaks for itself), 2 = major newsroom, 3 = everything else. Tier is what a source IS, not how often it publishes, and it stops the most recent story being treated as the most important one."
+    "_tiers": "tier 1 = primary source (speaks for itself), 2 = major newsroom, 3 = everything else. Tier is what a source IS, not how often it publishes, and it stops the most recent story being treated as the most important one.",
+    "_essays_note": "Empty on purpose. Chris reads Gladwell, Brene Brown and business and self-improvement books \u2014 books have no feed. Gladwell is covered by Revisionist History below. If a writer you follow starts a Substack, add it here as {url, author, outlet} and it joins the same section.",
+    "_podcasts_note": "Feed URLs come from Apple's podcast directory, not guesswork, and each was checked for a recent episode before it went in. Four of Chris's shows are missing because Apple rate-limited the lookups: Jocko, The Ultimate Human, BigDeal, Higherup Wellness and The Pocket. Add them by pasting the RSS URL your podcast app shares."
   },
   "voices": {
     "_comment": "People whose thinking you want in front of you. 'x' handles need an X/Twitter source we haven't solved yet; 'rss' works today.",

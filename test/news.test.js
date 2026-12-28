@@ -333,3 +333,55 @@ test('an undated story is kept rather than silently losing its outlet', () => {
   ], [], 8, { now: NOW });
   assert.equal(stories.length, 1);
 });
+
+/* ------------------------------------------ podcast URL fallbacks -- */
+/* Of ten real podcast feeds, four carried no per-episode <link> at all and
+ * one carried five in nine hundred episodes. Requiring <link> discarded those
+ * shows silently, and the section filled with duplicates from the rest.      */
+
+const episode = (inner) => `<rss><channel><title>Show</title><item>
+  <title>An episode</title><pubDate>Mon, 28 Dec 2026 09:00:00 GMT</pubDate>
+  <description>Notes.</description>${inner}</item></channel></rss>`;
+
+test('a real link still wins over every fallback', () => {
+  const [it] = parseFeed(episode(`
+    <link>https://show.example.com/ep/1</link>
+    <guid isPermaLink="true">https://guid.example.com/1</guid>
+    <enclosure url="https://audio.example.com/1.mp3" type="audio/mpeg"/>`));
+  assert.equal(it.url, 'https://show.example.com/ep/1');
+});
+
+test('a permalink guid stands in when there is no link', () => {
+  const [it] = parseFeed(episode('<guid isPermaLink="true">https://guid.example.com/1</guid>'));
+  assert.equal(it.url, 'https://guid.example.com/1');
+});
+
+test('a guid marked as not a permalink is not used as one', () => {
+  const [it] = parseFeed(episode(`
+    <guid isPermaLink="false">https://guid.example.com/1</guid>
+    <enclosure url="https://audio.example.com/1.mp3" type="audio/mpeg"/>`));
+  assert.equal(it.url, 'https://audio.example.com/1.mp3', 'must skip to the enclosure');
+});
+
+test('an opaque guid is not mistaken for a URL', () => {
+  const [it] = parseFeed(episode(`
+    <guid>e8b1f2a4-0000-4a11-9c3d-abc123</guid>
+    <enclosure url="https://audio.example.com/1.mp3" type="audio/mpeg"/>`));
+  assert.equal(it.url, 'https://audio.example.com/1.mp3');
+});
+
+test('the audio file is the last resort, and better than dropping the episode', () => {
+  const [it] = parseFeed(episode('<enclosure url="https://audio.example.com/1.mp3" type="audio/mpeg"/>'));
+  assert.equal(it.url, 'https://audio.example.com/1.mp3');
+});
+
+test('an episode with no link, guid or enclosure is still dropped', () => {
+  // There has to be somewhere to send the reader.
+  assert.deepEqual(parseFeed(episode('')), []);
+});
+
+test('a guid default is treated as a permalink, per the RSS spec', () => {
+  // isPermaLink defaults to true when the attribute is absent.
+  const [it] = parseFeed(episode('<guid>https://guid.example.com/1</guid>'));
+  assert.equal(it.url, 'https://guid.example.com/1');
+});

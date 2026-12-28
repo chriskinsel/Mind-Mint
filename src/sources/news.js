@@ -59,6 +59,24 @@ const tag = (xml, name) => {
   return m ? m[1] : '';
 };
 
+// Podcast feeds routinely omit a per-episode <link>: of ten real shows, four
+// carried none at all and one carried five in nine hundred episodes. Requiring
+// <link> silently discarded those shows entirely. An episode without a link
+// still identifies itself — by a permalink guid, or by the audio file it
+// points at — and either is a better answer than dropping it.
+function guidPermalink(block) {
+  const m = /<guid([^>]*)>([^<]*)<\/guid>/i.exec(block);
+  if (!m) return '';
+  const isPermalink = !/ispermalink\s*=\s*["']false["']/i.test(m[1]);
+  const value = decodeEntities(m[2]).trim();
+  return isPermalink && /^https?:\/\//i.test(value) ? value : '';
+}
+
+function enclosureUrl(block) {
+  const m = /<enclosure\b[^>]*\burl\s*=\s*["']([^"']+)["']/i.exec(block);
+  return m ? decodeEntities(m[1]).trim() : '';
+}
+
 // Atom puts the URL in an attribute and may offer several links; the
 // alternate one is the article, the self one is the feed.
 function atomLink(entry) {
@@ -81,7 +99,9 @@ export function parseFeed(xml = '', source = '') {
 
   return blocks.map((block) => {
     const headline = toText(tag(block, 'title'));
-    const url = isAtom ? decodeEntities(atomLink(block)).trim() : toText(tag(block, 'link'));
+    const url = isAtom
+      ? decodeEntities(atomLink(block)).trim()
+      : (toText(tag(block, 'link')) || guidPermalink(block) || enclosureUrl(block));
     const when = tag(block, 'pubDate') || tag(block, 'published')
               || tag(block, 'updated')  || tag(block, 'dc:date');
     const summary = toText(tag(block, 'description') || tag(block, 'summary')

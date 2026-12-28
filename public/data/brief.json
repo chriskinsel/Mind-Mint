@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T21:14:58.460Z",
+    "generatedAt": "2026-12-28T21:45:26.740Z",
     "edition": "Monday, December 28, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -60,7 +60,7 @@
   "weather": {
     "location": "Nashville, Tennessee",
     "now": {
-      "temp": 43,
+      "temp": 42,
       "feelsLike": 38,
       "condition": "Overcast",
       "icon": "cloudy"
