@@ -25,3 +25,31 @@ export function bigIdeas(library, ymd, count = 2) {
   return Array.from({ length: Math.min(count, list.length) },
     (_, i) => list[(start + i) % list.length]);
 }
+
+// The Challenge module rotates like the quotes, but one of its four fields is
+// a live number. The curated text names a FRED series; the build hands in the
+// values it already fetched for Trends, so no extra request is made.
+export function challengeOfTheDay(library, ymd, series = {}) {
+  const list = library.challenges || [];
+  if (!list.length) return null;
+  const pick = list[dayNumber(ymd) % list.length];
+  const spec = pick.number;
+  if (!spec?.series) return pick;
+
+  const points = series[spec.series];
+  const latest = points?.[points.length - 1];
+  return {
+    ...pick,
+    number: {
+      // Falls back to the curated label alone rather than printing a stale or
+      // invented figure: a number with no reading behind it is worse than none.
+      value: latest
+        ? `${(latest.value * (spec.scale ?? 1)).toFixed(spec.decimals ?? 0)}${spec.suffix ?? ''}`
+        : null,
+      asOf: latest?.date ?? null,
+      label: spec.label,
+      context: spec.context,
+      source: `FRED series ${spec.series}`
+    }
+  };
+}

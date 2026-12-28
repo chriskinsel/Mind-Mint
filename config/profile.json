@@ -115,6 +115,21 @@
         "url": "https://feeds.arstechnica.com/arstechnica/index",
         "source": "Ars Technica",
         "tier": 3
+      },
+      {
+        "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+        "source": "WSJ Markets",
+        "tier": 2
+      },
+      {
+        "url": "https://feeds.content.dowjones.io/public/rss/RSSWSJD",
+        "source": "WSJ Tech",
+        "tier": 2
+      },
+      {
+        "url": "https://techcrunch.com/feed/",
+        "source": "TechCrunch",
+        "tier": 3
       }
     ],
     "essays": [],
@@ -195,7 +210,7 @@
         "outlet": "Unlocking Us"
       }
     ],
-    "_dead": "Removed after testing: feeds.a.dj.com (every WSJ path frozen ~700 days, service shut down) and finance.yahoo.com/news/rssindex (404). Verify a feed returns something dated this week before trusting it.",
+    "_dead": "Removed after testing: finance.yahoo.com/news/rssindex (404) and feeds.feedburner.com/CalculatedRisk (the blog ended; newest post is over a year old and titled 'This is the End and a New Beginning'). The old WSJ host feeds.a.dj.com was frozen at roughly 700 days and is retired; Dow Jones now serves the same sections from feeds.content.dowjones.io, which is live and in the list above. CNBC and BLS return 403 to automated clients, so they would fail on a scheduled runner too; Treasury has removed its RSS entirely.",
     "_tiers": "tier 1 = primary source (speaks for itself), 2 = major newsroom, 3 = everything else. Tier is what a source IS, not how often it publishes, and it stops the most recent story being treated as the most important one.",
     "_essays_note": "Empty on purpose. Chris reads Gladwell, Brene Brown and business and self-improvement books \u2014 books have no feed. Gladwell is covered by Revisionist History below. If a writer you follow starts a Substack, add it here as {url, author, outlet} and it joins the same section.",
     "_podcasts_note": "Every feed URL here was fetched and checked for a recent episode before it went in; none is a guess. Apple's directory supplied the first ten, then started returning 403 to this machine, so the rest came from Podnews \u2014 which resolves a show by its Apple ID, e.g. podnews.net/podcast/1736593333. Unlocking Us is included but DORMANT: its newest episode is over two years old, so it cannot pass the 21-day window and contributes nothing until Brene Brown resumes it, at which point it works with no change. 'The Pocket' is missing because the name is too generic to identify \u2014 send its RSS URL from your podcast app and it goes straight in. Jocko's feed links every episode to the show homepage rather than an episode page; that is what their feed carries."

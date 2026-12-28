@@ -1,8 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  decodeEntities, toText, toIso, parseFeed, classify, fingerprint,
-  dedupe, readMinutes, selectStories, fetchNews, looksLikeJunk
+  classify, decodeEntities, dedupe, fetchNews, fingerprint, looksLikeFiller, looksLikeJunk, parseFeed, readMinutes, selectStories, toIso, toText
 } from '../src/sources/news.js';
 
 /* Fixtures shaped like what outlets actually send, warts included. */
@@ -384,4 +383,36 @@ test('a guid default is treated as a permalink, per the RSS spec', () => {
   // isPermaLink defaults to true when the attribute is absent.
   const [it] = parseFeed(episode('<guid>https://guid.example.com/1</guid>'));
   assert.equal(it.url, 'https://guid.example.com/1');
+});
+
+test('looksLikeFiller catches the wire digests the financial desks publish', () => {
+  // These exist to be skimmed by traders through the day. They are a column
+  // of one-line notes, and they compete for a slot against actual stories.
+  for (const headline of [
+    'Basic Materials Roundup: Market Talk',
+    'Energy Roundup: Market Talk',
+    'Press Release: Acme Corp Announces Results',
+    'What to Watch in Markets This Week',
+    'Stocks to Watch: Nvidia, Tesla'
+  ]) {
+    assert.ok(looksLikeFiller({ headline }), headline);
+    assert.ok(looksLikeJunk({ headline, url: 'https://wsj.com/articles/x' }), headline);
+  }
+});
+
+test('looksLikeFiller leaves real stories alone', () => {
+  for (const headline of [
+    'U.S. Stocks Decline Slightly After Cuba Strike',
+    'Nvidia beats expectations as datacenter revenue climbs',
+    'Fed holds rates steady, signals two cuts next year',
+    'Anthropic files confidentially for an IPO',
+    'The market talked itself into a recession that never came'
+  ]) {
+    assert.ok(!looksLikeFiller({ headline }), headline);
+  }
+});
+
+test('looksLikeFiller tolerates a missing headline', () => {
+  assert.equal(looksLikeFiller({}), false);
+  assert.equal(looksLikeFiller({ headline: '' }), false);
 });

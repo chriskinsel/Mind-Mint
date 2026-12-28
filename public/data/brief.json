@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T23:01:07.428Z",
+    "generatedAt": "2026-12-28T23:39:55.375Z",
     "edition": "Monday, December 28, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -12,8 +12,7 @@
     "dataMode": "sample",
     "sampleSections": [
       "quotes",
-      "trends",
-      "challenge"
+      "weather"
     ],
     "today": "2026-12-28",
     "topics": [
@@ -57,61 +56,61 @@
     }
   },
   "weather": {
-    "location": "Nashville, Tennessee",
+    "location": "Nashville, TN",
     "now": {
-      "temp": 41,
-      "feelsLike": 38,
-      "condition": "Overcast",
-      "icon": "cloudy"
+      "temp": 38,
+      "feelsLike": 33,
+      "condition": "Partly cloudy",
+      "icon": "partly"
     },
     "today": {
-      "high": 43,
-      "low": 37,
-      "precipChance": 1,
-      "sunrise": "6:57a",
-      "sunset": "4:40p",
-      "summary": "Steady around 43°. Dry all week."
+      "high": 47,
+      "low": 31,
+      "precipChance": 10,
+      "sunrise": "6:52a",
+      "sunset": "4:38p",
+      "summary": "Cold start, mild by mid-afternoon. Wind out of the southwest. No rain until Tuesday."
     },
     "days": [
       {
+        "date": "2026-12-28",
+        "high": 51,
+        "low": 36,
+        "condition": "Cloudy",
+        "icon": "cloudy",
+        "precipChance": 20
+      },
+      {
         "date": "2026-12-29",
-        "high": 42,
-        "low": 31,
-        "precipChance": 4,
-        "condition": "Overcast",
-        "icon": "cloudy"
+        "high": 44,
+        "low": 38,
+        "condition": "Rain",
+        "icon": "rain",
+        "precipChance": 80
       },
       {
         "date": "2026-12-30",
-        "high": 47,
-        "low": 31,
-        "precipChance": 0,
-        "condition": "Overcast",
-        "icon": "cloudy"
+        "high": 39,
+        "low": 27,
+        "condition": "Clearing",
+        "icon": "clear",
+        "precipChance": 10
       },
       {
         "date": "2026-12-31",
-        "high": 52,
-        "low": 35,
-        "precipChance": 3,
-        "condition": "Mostly clear",
-        "icon": "clear"
+        "high": 42,
+        "low": 26,
+        "condition": "Sunny",
+        "icon": "clear",
+        "precipChance": 0
       },
       {
         "date": "2027-01-01",
-        "high": 55,
-        "low": 39,
-        "precipChance": 24,
-        "condition": "Overcast",
-        "icon": "cloudy"
-      },
-      {
-        "date": "2027-01-02",
-        "high": 55,
-        "low": 49,
-        "precipChance": 24,
-        "condition": "Cloudy",
-        "icon": "cloudy"
+        "high": 36,
+        "low": 24,
+        "condition": "Snow showers",
+        "icon": "snow",
+        "precipChance": 60
       }
     ]
   },
@@ -838,95 +837,218 @@
   "trends": [
     {
       "id": "curve",
-      "title": "The yield curve is positive again, and nobody is celebrating",
-      "summary": "The 10Y–2Y spread has been positive for most of two years after the longest inversion on record. Historically, un-inversion is the part of the cycle that precedes trouble, not the part that ends it.",
-      "whyItMatters": "If you own long-duration assets (your TLT watch, your REIT position), the shape of the curve is the whole trade. A steepener driven by the long end rising is a very different world from one driven by the front end falling.",
-      "series": {
-        "label": "10Y–2Y spread, bps",
-        "unit": "bps",
-        "points": [
-          -48,
-          -41,
-          -33,
-          -20,
-          -8,
-          2,
-          9,
-          14,
-          11,
-          18,
-          23,
-          27
-        ]
-      },
+      "title": "The shape of the yield curve",
+      "summary": "The gap between the 10-year and the 2-year Treasury is the market's view of whether the future is riskier than the present. It spent the longest stretch on record inverted, meaning the short end paid more, and has since come back above zero.",
+      "whyItMatters": "Almost every rate that touches a household (a mortgage, a car loan, a savings yield) is priced off some point on this curve. Its shape, not just its level, decides whether borrowing long is cheaper than borrowing short.",
       "tags": [
         "rates",
         "macro"
-      ]
-    },
-    {
-      "id": "power",
-      "title": "Datacenter power demand is becoming a utilities story",
-      "summary": "Load growth forecasts from regional grid operators have been revised up repeatedly. The constraint on AI buildout is shifting from chips to interconnect queues and transformers.",
-      "whyItMatters": "This is the second-order trade behind your NVDA watch. The picks-and-shovels layer is now electrical equipment, independent power producers, and anything with a long-term power purchase agreement.",
+      ],
       "series": {
-        "label": "Forecast US load growth, % per year",
+        "label": "10-year minus 2-year Treasury, %",
         "unit": "%",
         "points": [
-          0.4,
+          0.28,
+          0.34,
+          0.25,
+          0.3,
           0.5,
           0.5,
-          0.8,
-          1.2,
-          1.9,
-          2.4,
-          2.6,
-          2.8,
-          3,
-          3.1,
-          3.2
+          0.5,
+          0.53,
+          0.56,
+          0.57,
+          0.56,
+          0.62,
+          0.65,
+          0.64,
+          0.5,
+          0.54,
+          0.54,
+          0.27,
+          0.36,
+          0.5,
+          0.25,
+          0.31,
+          0.28,
+          0.19
         ]
       },
-      "tags": [
-        "tech",
-        "energy",
-        "utilities"
-      ]
+      "reading": {
+        "value": "0.19%",
+        "asOf": "2026-12-28",
+        "direction": "down",
+        "change": "-0.49%",
+        "changePct": -72.1,
+        "over": "over the past year"
+      },
+      "source": "FRED series T10Y2Y"
     },
     {
-      "id": "housing",
-      "title": "Housing is frozen, not falling",
-      "summary": "Existing-home transaction volume sits near multi-decade lows while prices hold. Owners with sub-4% mortgages are not selling, so supply never arrives to clear the market.",
-      "whyItMatters": "A frozen market breaks the usual link between rates and prices. If you are underwriting real estate, volume and days-on-market tell you more right now than the price index does.",
-      "series": {
-        "label": "Existing-home sales, millions SAAR",
-        "unit": "M",
-        "points": [
-          5.9,
-          5.4,
-          4.8,
-          4.3,
-          4.1,
-          4,
-          3.9,
-          4,
-          4.1,
-          4,
-          4.1,
-          4.2
-        ]
-      },
+      "id": "mortgage",
+      "title": "The 30-year mortgage rate",
+      "summary": "Freddie Mac's weekly survey of the average 30-year fixed rate. It follows the 10-year Treasury more closely than it follows the Fed, which is why a Fed cut does not automatically make a house cheaper to finance.",
+      "whyItMatters": "This single number sets the monthly payment on most American homes, and so decides who can afford to move. It is the hinge between the rates story and the housing story.",
       "tags": [
         "realestate",
         "rates"
-      ]
+      ],
+      "series": {
+        "label": "30-year fixed, national average, %",
+        "unit": "%",
+        "points": [
+          6.91,
+          6.95,
+          6.63,
+          6.64,
+          6.76,
+          6.85,
+          6.72,
+          6.63,
+          6.35,
+          6.3,
+          6.24,
+          6.22,
+          6.06,
+          6.09,
+          6.22,
+          6.3,
+          6.51,
+          6.47,
+          6.58,
+          6.65,
+          7.03,
+          7.32,
+          7.21,
+          7.21
+        ]
+      },
+      "reading": {
+        "value": "7.21%",
+        "asOf": "2026-12-24",
+        "direction": "up",
+        "change": "+1.03%",
+        "changePct": 16.7,
+        "over": "over the past year"
+      },
+      "source": "FRED series MORTGAGE30US"
+    },
+    {
+      "id": "existing",
+      "title": "How many homes are actually changing hands",
+      "summary": "Existing-home sales counts completed transactions, not listings or prices. Owners holding mortgages well below the current rate have little reason to sell, so supply does not arrive and volume stays thin even when prices hold.",
+      "whyItMatters": "Volume tells you more about a frozen market than price does. Prices can look stable simply because nobody is transacting, which is a different condition from a market that is healthy.",
+      "tags": [
+        "realestate"
+      ],
+      "series": {
+        "label": "Existing-home sales, annual rate",
+        "unit": "",
+        "points": [
+          4.09,
+          4.27,
+          4.02,
+          4.13,
+          4.01,
+          4.04,
+          4.1899999999999995,
+          4.13,
+          4.06,
+          3.9299999999999997,
+          3.9699999999999998,
+          3.7199999999999998,
+          3.4899999999999998
+        ]
+      },
+      "reading": {
+        "value": "3.49M",
+        "asOf": "2026-11-01",
+        "direction": "down",
+        "change": "-0.60M",
+        "changePct": -14.7,
+        "over": "over the past 12 months"
+      },
+      "source": "FRED series EXHOSLUSM495S"
+    },
+    {
+      "id": "starts",
+      "title": "How many new homes are being started",
+      "summary": "Census counts the homes on which construction began. Unlike existing sales, this is new supply entering the market, and it responds to builder financing costs and local permitting rather than to who is sitting on a cheap mortgage.",
+      "whyItMatters": "New construction is the only way the housing shortage actually resolves. Watching starts alongside existing sales separates a supply problem from a mobility problem.",
+      "tags": [
+        "realestate",
+        "construction"
+      ],
+      "series": {
+        "label": "Housing starts, thousands, annual rate",
+        "unit": "",
+        "points": [
+          1494,
+          1353,
+          1491,
+          1346,
+          1400,
+          1289,
+          1379,
+          1432,
+          1291,
+          1319,
+          1273,
+          1319,
+          1378,
+          1385,
+          1346,
+          1522,
+          1414,
+          1182,
+          1439,
+          1369,
+          1280,
+          1197,
+          1282,
+          1191
+        ]
+      },
+      "reading": {
+        "value": "1191",
+        "asOf": "2026-11-01",
+        "direction": "down",
+        "change": "-128",
+        "changePct": -9.7,
+        "over": "over the past 12 months"
+      },
+      "source": "FRED series HOUST"
     }
   ],
   "stories": [
     {
       "id": "s1",
-      "topic": "politics",
+      "topic": "markets",
       "weight": "lead",
+      "source": "WSJ Markets",
+      "url": "https://www.wsj.com/finance/stocks/u-s-stocks-decline-slightly-after-cuba-strike-2604b96a?mod=rss_markets_main",
+      "publishedAt": "2026-12-28T21:39:00.000Z",
+      "readMinutes": null,
+      "headline": "U.S. Stocks Decline Slightly After Cuba Strike",
+      "summary": "U.S. stocks ended modestly lower, as investors hope a U.S. strike on Cuba overnight won’t evolve into a bigger conflict.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s2",
+      "topic": "markets",
+      "weight": "lead",
+      "source": "WSJ Markets",
+      "url": "https://www.wsj.com/finance/jgbs-consolidate-amid-year-end-holiday-thinned-trade-a2044180?mod=rss_markets_main",
+      "publishedAt": "2026-12-28T21:14:00.000Z",
+      "readMinutes": null,
+      "headline": "U.S. Treasury Yields Steady Amid U.S. Strike on Cuba",
+      "summary": "Treasury yields were little changed as investors avoided riskier trades following a strike on a Cuban military facility.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s3",
+      "topic": "politics",
+      "weight": "standard",
       "source": "BBC",
       "url": "https://www.bbc.co.uk/news/articles/c3lyyerrvewqo?at_medium=RSS&at_campaign=rss",
       "publishedAt": "2026-12-28T20:12:48.000Z",
@@ -936,43 +1058,7 @@
       "whyItMatters": null
     },
     {
-      "id": "s2",
-      "topic": "geopolitics",
-      "weight": "lead",
-      "source": "NPR",
-      "url": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
-      "publishedAt": "2026-12-28T16:42:44.000Z",
-      "readMinutes": null,
-      "headline": "Photos: See the aftermath and reaction to U.S. strikes on Cuba",
-      "summary": "President Trump said the U.S. military attacked and destroyed a Cuban drone facility and naval shipyard at the port of Havana.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s3",
-      "topic": "politics",
-      "weight": "standard",
-      "source": "NPR",
-      "url": "https://www.npr.org/2026/12/28/nx-s1-6094055/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war",
-      "publishedAt": "2026-12-28T19:30:58.000Z",
-      "readMinutes": null,
-      "headline": "Will strikes on Cuba pressure the new Congress to reassert its power over war?",
-      "summary": "The Constitution gives Congress the authority to declare war. But it has often been hesitant to rein in presidents who expand their powers as \"commander in chief.\" A new congress could change that.",
-      "whyItMatters": null
-    },
-    {
       "id": "s4",
-      "topic": "geopolitics",
-      "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/world/cuba-strikes-put-russia-china-iran-notice-trump-revives-monroe-doctrine",
-      "publishedAt": "2026-12-28T20:52:52.000Z",
-      "readMinutes": null,
-      "headline": "Cuba strikes put Russia, China and Iran on notice as Trump revives Monroe Doctrine",
-      "summary": "President Donald Trump's Cuba strikes target Russian and Chinese intelligence footholds, but experts say Moscow and Beijing may stop at protests.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s5",
       "topic": "national",
       "weight": "standard",
       "source": "BBC",
@@ -984,39 +1070,51 @@
       "whyItMatters": null
     },
     {
-      "id": "s6",
-      "topic": "national",
+      "id": "s5",
+      "topic": "geopolitics",
       "weight": "standard",
       "source": "Fox News",
-      "url": "https://www.foxnews.com/health/dangerous-medical-advice-given-digital-health-tools-harvard-study",
-      "publishedAt": "2026-12-28T19:05:54.000Z",
+      "url": "https://www.foxnews.com/world/cuba-strikes-put-russia-china-iran-notice-trump-revives-monroe-doctrine",
+      "publishedAt": "2026-12-28T20:52:52.000Z",
       "readMinutes": null,
-      "headline": "Dangerous medical advice given by digital health tools in Harvard study",
-      "summary": "A Harvard Medical School study found AI chatbots gave unsafe medical advice when users pushed back, even dropping ER referrals in chest pain cases.",
+      "headline": "Cuba strikes put Russia, China and Iran on notice as Trump revives Monroe Doctrine",
+      "summary": "President Donald Trump's Cuba strikes target Russian and Chinese intelligence footholds, but experts say Moscow and Beijing may stop at protests.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s6",
+      "topic": "tech",
+      "weight": "standard",
+      "source": "WSJ Tech",
+      "url": "https://www.wsj.com/tech/ai/ais-impact-on-jobs-is-becoming-clearer-14191e1a?mod=rss_Technology",
+      "publishedAt": "2026-12-28T19:05:00.000Z",
+      "readMinutes": null,
+      "headline": "AI’s Impact on Jobs Is Becoming Clearer",
+      "summary": "Senior workers are winning, junior workers are losing. Here’s what we’ve learned about how AI is remaking the labor market and what that means for 2027.",
       "whyItMatters": null
     },
     {
       "id": "s7",
-      "topic": "markets",
+      "topic": "tech",
       "weight": "standard",
-      "source": "Federal Reserve",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-      "publishedAt": "2026-12-21T21:00:00.000Z",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "publishedAt": "2026-12-28T22:30:28.000Z",
       "readMinutes": null,
-      "headline": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-      "summary": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "headline": "AI’s gift to workers in 2027 could be more security holes to patch",
+      "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
       "whyItMatters": null
     },
     {
       "id": "s8",
-      "topic": "markets",
+      "topic": "geopolitics",
       "weight": "standard",
-      "source": "Federal Reserve",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
-      "publishedAt": "2026-12-17T20:30:00.000Z",
+      "source": "WSJ Tech",
+      "url": "https://www.wsj.com/world/china/china-has-edge-over-u-s-as-it-races-to-bring-robots-to-battlefield-97b8d3fb?mod=rss_Technology",
+      "publishedAt": "2026-12-28T03:00:00.000Z",
       "readMinutes": null,
-      "headline": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
-      "summary": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "headline": "China Has Edge Over U.S. as It Races to Bring Robots to Battlefield",
+      "summary": "The country is harnessing its expertise as it experiments with robots across a range of applications.",
       "whyItMatters": null
     }
   ],
@@ -1101,35 +1199,38 @@
     }
   ],
   "challenge": {
+    "id": "ownership",
     "steelman": {
-      "consensus": "The Fed will cut two or three times in 2027 and the long end follows it down.",
-      "claim": "The long end does not follow.",
-      "theOtherSide": "Cuts at the front end can steepen the curve rather than shift it down, if the market prices the cuts as inflationary or as fiscal accommodation. In 2024 the Fed cut 100bp and the 10-year rose about 100bp. If that happens again, every long-duration asset you own gets hurt by the thing most people expect to help it.",
-      "question": "If the Fed cut three times next year and the 10-year went to 5.25%, which of your positions breaks first, and would you have a plan ready or be improvising?"
+      "consensus": "Buying a small business is a smarter path to wealth than a salary.",
+      "claim": "For most people it is a worse one.",
+      "theOtherSide": "The returns quoted are survivorship. Buying a business means buying a job with leverage attached, and the skills that make someone good at their profession are mostly not the skills that make an owner solvent. The failure cases do not post about it, so the base rate looks far better than it is.",
+      "question": "If you bought a business and it needed you sixty hours a week for three years, would that be the outcome you wanted, or the one you tolerated?"
     },
     "twoTakes": {
-      "subject": "Tax-loss harvesting before December 31",
+      "subject": "Whether to specialise deeply or stay broadly capable",
       "sideA": {
-        "label": "For",
-        "text": "Realizing losses now offsets gains dollar-for-dollar and up to $3,000 of ordinary income. The position can be re-entered after 31 days, or replaced with a correlated fund immediately.",
-        "source": "Sample"
+        "label": "Specialise",
+        "text": "Compensation follows scarcity, and scarcity comes from depth. The person who is the best in the building at one valuable thing is hard to replace and easy to price. Breadth is what you buy from other people.",
+        "source": "Curated"
       },
       "sideB": {
-        "label": "Against",
-        "text": "You are converting a high-basis position into a low-basis one. The deferred tax is a loan from the government that comes due at an unknown future rate, and you pay it with a frozen cost basis.",
-        "source": "Sample"
+        "label": "Stay broad",
+        "text": "Depth is a bet that the thing you went deep on stays valuable. Those bets have been losing faster than they used to. The broadly capable person is the one who can see which specialty matters next, and move.",
+        "source": "Curated"
       }
     },
     "learn": {
-      "term": "Duration",
-      "definition": "The approximate percentage a bond or bond fund moves for a 1% move in interest rates, in the opposite direction.",
-      "why": "It is the single number that explains why TLT and your REIT move together, and why both move against the 10-year.",
-      "example": "TLT has duration near 16. If the 10-year yield rises 1%, expect roughly a 16% price decline before coupons."
+      "term": "Seller financing",
+      "definition": "An arrangement where the seller of a business accepts payment over time out of the business's own cash flow, rather than being paid in full at closing.",
+      "why": "It is the mechanism behind most small acquisitions, and it quietly transfers risk: the seller keeps exposure to whether the business survives you.",
+      "example": "A buyer putting 10% down and paying the rest over seven years is, in effect, asking the seller to underwrite them instead of a bank."
     },
     "number": {
-      "value": "3.9M",
-      "label": "Existing-home sales, annualized",
-      "context": "Near the lowest since 1995, with a population about 25% larger. The market is not cheap or expensive. It is closed."
+      "value": "7.21%",
+      "asOf": "2026-12-24",
+      "label": "Average 30-year fixed mortgage rate",
+      "context": "The number that decides who can afford to move. It tracks the 10-year Treasury far more closely than it tracks the Fed, which is why a rate cut does not automatically make a house affordable.",
+      "source": "FRED series MORTGAGE30US"
     }
   },
   "quote": {

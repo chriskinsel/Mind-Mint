@@ -1,46 +1,68 @@
 {
-  "_comment": "Your library. Unlike the market and news sections, nothing here comes from an API — it's a list you curate, so it's real from the first day. The build rotates through it by date, so you get a different one each morning and the same one all day.",
-
+  "_comment": "Your library. Unlike the market and news sections, nothing here comes from an API \u2014 it's a list you curate, so it's real from the first day. The build rotates through it by date, so you get a different one each morning and the same one all day.",
   "_attribution_note": "Quote attributions drift badly on the internet. These are ones I could source with reasonable confidence, with the work named where I know it. Delete any you can't stand behind, and add your own.",
-
   "quotes": [
-    { "text": "The investor's chief problem — and even his worst enemy — is likely to be himself.",
-      "author": "Benjamin Graham", "source": "The Intelligent Investor" },
-
-    { "text": "It is remarkable how much long-term advantage people like us have gotten by trying to be consistently not stupid, instead of trying to be very intelligent.",
-      "author": "Charlie Munger", "source": "" },
-
-    { "text": "In the business world, the rearview mirror is always clearer than the windshield.",
-      "author": "Warren Buffett", "source": "Shareholder letter" },
-
-    { "text": "The first principle is that you must not fool yourself — and you are the easiest person to fool.",
-      "author": "Richard Feynman", "source": "Caltech commencement, 1974" },
-
-    { "text": "Nothing in life is as important as you think it is while you are thinking about it.",
-      "author": "Daniel Kahneman", "source": "Thinking, Fast and Slow" },
-
-    { "text": "We suffer more often in imagination than in reality.",
-      "author": "Seneca", "source": "Letters from a Stoic" },
-
-    { "text": "Survival is the only road to riches.",
-      "author": "Peter Bernstein", "source": "" },
-
-    { "text": "You can't predict. You can prepare.",
-      "author": "Howard Marks", "source": "Memo title, 2001" },
-
-    { "text": "If you are distressed by anything external, the pain is not due to the thing itself, but to your own estimate of it.",
-      "author": "Marcus Aurelius", "source": "Meditations (Long translation)" },
-
-    { "text": "Experience is what you got when you didn't get what you wanted.",
-      "author": "Howard Marks", "source": "" },
-
-    { "text": "It is not the strongest of the species that survives, but the one most responsive to change.",
-      "author": "Leon Megginson", "source": "Paraphrasing Darwin, 1963 — often misattributed to Darwin himself" },
-
-    { "text": "Far more money has been lost by investors preparing for corrections, or trying to anticipate corrections, than has been lost in corrections themselves.",
-      "author": "Peter Lynch", "source": "" }
+    {
+      "text": "The investor's chief problem \u2014 and even his worst enemy \u2014 is likely to be himself.",
+      "author": "Benjamin Graham",
+      "source": "The Intelligent Investor"
+    },
+    {
+      "text": "It is remarkable how much long-term advantage people like us have gotten by trying to be consistently not stupid, instead of trying to be very intelligent.",
+      "author": "Charlie Munger",
+      "source": ""
+    },
+    {
+      "text": "In the business world, the rearview mirror is always clearer than the windshield.",
+      "author": "Warren Buffett",
+      "source": "Shareholder letter"
+    },
+    {
+      "text": "The first principle is that you must not fool yourself \u2014 and you are the easiest person to fool.",
+      "author": "Richard Feynman",
+      "source": "Caltech commencement, 1974"
+    },
+    {
+      "text": "Nothing in life is as important as you think it is while you are thinking about it.",
+      "author": "Daniel Kahneman",
+      "source": "Thinking, Fast and Slow"
+    },
+    {
+      "text": "We suffer more often in imagination than in reality.",
+      "author": "Seneca",
+      "source": "Letters from a Stoic"
+    },
+    {
+      "text": "Survival is the only road to riches.",
+      "author": "Peter Bernstein",
+      "source": ""
+    },
+    {
+      "text": "You can't predict. You can prepare.",
+      "author": "Howard Marks",
+      "source": "Memo title, 2001"
+    },
+    {
+      "text": "If you are distressed by anything external, the pain is not due to the thing itself, but to your own estimate of it.",
+      "author": "Marcus Aurelius",
+      "source": "Meditations (Long translation)"
+    },
+    {
+      "text": "Experience is what you got when you didn't get what you wanted.",
+      "author": "Howard Marks",
+      "source": ""
+    },
+    {
+      "text": "It is not the strongest of the species that survives, but the one most responsive to change.",
+      "author": "Leon Megginson",
+      "source": "Paraphrasing Darwin, 1963 \u2014 often misattributed to Darwin himself"
+    },
+    {
+      "text": "Far more money has been lost by investors preparing for corrections, or trying to anticipate corrections, than has been lost in corrections themselves.",
+      "author": "Peter Lynch",
+      "source": ""
+    }
   ],
-
   "bigIdeas": [
     {
       "id": "second-order",
@@ -48,21 +70,21 @@
       "claim": "Being right isn't enough. You have to be right about something the crowd has wrong.",
       "explain": "First-order thinking says: this is a good company, so I'll buy it. Second-order thinking asks: everyone already knows it's a good company, so what is in the price, and what would have to be true for it to be mispriced anyway? If your view and the consensus are the same, you can be completely correct and still make nothing.",
       "origin": "Howard Marks, The Most Important Thing",
-      "soWhat": "Before you act on a thesis, write down what the market believes instead. If you can't state the other side, you don't have a position — you have an opinion everyone shares."
+      "soWhat": "Before you act on a thesis, write down what the market believes instead. If you can't state the other side, you don't have a position \u2014 you have an opinion everyone shares."
     },
     {
       "id": "reflexivity",
       "title": "Reflexivity",
       "claim": "Prices don't just reflect fundamentals. They change them.",
-      "explain": "A rising stock price lets a company raise cheap capital, hire better people and buy competitors — which genuinely improves the fundamentals that justified the price. It runs in reverse too: a falling price raises borrowing costs and drives away customers. The feedback loop means there is no fixed 'true value' sitting underneath, waiting to be discovered.",
+      "explain": "A rising stock price lets a company raise cheap capital, hire better people and buy competitors \u2014 which genuinely improves the fundamentals that justified the price. It runs in reverse too: a falling price raises borrowing costs and drives away customers. The feedback loop means there is no fixed 'true value' sitting underneath, waiting to be discovered.",
       "origin": "George Soros, The Alchemy of Finance",
-      "soWhat": "In any business that depends on continuous access to capital — banks, REITs, high-growth tech, anything leveraged — the price is part of the fundamentals. Treat a sustained decline as information, not just noise."
+      "soWhat": "In any business that depends on continuous access to capital \u2014 banks, REITs, high-growth tech, anything leveraged \u2014 the price is part of the fundamentals. Treat a sustained decline as information, not just noise."
     },
     {
       "id": "time-horizon",
       "title": "Time-horizon arbitrage",
       "claim": "Your only durable edge over professionals is that nobody can fire you.",
-      "explain": "A fund manager with a bad year loses clients, so they can't hold a position through two years of being wrong even when they're right. You can. That structural impatience is a real, persistent inefficiency, and it is almost the only one available to an individual. Every other edge — information, speed, modelling — belongs to people with more of it than you.",
+      "explain": "A fund manager with a bad year loses clients, so they can't hold a position through two years of being wrong even when they're right. You can. That structural impatience is a real, persistent inefficiency, and it is almost the only one available to an individual. Every other edge \u2014 information, speed, modelling \u2014 belongs to people with more of it than you.",
       "origin": "Widely discussed; the clearest versions come from Ben Inker at GMO and from Marks's work on cycles",
       "soWhat": "Stop competing where you lose. You will not out-trade a hedge fund on a quarter. You can out-wait one on a decade. Build the portfolio that lets you actually do that, which mostly means not needing the money."
     },
@@ -70,7 +92,7 @@
       "id": "convexity",
       "title": "Convexity",
       "claim": "Prefer bets where you know the worst case and don't know the best.",
-      "explain": "A convex position loses a little when wrong and gains a lot when right. The asymmetry matters more than the probability: you can be wrong most of the time and still come out well ahead. Its opposite — collecting small steady gains while carrying an unbounded loss — feels safe right up until the day it isn't.",
+      "explain": "A convex position loses a little when wrong and gains a lot when right. The asymmetry matters more than the probability: you can be wrong most of the time and still come out well ahead. Its opposite \u2014 collecting small steady gains while carrying an unbounded loss \u2014 feels safe right up until the day it isn't.",
       "origin": "Nassim Taleb, Antifragile",
       "soWhat": "Audit each holding for which shape it has. Anything that pays you reliably and could lose everything at once deserves far more scrutiny than its track record suggests."
     },
@@ -78,9 +100,182 @@
       "id": "base-rates",
       "title": "Base rates",
       "claim": "Start with what usually happens, then adjust. Not the other way round.",
-      "explain": "Asked whether a company will grow 30% a year for a decade, most people reason from the story — the product, the founder, the market. The better starting point is the historical record: of all companies that have ever tried, what share managed it? That number is small, and it should anchor the estimate before any detail about this particular company moves it.",
+      "explain": "Asked whether a company will grow 30% a year for a decade, most people reason from the story \u2014 the product, the founder, the market. The better starting point is the historical record: of all companies that have ever tried, what share managed it? That number is small, and it should anchor the estimate before any detail about this particular company moves it.",
       "origin": "Kahneman and Tversky; applied to markets by Michael Mauboussin",
       "soWhat": "For any forecast you're relying on, find the base rate first. The gap between the base rate and your estimate is the size of the bet you're actually making on this case being special."
     }
-  ]
+  ],
+  "trends": [
+    {
+      "id": "curve",
+      "series": "T10Y2Y",
+      "title": "The shape of the yield curve",
+      "label": "10-year minus 2-year Treasury, %",
+      "unit": "%",
+      "decimals": 2,
+      "lookback": 250,
+      "summary": "The gap between the 10-year and the 2-year Treasury is the market's view of whether the future is riskier than the present. It spent the longest stretch on record inverted, meaning the short end paid more, and has since come back above zero.",
+      "whyItMatters": "Almost every rate that touches a household (a mortgage, a car loan, a savings yield) is priced off some point on this curve. Its shape, not just its level, decides whether borrowing long is cheaper than borrowing short.",
+      "tags": [
+        "rates",
+        "macro"
+      ]
+    },
+    {
+      "id": "mortgage",
+      "series": "MORTGAGE30US",
+      "title": "The 30-year mortgage rate",
+      "label": "30-year fixed, national average, %",
+      "unit": "%",
+      "decimals": 2,
+      "lookback": 52,
+      "summary": "Freddie Mac's weekly survey of the average 30-year fixed rate. It follows the 10-year Treasury more closely than it follows the Fed, which is why a Fed cut does not automatically make a house cheaper to finance.",
+      "whyItMatters": "This single number sets the monthly payment on most American homes, and so decides who can afford to move. It is the hinge between the rates story and the housing story.",
+      "tags": [
+        "realestate",
+        "rates"
+      ]
+    },
+    {
+      "id": "existing",
+      "series": "EXHOSLUSM495S",
+      "title": "How many homes are actually changing hands",
+      "label": "Existing-home sales, annual rate",
+      "unit": "",
+      "decimals": 2,
+      "lookback": 12,
+      "scale": 1e-06,
+      "suffix": "M",
+      "summary": "Existing-home sales counts completed transactions, not listings or prices. Owners holding mortgages well below the current rate have little reason to sell, so supply does not arrive and volume stays thin even when prices hold.",
+      "whyItMatters": "Volume tells you more about a frozen market than price does. Prices can look stable simply because nobody is transacting, which is a different condition from a market that is healthy.",
+      "tags": [
+        "realestate"
+      ]
+    },
+    {
+      "id": "starts",
+      "series": "HOUST",
+      "title": "How many new homes are being started",
+      "label": "Housing starts, thousands, annual rate",
+      "unit": "",
+      "decimals": 0,
+      "lookback": 12,
+      "summary": "Census counts the homes on which construction began. Unlike existing sales, this is new supply entering the market, and it responds to builder financing costs and local permitting rather than to who is sitting on a cheap mortgage.",
+      "whyItMatters": "New construction is the only way the housing shortage actually resolves. Watching starts alongside existing sales separates a supply problem from a mobility problem.",
+      "tags": [
+        "realestate",
+        "construction"
+      ]
+    }
+  ],
+  "_trends_note": "Each trend pairs a real FRED series, fetched fresh every morning, with framing written here. The framing deliberately makes no claim about which way a number is moving \u2014 the build computes the direction from the data, so a reversal cannot turn this text into a falsehood.",
+  "challenges": [
+    {
+      "id": "duration",
+      "steelman": {
+        "consensus": "When the Fed cuts, long-term rates follow it down.",
+        "claim": "The long end does not have to follow.",
+        "theOtherSide": "Cuts at the short end can steepen the curve rather than shift all of it down, if markets read the cuts as inflationary or as accommodating deficits. In 2024 the Fed cut a full point and the 10-year rose by roughly as much. Anyone holding long bonds was hurt by the thing most people expected to help.",
+        "question": "If the Fed cut three times next year and the 10-year went to 5.5%, what in your thinking would have to change first?"
+      },
+      "twoTakes": {
+        "subject": "Whether a 30-year fixed mortgage is a good deal at 7%",
+        "sideA": {
+          "label": "It is",
+          "text": "A 30-year fixed is the only consumer loan where you keep the upside and hand back the downside. If rates fall you refinance; if they rise you are locked. You are being sold an option, and historically it has been underpriced.",
+          "source": "Curated"
+        },
+        "sideB": {
+          "label": "It is not",
+          "text": "The option only has value if you stay long enough to use it. Median tenure is under a decade, and the rate premium over a shorter product is paid every month from day one. Most buyers pay for insurance against a scenario they exit before reaching.",
+          "source": "Curated"
+        }
+      },
+      "learn": {
+        "term": "Duration",
+        "definition": "Roughly the percentage a bond or bond fund moves for each 1% move in interest rates, in the opposite direction.",
+        "why": "It is the one number explaining why long bonds and rate-sensitive stocks move together, and why both move against the 10-year yield.",
+        "example": "A fund with duration near 16 would be expected to fall about 16% if the 10-year yield rose by one point, before coupons."
+      },
+      "number": {
+        "series": "EXHOSLUSM495S",
+        "scale": 1e-06,
+        "decimals": 2,
+        "suffix": "M",
+        "label": "Existing homes sold, annual rate",
+        "context": "Near the lowest level since the mid-1990s, with a population roughly a quarter larger than it was then. The market is neither cheap nor expensive. It is closed."
+      }
+    },
+    {
+      "id": "ownership",
+      "steelman": {
+        "consensus": "Buying a small business is a smarter path to wealth than a salary.",
+        "claim": "For most people it is a worse one.",
+        "theOtherSide": "The returns quoted are survivorship. Buying a business means buying a job with leverage attached, and the skills that make someone good at their profession are mostly not the skills that make an owner solvent. The failure cases do not post about it, so the base rate looks far better than it is.",
+        "question": "If you bought a business and it needed you sixty hours a week for three years, would that be the outcome you wanted, or the one you tolerated?"
+      },
+      "twoTakes": {
+        "subject": "Whether to specialise deeply or stay broadly capable",
+        "sideA": {
+          "label": "Specialise",
+          "text": "Compensation follows scarcity, and scarcity comes from depth. The person who is the best in the building at one valuable thing is hard to replace and easy to price. Breadth is what you buy from other people.",
+          "source": "Curated"
+        },
+        "sideB": {
+          "label": "Stay broad",
+          "text": "Depth is a bet that the thing you went deep on stays valuable. Those bets have been losing faster than they used to. The broadly capable person is the one who can see which specialty matters next, and move.",
+          "source": "Curated"
+        }
+      },
+      "learn": {
+        "term": "Seller financing",
+        "definition": "An arrangement where the seller of a business accepts payment over time out of the business's own cash flow, rather than being paid in full at closing.",
+        "why": "It is the mechanism behind most small acquisitions, and it quietly transfers risk: the seller keeps exposure to whether the business survives you.",
+        "example": "A buyer putting 10% down and paying the rest over seven years is, in effect, asking the seller to underwrite them instead of a bank."
+      },
+      "number": {
+        "series": "MORTGAGE30US",
+        "decimals": 2,
+        "suffix": "%",
+        "label": "Average 30-year fixed mortgage rate",
+        "context": "The number that decides who can afford to move. It tracks the 10-year Treasury far more closely than it tracks the Fed, which is why a rate cut does not automatically make a house affordable."
+      }
+    },
+    {
+      "id": "attention",
+      "steelman": {
+        "consensus": "Discipline is what separates people who get what they want from people who do not.",
+        "claim": "Environment does more of that work than discipline does.",
+        "theOtherSide": "Willpower is a depleting resource measured in hours; environment operates all day without being spent. The people who look most disciplined have usually engineered situations where the wrong choice is inconvenient. Treating it as a character trait makes it a source of shame rather than a design problem you can solve.",
+        "question": "Name the habit you have been trying hardest to hold. Is it failing because you lack resolve, or because nothing in your day makes it the easy option?"
+      },
+      "twoTakes": {
+        "subject": "Whether men should talk more about what they are struggling with",
+        "sideA": {
+          "label": "Yes",
+          "text": "Isolation is measurable and it kills. Men hold fewer close friendships than they did a generation ago and are far likelier to die by suicide. Naming a difficulty out loud is the cheapest available intervention and most men never try it.",
+          "source": "Curated"
+        },
+        "sideB": {
+          "label": "Not indiscriminately",
+          "text": "Disclosure without a trustworthy audience can make things worse, and 'open up' is advice that ignores whether anyone competent is listening. What most men need is not more talking but one or two relationships where it would be safe, which takes years to build and cannot be substituted with an audience.",
+          "source": "Curated"
+        }
+      },
+      "learn": {
+        "term": "Hedonic adaptation",
+        "definition": "The tendency to return to a stable baseline of wellbeing after a change in circumstances, good or bad.",
+        "why": "It explains why the raise, the house and the win all stop registering sooner than expected, and why plans built on arriving somewhere tend to disappoint.",
+        "example": "Lottery winners and people who become paralysed both drift back toward their prior baseline within roughly a year, though not all the way."
+      },
+      "number": {
+        "series": "UNRATE",
+        "decimals": 1,
+        "suffix": "%",
+        "label": "US unemployment rate",
+        "context": "A single national figure hides almost everything that matters about it: who is out of work, for how long, and in which places. A low average can sit on top of a very uneven map."
+      }
+    }
+  ],
+  "_challenges_note": "Written here rather than fetched, because every field is a judgment: an argument against the consensus, two defensible sides, a term explained. No pipeline will ever fill these, so they sit with the quotes and big ideas as curated content and rotate by date. The one exception is 'number', which names a FRED series and gets today's real value at build time."
 }

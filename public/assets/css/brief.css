@@ -952,3 +952,32 @@ body[data-mode="brief"] .idea .why { display: none; }
 .last-word__attr { font-size: 0.875rem; color: var(--on-navy-soft); }
 .last-word__attr b { color: var(--on-navy); font-weight: 600; }
 .last-word__attr span { color: var(--on-navy-soft); opacity: 0.75; }
+
+/* The live reading on a trend row. Direction is coloured, but the arrow of
+   meaning is deliberately not assumed: a falling mortgage rate and a falling
+   number of home sales are not both good news, so up/down are tinted as
+   movement, not as verdicts. */
+.trend__reading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.trend__reading b {
+  font-family: var(--font-numeric, var(--font-body));
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--ink-1);
+  font-variant-numeric: tabular-nums;
+}
+.trend__reading[data-direction='up'] b { color: var(--up, var(--ink-1)); }
+.trend__reading[data-direction='down'] b { color: var(--down, var(--ink-1)); }
+
+/* Where a figure came from, shown inside the detail rather than on the row:
+   a reader who wants to check it can, without it crowding the glance. */
+.row__source {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  margin-top: var(--space-2);
+}

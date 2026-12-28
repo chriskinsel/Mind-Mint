@@ -11,11 +11,12 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import * as sample from './sources/sample.js';
-import { quoteOfTheDay, bigIdeas } from './sources/library.js';
+import { quoteOfTheDay, bigIdeas, challengeOfTheDay } from './sources/library.js';
 import { fetchWeather } from './sources/weather.js';
 import { fetchNews, USER_AGENT } from './sources/news.js';
 import { fetchHappenings } from './sources/happenings.js';
 import { fetchVoices } from './sources/voices.js';
+import { fetchEcon } from './sources/fred.js';
 import { fetchQuotes } from './sources/quotes.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,8 +48,9 @@ const WIRED = {
   // These two called sample data directly and sat outside WIRED, so the
   // banner reported three sample sections when there were five. A banner
   // that under-reports is worse than no banner.
-  trends: false,
-  challenge: false,
+  trends: true,
+  // challenge is curated, not fetched — see challengeOfTheDay. It has no
+  // live/sample distinction to report, so it is deliberately absent here.
   weather: true
 };
 
@@ -105,10 +107,17 @@ async function build() {
                                                 () => sample.stories());
   const voices     = await source('voices',     () => fetchVoices(voiceFeeds(profile)),
                                                 () => sample.voices());
-  const trends     = await source('trends',     () => { throw new Error('not implemented'); },
-                                                () => sample.trends());
-  const challenge  = await source('challenge',  () => { throw new Error('not implemented'); },
-                                                () => sample.challenge());
+  // One fetch feeds both: the Trends charts and the Challenge module's number.
+  const econ       = await source('trends',     () => fetchEcon(library.trends,
+                                                    (library.challenges ?? [])
+                                                      .map((c) => c.number?.series)
+                                                      .filter(Boolean)),
+                                                () => ({ trends: sample.trends(), series: {} }));
+  const trends     = econ.trends;
+
+  // Written, not fetched, so it never falls back — but its number comes from
+  // whatever FRED returned above, and reads null if that failed.
+  const challenge  = challengeOfTheDay(library, editionYmd, econ.series) ?? sample.challenge();
 
   const unwired = Object.keys(WIRED).filter((k) => !liveNow.has(k));
 

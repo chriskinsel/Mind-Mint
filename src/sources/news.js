@@ -166,8 +166,28 @@ export const JUNK_PATHS = [
   '/deals/', '/shopping', '/coupons', '/product-reviews'
 ];
 
+// Wire filler. The financial desks publish rolling digests that exist to be
+// skimmed by traders through the day — "Basic Materials Roundup: Market Talk"
+// is a column of one-line notes, not a story, and it competes for a slot
+// against things that are. These are recognisable by title, not by path.
+export const FILLER_TITLES = [
+  // Anchored: WSJ puts it last, as 'Basic Materials Roundup: Market Talk'.
+  // Unanchored it also matched 'The market talked itself into a recession'.
+  /market talk\s*$/i,
+  /\broundup\b.*:/i,
+  /^press release/i,
+  /\bwhat to watch\b/i,
+  /\brecap\b.*:/i,
+  /^(stocks|markets) (to watch|on the move)/i
+];
+
+export function looksLikeFiller(item) {
+  return FILLER_TITLES.some((re) => re.test(item.headline || ''));
+}
+
 export function looksLikeJunk(item, extra = []) {
   const url = (item.url || '').toLowerCase();
+  if (looksLikeFiller(item)) return true;
   return [...JUNK_PATHS, ...extra].some((frag) => url.includes(frag));
 }
 

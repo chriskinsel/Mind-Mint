@@ -392,6 +392,14 @@ function renderTrends(trends) {
     return row('trend-row', {
       trigger: [
         h('span', { class: 'row__title' }, t.title),
+        // The current reading is the thing worth seeing at a glance; the chart
+        // is context for it. Sample data carries no reading, so fall back to
+        // the bare endpoints rather than printing 'undefined'.
+        t.reading
+          ? h('span', { class: 'trend__reading', 'data-direction': t.reading.direction },
+              h('b', {}, t.reading.value),
+              h('span', {}, `${t.reading.change} ${t.reading.over}`))
+          : null,
         chart,
         h('span', { class: 'trend__axis' },
           h('span', {}, `${pts[0]}${t.series.unit}`),
@@ -401,7 +409,10 @@ function renderTrends(trends) {
       ],
       detail: [
         h('p', {}, t.summary),
-        h('p', { class: 'why' }, h('b', {}, 'Why it matters to you'), t.whyItMatters)
+        h('p', { class: 'why' }, h('b', {}, 'Why it matters to you'), t.whyItMatters),
+        t.reading && t.source
+          ? h('p', { class: 'row__source' }, `${t.source}, latest reading ${t.reading.asOf}`)
+          : null
       ]
     });
   }));
@@ -435,11 +446,19 @@ function renderVoices(voices) {
 
 function renderChallenge(c) {
   $('#challenge-body').replaceChildren(
-    h('div', { class: 'big-number' },
-      h('span', { class: 'big-number__value' }, c.number.value),
-      h('span', { class: 'big-number__label' }, c.number.label),
-      h('p', { class: 'big-number__context' }, c.number.context)
-    ),
+    // The value is live; if FRED did not answer it is null, and a label and
+    // commentary with an empty space where the figure should be reads as a
+    // broken page. Better to drop the block than to show a hole.
+    c.number.value
+      ? h('div', { class: 'big-number' },
+          h('span', { class: 'big-number__value' }, c.number.value),
+          h('span', { class: 'big-number__label' }, c.number.label),
+          h('p', { class: 'big-number__context' }, c.number.context),
+          c.number.asOf
+            ? h('p', { class: 'row__source' }, `${c.number.source}, ${c.number.asOf}`)
+            : null
+        )
+      : null,
 
     h('div', { class: 'module' }, row('', {
       trigger: [
