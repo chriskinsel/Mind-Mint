@@ -78,6 +78,31 @@ the same one all day, a different one tomorrow. Add your own and delete mine.
 | `npm run serve` | Serves `public/` without rebuilding |
 | `npm start` | Both |
 
+## Turning on live prices
+
+The Watchlist and Movers panels show sample numbers until a quote provider has
+a key. The key never goes in this repository and Claude never needs to see it:
+
+1. Get a free key from [finnhub.io](https://finnhub.io) or
+   [alphavantage.co](https://www.alphavantage.co/support/#api-key).
+2. In this repo: **Settings → Secrets and variables → Actions → New secret**.
+3. Name it `FINNHUB_KEY` or `ALPHAVANTAGE_KEY` and paste the value.
+
+The next build picks it up. Whichever secret exists decides the provider, so
+there is no code change and no commit. With neither set, the panels fall back
+to sample data and the banner says so.
+
+Two things to know before you choose. Alpha Vantage's free tier is end-of-day,
+not live — tested on a trading afternoon, its quote endpoint returned the
+previous session's close — and allows 25 calls a day, which is enough for one
+build each morning and not enough for anything more frequent. Finnhub's free
+tier allows far more calls, but whether it serves live US quotes and historical
+candles without paying is not something their public pages would confirm; the
+only way to find out is to try a key.
+
+Movers stays on sample data either way. It needs a market-wide gainers and
+losers endpoint, which is a separate thing from quoting a list of symbols.
+
 ## Putting it on your phone
 
 Mind Mint is an installable app, live at

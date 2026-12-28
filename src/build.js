@@ -14,6 +14,7 @@ import * as sample from './sources/sample.js';
 import { quoteOfTheDay, bigIdeas } from './sources/library.js';
 import { fetchWeather } from './sources/weather.js';
 import { fetchNews } from './sources/news.js';
+import { fetchQuotes } from './sources/quotes.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG = resolve(root, 'config/profile.json');
@@ -21,8 +22,14 @@ const LIBRARY = resolve(root, 'config/library.json');
 const OUT = resolve(root, 'public/data/brief.json');
 
 // Which sources are real yet. Flip these to true as each one lands.
+// Quote providers need a key, and the key lives in GitHub's Actions secrets
+// rather than anywhere in this repository. Whichever is present decides the
+// provider, so adding the secret is the only step: no code change, no commit.
+const QUOTE_KEY = process.env.FINNHUB_KEY || process.env.ALPHAVANTAGE_KEY || '';
+const QUOTE_PROVIDER = process.env.FINNHUB_KEY ? 'finnhub' : 'alphavantage';
+
 const WIRED = {
-  quotes: false,
+  quotes: Boolean(QUOTE_KEY),
   news: true,
   happenings: false,
   voices: false,
@@ -68,7 +75,8 @@ async function build() {
                                                 () => sample.weather(profile.brand.location));
   const markets    = await source('quotes',     () => { throw new Error('not implemented'); },
                                                 () => sample.markets());
-  const watchlist  = await source('quotes',     () => { throw new Error('not implemented'); },
+  const watchlist  = await source('quotes',     () => fetchQuotes(profile.watchlist,
+                                                    { provider: QUOTE_PROVIDER, key: QUOTE_KEY }),
                                                 () => sample.watchlist(profile.watchlist));
   const movers     = await source('quotes',     () => { throw new Error('not implemented'); },
                                                 () => sample.movers());
