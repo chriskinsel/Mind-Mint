@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T18:40:54.914Z",
+    "generatedAt": "2026-12-28T20:19:17.802Z",
     "edition": "Monday, December 28, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -12,7 +12,6 @@
     "dataMode": "sample",
     "sampleSections": [
       "quotes",
-      "news",
       "happenings",
       "voices"
     ],
@@ -60,15 +59,15 @@
   "weather": {
     "location": "Nashville, Tennessee",
     "now": {
-      "temp": 42,
-      "feelsLike": 37,
+      "temp": 43,
+      "feelsLike": 38,
       "condition": "Overcast",
       "icon": "cloudy"
     },
     "today": {
-      "high": 42,
+      "high": 43,
       "low": 37,
-      "precipChance": 0,
+      "precipChance": 1,
       "sunrise": "6:57a",
       "sunset": "4:40p",
       "summary": "Near today's high already; 37° tonight. Dry all week."
@@ -76,16 +75,16 @@
     "days": [
       {
         "date": "2026-12-29",
-        "high": 41,
-        "low": 34,
-        "precipChance": 2,
+        "high": 42,
+        "low": 31,
+        "precipChance": 3,
         "condition": "Cloudy",
         "icon": "cloudy"
       },
       {
         "date": "2026-12-30",
         "high": 47,
-        "low": 32,
+        "low": 31,
         "precipChance": 0,
         "condition": "Overcast",
         "icon": "cloudy"
@@ -1087,99 +1086,99 @@
   "stories": [
     {
       "id": "s1",
-      "topic": "markets",
+      "topic": "national",
       "weight": "lead",
-      "source": "Sample wire",
-      "url": "",
-      "publishedAt": "2026-12-27T10:40:00Z",
-      "readMinutes": 4,
-      "headline": "Placeholder: Treasury yields back up ahead of quarterly refunding",
-      "summary": "Illustrative story used to show how a market lead renders. Real text arrives when the RSS pipeline is wired.",
-      "whyItMatters": "The \"why it matters\" line is written for you, not scraped. It is the part of the brief that should make you smarter, so it gets its own field in the data and its own typographic treatment on the page."
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/media/washington-dad-wins-75k-settlement-suing-school-district-sons-lgbtq-lessons",
+      "publishedAt": "2026-12-28T20:10:47.000Z",
+      "readMinutes": null,
+      "headline": "Washington dad wins $75K settlement after suing school district over son's LGBTQ lessons",
+      "summary": "The Lake Washington School District will pay $75,000 and honor religious opt-outs from LGBTQ instruction under a settlement with Konstantin Averkiev.",
+      "whyItMatters": null
     },
     {
       "id": "s2",
       "topic": "national",
       "weight": "lead",
-      "source": "Sample wire",
-      "url": "",
-      "publishedAt": "2026-12-27T09:15:00Z",
-      "readMinutes": 5,
-      "headline": "Placeholder: Federal spending deal faces a January deadline",
-      "summary": "Illustrative national story. Shows the lead treatment in the second slot.",
-      "whyItMatters": "Fiscal deadlines move the front end of the curve and the dollar before they move headlines. Watch the date, not the rhetoric."
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/us/michael-ruiz-lindsay-clancy-wants-cameras-retrial-prosecutors-dont",
+      "publishedAt": "2026-12-28T20:06:20.000Z",
+      "readMinutes": null,
+      "headline": "MICHAEL RUIZ: Lindsay Clancy wants cameras at her retrial — and prosecutors don't",
+      "summary": "Kevin Reddington says prosecutors offered no evidence cameras hurt Lindsay Clancy's first trial, calling real video the answer to false clips.",
+      "whyItMatters": null
     },
     {
       "id": "s3",
-      "topic": "geopolitics",
+      "topic": "national",
       "weight": "standard",
-      "source": "Sample wire",
-      "url": "",
-      "publishedAt": "2026-12-27T08:02:00Z",
-      "readMinutes": 6,
-      "headline": "Placeholder: Shipping rates rise on a re-routed trade lane",
-      "summary": "Illustrative geopolitics item.",
-      "whyItMatters": "Freight rates are one of the few real-time reads on whether a geopolitical event is actually affecting commerce or only the news cycle."
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/health/dangerous-medical-advice-given-digital-health-tools-harvard-study",
+      "publishedAt": "2026-12-28T19:05:54.000Z",
+      "readMinutes": null,
+      "headline": "Dangerous medical advice given by digital health tools in Harvard study",
+      "summary": "A Harvard Medical School study found AI chatbots gave unsafe medical advice when users pushed back, even dropping ER referrals in chest pain cases.",
+      "whyItMatters": null
     },
     {
       "id": "s4",
-      "topic": "tech",
+      "topic": "geopolitics",
       "weight": "standard",
-      "source": "Sample wire",
-      "url": "",
-      "publishedAt": "2026-12-27T07:30:00Z",
-      "readMinutes": 3,
-      "headline": "Placeholder: Another model release, another capex revision",
-      "summary": "Illustrative tech item.",
-      "whyItMatters": "Capex guidance is the number that reaches your portfolio. Model benchmarks mostly do not."
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/politics/vance-misses-second-major-trump-military-briefing-year-cuba-strikes-rubio-flanks-trump",
+      "publishedAt": "2026-12-28T19:00:02.000Z",
+      "readMinutes": null,
+      "headline": "Vance misses second major Trump military briefing in a year after Cuba strikes while Rubio flanks Trump",
+      "summary": "JD Vance was absent from Donald Trump's Mar-a-Lago appearance after the Havana Harbor strike, but a source says he was kept fully apprised of it.",
+      "whyItMatters": null
     },
     {
       "id": "s5",
-      "topic": "realestate",
+      "topic": "national",
       "weight": "standard",
-      "source": "Sample wire",
-      "url": "",
-      "publishedAt": "2026-12-27T06:50:00Z",
-      "readMinutes": 4,
-      "headline": "Placeholder: Office conversions clear a financing hurdle in two metros",
-      "summary": "Illustrative real-estate item.",
-      "whyItMatters": "Conversion economics are the hinge on whether the office write-down cycle ends in 2027 or 2030."
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/politics/venezuela-opposition-leader-machado-throws-support-behind-trump-strikes-against-cuba-democrats-push-back",
+      "publishedAt": "2026-12-28T18:57:59.000Z",
+      "readMinutes": null,
+      "headline": "Venezuela opposition leader Machado throws support behind Trump strikes against Cuba as Democrats push back",
+      "summary": "María Corina Machado, a 2025 Nobel Peace Prize laureate, backs Donald Trump's Cuba strikes, calling the island's freedom a moral imperative.",
+      "whyItMatters": null
     },
     {
       "id": "s6",
-      "topic": "politics",
+      "topic": "national",
       "weight": "standard",
-      "source": "Sample wire",
-      "url": "",
-      "publishedAt": "2026-12-27T06:10:00Z",
-      "readMinutes": 5,
-      "headline": "Placeholder: State-level tax changes take effect January 1",
-      "summary": "Illustrative politics item.",
-      "whyItMatters": "Policy that changes after-tax returns is investment news wearing a politics costume."
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/politics/cuba-denies-developing-drone-weapons-attack-us-calls-emergency-un-meeting",
+      "publishedAt": "2026-12-28T18:33:09.000Z",
+      "readMinutes": null,
+      "headline": "Cuba denies developing drone weapons to attack US, calls for emergency UN meeting",
+      "summary": "Cuban Ambassador Ernesto Soberon Guzman denies Cuba built weapons to strike the U.S., calls America the \"only aggressor,\" and demands emergency U.N. talks.",
+      "whyItMatters": null
     },
     {
       "id": "s7",
-      "topic": "markets",
+      "topic": "national",
       "weight": "standard",
-      "source": "Sample wire",
-      "url": "",
-      "publishedAt": "2026-12-27T05:45:00Z",
-      "readMinutes": 3,
-      "headline": "Placeholder: Small caps lag again as the index narrows",
-      "summary": "Illustrative market breadth item.",
-      "whyItMatters": "Breadth tells you how much of the rally you actually own."
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/us/michael-ruiz-idaho-victims-friend-offers-explanation-roommate-delayed-911-call-police-video",
+      "publishedAt": "2026-12-28T18:24:19.000Z",
+      "readMinutes": null,
+      "headline": "MICHAEL RUIZ: Idaho victims' friend offers explanation for roommate's delayed 911 call in police video",
+      "summary": "New police interviews in the University of Idaho murders reveal why Dylan Mortensen waited nearly 12 hours to call 911 after seeing an intruder.",
+      "whyItMatters": null
     },
     {
       "id": "s8",
-      "topic": "tech",
+      "topic": "national",
       "weight": "standard",
-      "source": "Sample wire",
-      "url": "",
-      "publishedAt": "2026-12-27T05:00:00Z",
-      "readMinutes": 7,
-      "headline": "Placeholder: A long read on chip supply outside Taiwan",
-      "summary": "Illustrative long-form tech item, included to show the read-time badge at the top of its range.",
-      "whyItMatters": "Concentration risk in one strait is the largest unhedged position most portfolios hold."
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/us/woman-traveling-home-christmas-killed-police-officer-mysterious-encounter-family-outraged",
+      "publishedAt": "2026-12-28T17:43:23.000Z",
+      "readMinutes": null,
+      "headline": "Woman traveling home for Christmas killed by police officer in mysterious encounter as family left outraged",
+      "summary": "Katherine \"Katie\" Timmerman was fatally shot by a Burns police officer now on administrative leave, as her family says they've been kept in the dark.",
+      "whyItMatters": null
     }
   ],
   "voices": [

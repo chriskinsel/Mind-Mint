@@ -76,8 +76,11 @@ export async function finnhubDaily(symbol, key, fetchImpl = fetch) {
   const to = Math.floor(Date.now() / 1000);
   const from = to - 60 * 60 * 24 * 70;          // ~70 days, to clear 21 sessions
   const url = `https://finnhub.io/api/v1/stock/candle?symbol=${encodeURIComponent(symbol)}`
-            + `&resolution=D&from=${from}&to=${to}&token=${encodeURIComponent(key)}`;
-  const res = await fetchImpl(url);
+            + `&resolution=D&from=${from}&to=${to}`;
+  // The token goes in a header rather than the query string: it keeps the key
+  // out of request logs, and it lets a proxy inject it so the key need never
+  // appear in this repo at all.
+  const res = await fetchImpl(url, { headers: { 'X-Finnhub-Token': key } });
   if (!res.ok) throw new Error(`${symbol}: HTTP ${res.status}`);
 
   const body = await res.json();

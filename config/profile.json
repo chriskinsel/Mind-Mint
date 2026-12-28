@@ -87,10 +87,34 @@
     }
   ],
   "feeds": {
-    "_comment": "RSS/Atom URLs. Fill these in with the outlets you actually trust. The pipeline reads this list.",
-    "news": [],
+    "_comment": "RSS/Atom URLs. These are a starting point, not a verdict \u2014 edit freely. The list deliberately spans the spectrum, because a brief that only agrees with you informs you less than one that does not.",
+    "_note_on_balance": "Wire services and primary sources first, opinion last. The Fed feed is here because a central bank describing its own decision beats anyone describing it secondhand.",
+    "news": [
+      {
+        "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+        "source": "Federal Reserve",
+        "maxAgeHours": 336
+      },
+      {
+        "url": "https://feeds.npr.org/1001/rss.xml",
+        "source": "NPR"
+      },
+      {
+        "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+        "source": "BBC"
+      },
+      {
+        "url": "https://moxie.foxnews.com/google-publisher/latest.xml",
+        "source": "Fox News"
+      },
+      {
+        "url": "https://feeds.arstechnica.com/arstechnica/index",
+        "source": "Ars Technica"
+      }
+    ],
     "essays": [],
-    "podcasts": []
+    "podcasts": [],
+    "_dead": "Removed after testing: feeds.a.dj.com (every WSJ path frozen ~700 days, service shut down) and finance.yahoo.com/news/rssindex (404). Verify a feed returns something dated this week before trusting it."
   },
   "voices": {
     "_comment": "People whose thinking you want in front of you. 'x' handles need an X/Twitter source we haven't solved yet; 'rss' works today.",

@@ -1,0 +1,295 @@
+// News, from RSS and Atom feeds.
+//
+// No XML dependency. This project has no runtime dependencies and a feed
+// parser is not a good reason to acquire the first one, so what follows is a
+// deliberately narrow reader: it understands the handful of elements that
+// RSS 2.0 and Atom actually use for headlines and ignores everything else.
+// It is defensive rather than correct — a malformed feed should cost one
+// outlet, not the morning's brief.
+//
+// What this can honestly produce: headline, source, link, publication time,
+// and the outlet's own summary. What it cannot produce is `whyItMatters`,
+// which is written rather than scraped. Stories carry null there and the page
+// omits the line, instead of a machine pretending to have a view.
+
+/* ---------------------------------------------------------------- text -- */
+
+const NAMED = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+  ldquo: '\u201C', rdquo: '\u201D', lsquo: '\u2018', rsquo: '\u2019',
+  mdash: '\u2014', ndash: '\u2013', hellip: '\u2026', middot: '\u00B7'
+};
+
+export function decodeEntities(s = '') {
+  // Feeds double-encode constantly: &amp;apos; is one pass away from &apos;
+  // and two from an apostrophe. Repeat until it stops changing, with a hard
+  // ceiling so a crafted &amp;amp;amp;... cannot spin here.
+  let out = String(s);
+  for (let pass = 0; pass < 4; pass += 1) {
+    const before = out;
+    out = out
+      .replace(/&#x([0-9a-f]+);/gi, (_, h) => safeChar(parseInt(h, 16)))
+      .replace(/&#(\d+);/g, (_, d) => safeChar(parseInt(d, 10)))
+      .replace(/&([a-z]+);/gi, (m, name) => NAMED[name.toLowerCase()] ?? m);
+    if (out === before) break;
+  }
+  return out;
+}
+
+// A feed with a bad code point should not throw inside String.fromCodePoint.
+function safeChar(code) {
+  return Number.isInteger(code) && code > 0 && code <= 0x10ffff
+    ? String.fromCodePoint(code)
+    : '';
+}
+
+// Summaries routinely arrive as HTML, sometimes with a tracking pixel and a
+// "Read more" anchor welded on. Strip to text and collapse the whitespace.
+export function toText(s = '') {
+  const noCdata = s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  const noTags = noCdata.replace(/<[^>]*>/g, ' ');
+  return decodeEntities(noTags).replace(/\s+/g, ' ').trim();
+}
+
+/* -------------------------------------------------------------- parsing -- */
+
+const tag = (xml, name) => {
+  // Non-greedy, and tolerant of attributes on the opening tag.
+  const m = new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, 'i').exec(xml);
+  return m ? m[1] : '';
+};
+
+// Atom puts the URL in an attribute and may offer several links; the
+// alternate one is the article, the self one is the feed.
+function atomLink(entry) {
+  const links = [...entry.matchAll(/<link\b([^>]*)\/?>/gi)].map((m) => m[1]);
+  const href = (attrs) => /href\s*=\s*["']([^"']+)["']/i.exec(attrs)?.[1] ?? '';
+  const rel = (attrs) => /rel\s*=\s*["']([^"']+)["']/i.exec(attrs)?.[1] ?? 'alternate';
+  const alternate = links.find((a) => rel(a) === 'alternate' && href(a));
+  return href(alternate ?? links.find((a) => href(a)) ?? '');
+}
+
+export function parseFeed(xml = '', source = '') {
+  if (!xml.trim()) return [];
+
+  const isAtom = /<feed[\s>]/i.test(xml);
+  const blocks = isAtom
+    ? [...xml.matchAll(/<entry[\s>][\s\S]*?<\/entry>/gi)].map((m) => m[0])
+    : [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)].map((m) => m[0]);
+
+  const feedTitle = toText(tag(xml.replace(/<(item|entry)[\s>][\s\S]*/i, ''), 'title'));
+
+  return blocks.map((block) => {
+    const headline = toText(tag(block, 'title'));
+    const url = isAtom ? decodeEntities(atomLink(block)).trim() : toText(tag(block, 'link'));
+    const when = tag(block, 'pubDate') || tag(block, 'published')
+              || tag(block, 'updated')  || tag(block, 'dc:date');
+    const summary = toText(tag(block, 'description') || tag(block, 'summary')
+                        || tag(block, 'content:encoded') || tag(block, 'content'));
+
+    return {
+      headline,
+      url,
+      source: source || feedTitle,
+      publishedAt: toIso(toText(when)),
+      summary
+    };
+  }).filter((it) => it.headline && it.url);
+}
+
+// Feeds date things in RFC 822, ISO 8601, and occasionally nonsense. An
+// unparseable date must not become 1970, which would sort to the bottom and
+// look like a story nobody published.
+export function toIso(raw) {
+  if (!raw) return null;
+  const t = Date.parse(raw);
+  return Number.isNaN(t) ? null : new Date(t).toISOString();
+}
+
+/* ------------------------------------------------------------ selecting -- */
+
+// Matched against headline and summary. Deliberately plain words: a wrong
+// topic label is a small cost, a missed story is a larger one.
+export const TOPIC_WORDS = {
+  markets:    ['stocks', 'shares', 'equities', 'bond', 'yield', 'treasury', 'earnings',
+               's&p', 'nasdaq', 'dow', 'index', 'rally', 'selloff', 'inflation', 'fed',
+               'rate cut', 'rate hike', 'ipo', 'dividend', 'oil', 'crude', 'gold'],
+  tech:       ['ai', 'artificial intelligence', 'chip', 'semiconductor', 'software',
+               'cloud', 'startup', 'app', 'data center', 'model', 'openai', 'nvidia',
+               'apple', 'google', 'microsoft', 'meta', 'amazon'],
+  realestate: ['housing', 'mortgage', 'home sales', 'real estate', 'rent', 'office',
+               'commercial property', 'reit', 'construction', 'homebuilder', 'zoning'],
+  geopolitics:['china', 'russia', 'ukraine', 'israel', 'iran', 'nato', 'tariff',
+               'sanction', 'border', 'military', 'strait', 'trade war', 'opec'],
+  politics:   ['congress', 'senate', 'house', 'white house', 'president', 'election',
+               'campaign', 'supreme court', 'governor', 'legislation', 'bill', 'vote'],
+  national:   ['storm', 'wildfire', 'police', 'shooting', 'strike', 'union', 'school',
+               'health', 'cdc', 'recall', 'airline', 'hurricane']
+};
+
+// Outlets publish their whole newsroom down one "latest" feed, so a brief
+// built from it inherits the sports desk, the betting tips and the recipes.
+// Matched against the URL path, which is far more reliable than the headline:
+// a story filed under /outkick-betting/ is a betting story whatever it is called.
+export const JUNK_PATHS = [
+  'outkick', '/sports/', '/sport/', '/entertainment/', '/celebrity/',
+  '/lifestyle/', '/food-drink/', '/travel/', '/betting', '/horoscope',
+  '/recipes/', '/royals/', '/gossip',
+  // Affiliate commerce, which arrives down the same pipe as the news and is
+  // the only item here written to sell you something.
+  '/deals/', '/shopping', '/coupons', '/product-reviews'
+];
+
+export function looksLikeJunk(item, extra = []) {
+  const url = (item.url || '').toLowerCase();
+  return [...JUNK_PATHS, ...extra].some((frag) => url.includes(frag));
+}
+
+export function classify(item, fallback = 'national') {
+  const hay = `${item.headline} ${item.summary}`.toLowerCase();
+  let best = null;
+  let bestScore = 0;
+
+  for (const [topic, words] of Object.entries(TOPIC_WORDS)) {
+    // Word-boundary matching, so "ai" does not fire on "said" or "retail".
+    const score = words.reduce((n, w) => {
+      const pattern = new RegExp(`(?:^|[^a-z0-9])${escapeRe(w)}(?:$|[^a-z0-9])`, 'i');
+      return n + (pattern.test(hay) ? 1 : 0);
+    }, 0);
+    if (score > bestScore) { best = topic; bestScore = score; }
+  }
+  return bestScore > 0 ? best : fallback;
+}
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Outlets syndicate each other, so the same story arrives two or three times
+// under slightly different headlines. Compare on a flattened headline.
+export const fingerprint = (headline) =>
+  headline.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/)
+    .filter((w) => w.length > 3).slice(0, 8).join(' ');
+
+export function dedupe(items) {
+  const seenUrl = new Set();
+  const seenStory = new Set();
+  const out = [];
+  for (const it of items) {
+    const f = fingerprint(it.headline);
+    if (seenUrl.has(it.url) || (f && seenStory.has(f))) continue;
+    seenUrl.add(it.url);
+    if (f) seenStory.add(f);
+    out.push(it);
+  }
+  return out;
+}
+
+// A feed gives a summary, not the article, so there is nothing here to
+// measure. An estimate from a two-sentence blurb said "2m" for every story on
+// the page, which looks like information and is not. Null, and the page omits
+// the badge, until something actually fetches article bodies.
+export const readMinutes = () => null;
+
+// How stale a story can be and still belong in a morning brief. A feed that
+// has not updated since last week should not fill the page.
+const MAX_AGE_HOURS = 48;
+
+// Some sources are worth reading late. The Fed publishes when it acts, not
+// daily, so a 48-hour window excludes it almost permanently — and its last
+// action is standing context a market brief should carry. A feed can set
+// `maxAgeHours` in config to widen its own window.
+const ageLimitFor = (item, fallback) =>
+  Number.isFinite(item.maxAgeHours) ? item.maxAgeHours : fallback;
+
+// Diversity passes. The first prefers a spread of outlets and topics; the
+// second relaxes both to fill the brief, because on a quiet morning — or when
+// four of six feeds are down — a short brief is worse than a lopsided one.
+const PASSES = [{ perSource: 2, perTopic: 2 }, { perSource: Infinity, perTopic: Infinity }];
+
+export function selectStories(items, topics = [], limit = 8, { now = Date.now() } = {}) {
+  const weightOf = Object.fromEntries(topics.map((t) => [t.id, t.weight ?? 1]));
+  const cutoff = now - MAX_AGE_HOURS * 3600 * 1000;
+
+  const ranked = dedupe(items.filter((it) => !looksLikeJunk(it)))
+    .map((it) => ({ ...it, topic: classify(it) }))
+    // An undated story is kept: some feeds omit the date, and dropping them
+    // would silently lose whole outlets.
+    .filter((it) => !it.publishedAt
+      || Date.parse(it.publishedAt) >= now - ageLimitFor(it, MAX_AGE_HOURS) * 3600 * 1000)
+    .sort((a, b) => {
+      const byTime = (Date.parse(b.publishedAt ?? 0) || 0) - (Date.parse(a.publishedAt ?? 0) || 0);
+      if (byTime !== 0) return byTime;
+      return (weightOf[b.topic] ?? 1) - (weightOf[a.topic] ?? 1);
+    });
+
+  const picked = [];
+  const taken = new Set();
+  const bySource = {};
+  const byTopic = {};
+
+  for (const { perSource, perTopic } of PASSES) {
+    for (const it of ranked) {
+      if (picked.length >= limit) break;
+      if (taken.has(it.url)) continue;
+      if ((bySource[it.source] ?? 0) >= perSource) continue;
+      if ((byTopic[it.topic] ?? 0) >= perTopic) continue;
+      bySource[it.source] = (bySource[it.source] ?? 0) + 1;
+      byTopic[it.topic] = (byTopic[it.topic] ?? 0) + 1;
+      taken.add(it.url);
+      picked.push(it);
+    }
+  }
+
+  return picked.slice(0, limit).map((it, i) => ({
+    id: `s${i + 1}`,
+    topic: it.topic,
+    weight: i < 2 ? 'lead' : 'standard',
+    source: it.source,
+    url: it.url,
+    publishedAt: it.publishedAt,
+    readMinutes: readMinutes(),
+    headline: it.headline,
+    summary: it.summary,
+    // Written, not scraped. The page omits the line when it is null.
+    whyItMatters: null
+  }));
+}
+
+/* ------------------------------------------------------------- fetching -- */
+
+export const USER_AGENT = 'MindMint/1.0 (RSS reader)';
+
+export async function fetchNews(feeds = [], topics = [], { fetchImpl = fetch, limit = 8, now = Date.now() } = {}) {
+  const collected = [];
+  const failures = [];
+
+  for (const feed of feeds) {
+    const url = typeof feed === 'string' ? feed : feed.url;
+    const name = typeof feed === 'string' ? '' : (feed.source ?? '');
+    try {
+      // Outlets publish RSS to be read, but many refuse a client that will not
+      // say what it is. A plain, honest name and nothing else: no contact
+      // address, since this runs for one person and their address is not the
+      // internet's business.
+      const res = await fetchImpl(url, {
+        headers: {
+          'User-Agent': USER_AGENT,
+          Accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.8'
+        }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const maxAgeHours = typeof feed === 'string' ? undefined : feed.maxAgeHours;
+      collected.push(...parseFeed(await res.text(), name)
+        .map((it) => (Number.isFinite(maxAgeHours) ? { ...it, maxAgeHours } : it)));
+    } catch (err) {
+      // One dead outlet is not a dead brief.
+      failures.push(`${name || url}: ${err.message}`);
+    }
+  }
+
+  if (!collected.length) {
+    throw new Error(`no feed returned a story${failures.length ? ` (${failures.join('; ')})` : ''}`);
+  }
+  if (failures.length) console.warn(`  news: ${failures.length} feed(s) failed — ${failures.join('; ')}`);
+
+  return selectStories(collected, topics, limit, { now });
+}

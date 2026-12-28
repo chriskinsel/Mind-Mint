@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import * as sample from './sources/sample.js';
 import { quoteOfTheDay, bigIdeas } from './sources/library.js';
 import { fetchWeather } from './sources/weather.js';
+import { fetchNews } from './sources/news.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG = resolve(root, 'config/profile.json');
@@ -22,7 +23,7 @@ const OUT = resolve(root, 'public/data/brief.json');
 // Which sources are real yet. Flip these to true as each one lands.
 const WIRED = {
   quotes: false,
-  news: false,
+  news: true,
   happenings: false,
   voices: false,
   weather: true
@@ -73,7 +74,7 @@ async function build() {
                                                 () => sample.movers());
   const happenings = await source('happenings', () => { throw new Error('not implemented'); },
                                                 () => sample.happenings());
-  const stories    = await source('news',       () => { throw new Error('not implemented'); },
+  const stories    = await source('news',       () => fetchNews(profile.feeds.news, profile.topics),
                                                 () => sample.stories());
   const voices     = await source('voices',     () => { throw new Error('not implemented'); },
                                                 () => sample.voices());
