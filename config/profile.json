@@ -168,12 +168,37 @@
         "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/0e563f45-9d14-4ce8-8ef0-ae32006cd7e7/0d4cc74d-fff7-4b89-8818-ae32006cd7f0/podcast.rss",
         "author": "Malcolm Gladwell",
         "outlet": "Revisionist History"
+      },
+      {
+        "url": "https://feeds.redcircle.com/64a89f88-a245-4098-8d8d-496325ec4f74",
+        "author": "Jocko Willink",
+        "outlet": "Jocko Podcast"
+      },
+      {
+        "url": "https://feeds.megaphone.fm/theultimatehuman",
+        "author": "Gary Brecka",
+        "outlet": "The Ultimate Human"
+      },
+      {
+        "url": "https://feeds.megaphone.fm/bigdeal",
+        "author": "Codie Sanchez",
+        "outlet": "BigDeal"
+      },
+      {
+        "url": "https://anchor.fm/s/ef5e94cc/podcast/rss",
+        "author": "Michael Smoak",
+        "outlet": "The HigherUp Podcast"
+      },
+      {
+        "url": "https://feeds.megaphone.fm/GLT4889391284",
+        "author": "Bren\u00e9 Brown",
+        "outlet": "Unlocking Us"
       }
     ],
     "_dead": "Removed after testing: feeds.a.dj.com (every WSJ path frozen ~700 days, service shut down) and finance.yahoo.com/news/rssindex (404). Verify a feed returns something dated this week before trusting it.",
     "_tiers": "tier 1 = primary source (speaks for itself), 2 = major newsroom, 3 = everything else. Tier is what a source IS, not how often it publishes, and it stops the most recent story being treated as the most important one.",
     "_essays_note": "Empty on purpose. Chris reads Gladwell, Brene Brown and business and self-improvement books \u2014 books have no feed. Gladwell is covered by Revisionist History below. If a writer you follow starts a Substack, add it here as {url, author, outlet} and it joins the same section.",
-    "_podcasts_note": "Feed URLs come from Apple's podcast directory, not guesswork, and each was checked for a recent episode before it went in. Four of Chris's shows are missing because Apple rate-limited the lookups: Jocko, The Ultimate Human, BigDeal, Higherup Wellness and The Pocket. Add them by pasting the RSS URL your podcast app shares."
+    "_podcasts_note": "Every feed URL here was fetched and checked for a recent episode before it went in; none is a guess. Apple's directory supplied the first ten, then started returning 403 to this machine, so the rest came from Podnews \u2014 which resolves a show by its Apple ID, e.g. podnews.net/podcast/1736593333. Unlocking Us is included but DORMANT: its newest episode is over two years old, so it cannot pass the 21-day window and contributes nothing until Brene Brown resumes it, at which point it works with no change. 'The Pocket' is missing because the name is too generic to identify \u2014 send its RSS URL from your podcast app and it goes straight in. Jocko's feed links every episode to the show homepage rather than an episode page; that is what their feed carries."
   },
   "voices": {
     "_comment": "People whose thinking you want in front of you. 'x' handles need an X/Twitter source we haven't solved yet; 'rss' works today.",
