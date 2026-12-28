@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T21:45:26.740Z",
+    "generatedAt": "2026-12-28T21:48:12.975Z",
     "edition": "Monday, December 28, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -12,7 +12,6 @@
     "dataMode": "sample",
     "sampleSections": [
       "quotes",
-      "voices",
       "trends",
       "challenge"
     ],
@@ -926,6 +925,18 @@
   "stories": [
     {
       "id": "s1",
+      "topic": "politics",
+      "weight": "lead",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c3lyyerrvewqo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-28T20:12:48.000Z",
+      "readMinutes": null,
+      "headline": "Trump chose a limited strike on Cuba - but what comes next is unclear",
+      "summary": "The US president's rationale for the attack will be tested in the weeks ahead, writes Washington correspondent Daniel Bush.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s2",
       "topic": "geopolitics",
       "weight": "lead",
       "source": "Fox News",
@@ -934,18 +945,6 @@
       "readMinutes": null,
       "headline": "Cuba strikes put Russia, China and Iran on notice as Trump revives Monroe Doctrine",
       "summary": "President Donald Trump's Cuba strikes target Russian and Chinese intelligence footholds, but experts say Moscow and Beijing may stop at protests.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s2",
-      "topic": "politics",
-      "weight": "lead",
-      "source": "NPR",
-      "url": "https://www.npr.org/2026/12/28/nx-s1-6094055/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war",
-      "publishedAt": "2026-12-28T19:30:58.000Z",
-      "readMinutes": null,
-      "headline": "Will strikes on Cuba pressure the new Congress to reassert its power over war?",
-      "summary": "The Constitution gives Congress the authority to declare war. But it has often been hesitant to rein in presidents who expand their powers as \"commander in chief.\" A new congress could change that.",
       "whyItMatters": null
     },
     {
@@ -962,6 +961,30 @@
     },
     {
       "id": "s4",
+      "topic": "politics",
+      "weight": "standard",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/28/nx-s1-6094055/will-strikes-on-cuba-pressure-the-new-congress-to-reassert-its-power-over-war",
+      "publishedAt": "2026-12-28T19:30:58.000Z",
+      "readMinutes": null,
+      "headline": "Will strikes on Cuba pressure the new Congress to reassert its power over war?",
+      "summary": "The Constitution gives Congress the authority to declare war. But it has often been hesitant to rein in presidents who expand their powers as \"commander in chief.\" A new congress could change that.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s5",
+      "topic": "national",
+      "weight": "standard",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/videos/cjg44596rw00o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-28T14:45:48.000Z",
+      "readMinutes": null,
+      "headline": "'Freedom': People in Miami's Little Havana celebrate US strike on Cuba",
+      "summary": "Crowds gathered overnight in Miami's Little Havana neighbourhood.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s6",
       "topic": "national",
       "weight": "standard",
       "source": "Fox News",
@@ -973,7 +996,7 @@
       "whyItMatters": null
     },
     {
-      "id": "s5",
+      "id": "s7",
       "topic": "markets",
       "weight": "standard",
       "source": "Federal Reserve",
@@ -985,7 +1008,7 @@
       "whyItMatters": null
     },
     {
-      "id": "s6",
+      "id": "s8",
       "topic": "markets",
       "weight": "standard",
       "source": "Federal Reserve",
@@ -995,69 +1018,86 @@
       "headline": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
       "summary": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
       "whyItMatters": null
-    },
-    {
-      "id": "s7",
-      "topic": "national",
-      "weight": "standard",
-      "source": "NPR",
-      "url": "https://www.npr.org/2026/12/28/nx-s1-6093984/world-react-us-attack-cuba",
-      "publishedAt": "2026-12-28T15:00:24.000Z",
-      "readMinutes": null,
-      "headline": "World leaders react to U.S. attack on Cuba, predominantly with condemnation",
-      "summary": "From U.S. ally France, to regional powers Mexico and Brazil, international condemnation was swift after the U.S. launched \"a precision strike\" against Cuba overnight.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s8",
-      "topic": "geopolitics",
-      "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/politics/vance-misses-second-major-trump-military-briefing-year-cuba-strikes-rubio-flanks-trump",
-      "publishedAt": "2026-12-28T19:00:02.000Z",
-      "readMinutes": null,
-      "headline": "Vance misses second major Trump military briefing in a year after Cuba strikes while Rubio flanks Trump",
-      "summary": "JD Vance was absent from Donald Trump's Mar-a-Lago appearance after the Havana Harbor strike, but a source says he was kept fully apprised of it.",
-      "whyItMatters": null
     }
   ],
   "voices": [
     {
       "id": "v1",
-      "kind": "essay",
-      "author": "Sample author",
+      "kind": "podcast",
+      "author": "Andrew Huberman",
       "handle": "",
-      "outlet": "Sample Substack",
-      "publishedAt": "2026-12-26T14:00:00Z",
-      "url": "",
-      "title": "Placeholder: What the frozen housing market does to household formation",
-      "excerpt": "An illustrative excerpt. When the essay pipeline is wired this will hold the first few lines of the piece.",
-      "takeaway": "The demographic consequence of low transaction volume is the part almost nobody prices."
+      "outlet": "Huberman Lab",
+      "publishedAt": "2026-12-28T09:00:00.000Z",
+      "url": "https://www.hubermanlab.com/episode/improve-fascia-for-health-mobility-and-pain-relief",
+      "title": "Improve Fascia for Health, Mobility & Pain Relief",
+      "excerpt": "In this episode, I explain the biology of fascia—the network of connective tissue throughout your body involved in mobility and performance of all kinds, from everyday activities to exercise and athletics. Improving fascia health can help reduce pain, improve mobility and posture,…",
+      "durationMinutes": 96,
+      "takeaway": null
     },
     {
       "id": "v2",
       "kind": "podcast",
-      "author": "Sample host",
+      "author": "Jay Shetty",
       "handle": "",
-      "outlet": "Sample Podcast",
-      "publishedAt": "2026-12-26T09:00:00Z",
-      "url": "",
-      "durationMinutes": 68,
-      "title": "Placeholder: An hour on energy constraints and AI buildout",
-      "excerpt": "Illustrative episode description.",
-      "takeaway": "Interconnect queues, not chips, are the binding constraint through 2028."
+      "outlet": "On Purpose",
+      "publishedAt": "2026-12-28T08:00:00.000Z",
+      "url": "https://traffic.megaphone.fm/GLT7288463595.mp3",
+      "title": "BROOKS NADER: Leaving Her Marriage, Chasing Her Dreams & Refusing to Settle",
+      "excerpt": "Brooks Nader opens up about what it took to build the life she always dreamed of, from growing up in a strict Southern household to giving up a full-ride scholarship to pursue modeling in New York. She reflects on getting married young,…",
+      "durationMinutes": 75,
+      "takeaway": null
     },
     {
       "id": "v3",
-      "kind": "post",
-      "author": "Sample thinker",
-      "handle": "@sample",
-      "outlet": "X",
-      "publishedAt": "2026-12-27T02:11:00Z",
-      "url": "",
-      "title": "Placeholder: A short thread on breadth and index concentration",
-      "excerpt": "Illustrative post text. X is the hardest source to automate and may stay a curated list.",
-      "takeaway": "Worth reading in full rather than summarized."
+      "kind": "podcast",
+      "author": "Lewis Howes",
+      "handle": "",
+      "outlet": "The School of Greatness",
+      "publishedAt": "2026-12-28T08:00:00.000Z",
+      "url": "https://lewishowes.com/2025",
+      "title": "Build Communication Skills That Make People Like You in 3 Months | Francesca Tighinean",
+      "excerpt": "Ask people to rate their communication skills next to cooking or walking, and conversation is the only one they mark below average. Francesca Tighinean, author of How to Be Magnetic: The Science of Charisma, Attraction, and Human Connection , sat down with…",
+      "durationMinutes": 78,
+      "takeaway": null
+    },
+    {
+      "id": "v4",
+      "kind": "podcast",
+      "author": "Steven Bartlett",
+      "handle": "",
+      "outlet": "The Diary Of A CEO",
+      "publishedAt": "2026-12-28T06:00:00.000Z",
+      "url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/1390/claritaspod.com/measure/p.podderapp.com/2544644999/mgln.ai/e/1651/arttrk.com/p/DM22A/episode.flightcast.com/01MA0DH106YDQ4V8PZK35P5DJY.mp3",
+      "title": "Dopamine Detox: How To Fix Your Dopamine in 30 Days | Dr Anna Lembke",
+      "excerpt": "Why does trying harder to control every aspect of your life only leave you feeling more exhausted? Dr Anna Lembke dives into the neuroscience of radical surrender, sharing how letting go of control and healing from grief after the tragic loss of…",
+      "durationMinutes": 114,
+      "takeaway": null
+    },
+    {
+      "id": "v5",
+      "kind": "podcast",
+      "author": "Chris Williamson",
+      "handle": "",
+      "outlet": "Modern Wisdom",
+      "publishedAt": "2026-12-28T06:00:00.000Z",
+      "url": "https://prfx.byspotify.com/e/pscrb.fm/rss/p/claritaspod.com/measure/traffic.megaphone.fm/SIXMSB5772853582.mp3",
+      "title": "17 Lessons For 2027 - #1195",
+      "excerpt": "Get my free End Of Year Review Template here - https://chriswillx.com/review/ It’s the end of 2026 and to celebrate I thought I’d run through some of the best lessons I’ve picked up over the last 12 months. This year has had over…",
+      "durationMinutes": 79,
+      "takeaway": null
+    },
+    {
+      "id": "v6",
+      "kind": "podcast",
+      "author": "Mel Robbins",
+      "handle": "",
+      "outlet": "The Mel Robbins Podcast",
+      "publishedAt": "2026-12-28T05:05:00.000Z",
+      "url": "https://www.melrobbins.com/episode/episode-474",
+      "title": "If You Only Do One Thing for Yourself This Year, Make It This: The 2027 Reset",
+      "excerpt": "If you only do one thing for yourself this year, make it this: The 2027 Reset. In this very special episode, Mel is inviting you to pull up a chair at her dining room table in Vermont, where she’s sitting down with…",
+      "durationMinutes": 79,
+      "takeaway": null
     }
   ],
   "challenge": {
