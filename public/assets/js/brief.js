@@ -407,13 +407,22 @@ function renderTrends(trends) {
   }));
 }
 
+// For a podcast the running time is the fact that decides whether you press
+// play, and it was sitting in the data unused. Hours and minutes rather than
+// "96 min", because nobody thinks in minutes past about ninety.
+function runLength(v) {
+  const m = v.durationMinutes;
+  if (!m) return '';
+  return m < 60 ? `${m}m` : `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`;
+}
+
 function renderVoices(voices) {
   $('#voices-body').replaceChildren(...voices.map((v) =>
     row('voice-row', {
       trigger: [
         h('span', { class: 'voice__kind' }, v.kind),
         h('span', { class: 'row__title' }, v.title),
-        h('span', { class: 'row__meta' }, `${v.author} · ${ago(v.publishedAt)}`)
+        h('span', { class: 'row__meta' }, [v.author, runLength(v), ago(v.publishedAt)].filter(Boolean).join(' · '))
       ],
       detail: [
         h('p', {}, v.excerpt),
