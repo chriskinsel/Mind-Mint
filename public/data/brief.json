@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-28T23:39:55.375Z",
+    "generatedAt": "2026-12-28T23:41:12.719Z",
     "edition": "Monday, December 28, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -11,8 +11,7 @@
     },
     "dataMode": "sample",
     "sampleSections": [
-      "quotes",
-      "weather"
+      "quotes"
     ],
     "today": "2026-12-28",
     "topics": [
@@ -56,61 +55,61 @@
     }
   },
   "weather": {
-    "location": "Nashville, TN",
+    "location": "Nashville, Tennessee",
     "now": {
-      "temp": 38,
-      "feelsLike": 33,
-      "condition": "Partly cloudy",
-      "icon": "partly"
+      "temp": 41,
+      "feelsLike": 36,
+      "condition": "Overcast",
+      "icon": "cloudy"
     },
     "today": {
-      "high": 47,
-      "low": 31,
-      "precipChance": 10,
-      "sunrise": "6:52a",
-      "sunset": "4:38p",
-      "summary": "Cold start, mild by mid-afternoon. Wind out of the southwest. No rain until Tuesday."
+      "high": 43,
+      "low": 37,
+      "precipChance": 0,
+      "sunrise": "6:57a",
+      "sunset": "4:40p",
+      "summary": "Steady around 43°. Dry all week."
     },
     "days": [
       {
-        "date": "2026-12-28",
-        "high": 51,
-        "low": 36,
-        "condition": "Cloudy",
-        "icon": "cloudy",
-        "precipChance": 20
-      },
-      {
         "date": "2026-12-29",
-        "high": 44,
-        "low": 38,
-        "condition": "Rain",
-        "icon": "rain",
-        "precipChance": 80
+        "high": 42,
+        "low": 31,
+        "precipChance": 5,
+        "condition": "Overcast",
+        "icon": "cloudy"
       },
       {
         "date": "2026-12-30",
-        "high": 39,
-        "low": 27,
-        "condition": "Clearing",
-        "icon": "clear",
-        "precipChance": 10
+        "high": 46,
+        "low": 31,
+        "precipChance": 0,
+        "condition": "Overcast",
+        "icon": "cloudy"
       },
       {
         "date": "2026-12-31",
-        "high": 42,
-        "low": 26,
-        "condition": "Sunny",
-        "icon": "clear",
-        "precipChance": 0
+        "high": 52,
+        "low": 35,
+        "precipChance": 3,
+        "condition": "Clear",
+        "icon": "clear"
       },
       {
         "date": "2027-01-01",
-        "high": 36,
-        "low": 24,
-        "condition": "Snow showers",
-        "icon": "snow",
-        "precipChance": 60
+        "high": 55,
+        "low": 39,
+        "precipChance": 24,
+        "condition": "Cloudy",
+        "icon": "cloudy"
+      },
+      {
+        "date": "2027-01-02",
+        "high": 55,
+        "low": 50,
+        "precipChance": 24,
+        "condition": "Cloudy",
+        "icon": "cloudy"
       }
     ]
   },
@@ -1023,6 +1022,18 @@
   "stories": [
     {
       "id": "s1",
+      "topic": "geopolitics",
+      "weight": "lead",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/28/nx-s1-6094113/cubans-in-florida-rejoice-see-glimmer-of-hope-in-us-strike",
+      "publishedAt": "2026-12-28T23:12:47.000Z",
+      "readMinutes": null,
+      "headline": "Cubans in Florida rejoice, see glimmer of hope in US strike",
+      "summary": "Hundreds of Cubans gathered in the streets of Little Havana in Miami to celebrate the U.S. attack on a military installation in Cuba. Many in the diaspora have long despaired that the U.S. has not taken more steps to bring down the Communist-led government.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s2",
       "topic": "markets",
       "weight": "lead",
       "source": "WSJ Markets",
@@ -1034,9 +1045,9 @@
       "whyItMatters": null
     },
     {
-      "id": "s2",
+      "id": "s3",
       "topic": "markets",
-      "weight": "lead",
+      "weight": "standard",
       "source": "WSJ Markets",
       "url": "https://www.wsj.com/finance/jgbs-consolidate-amid-year-end-holiday-thinned-trade-a2044180?mod=rss_markets_main",
       "publishedAt": "2026-12-28T21:14:00.000Z",
@@ -1046,7 +1057,19 @@
       "whyItMatters": null
     },
     {
-      "id": "s3",
+      "id": "s4",
+      "topic": "geopolitics",
+      "weight": "standard",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
+      "publishedAt": "2026-12-28T16:42:44.000Z",
+      "readMinutes": null,
+      "headline": "Photos: See the aftermath and reaction to U.S. strikes on Cuba",
+      "summary": "President Trump said the U.S. military attacked and destroyed a Cuban drone facility and naval shipyard at the port of Havana.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s5",
       "topic": "politics",
       "weight": "standard",
       "source": "BBC",
@@ -1058,7 +1081,7 @@
       "whyItMatters": null
     },
     {
-      "id": "s4",
+      "id": "s6",
       "topic": "national",
       "weight": "standard",
       "source": "BBC",
@@ -1070,19 +1093,7 @@
       "whyItMatters": null
     },
     {
-      "id": "s5",
-      "topic": "geopolitics",
-      "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/world/cuba-strikes-put-russia-china-iran-notice-trump-revives-monroe-doctrine",
-      "publishedAt": "2026-12-28T20:52:52.000Z",
-      "readMinutes": null,
-      "headline": "Cuba strikes put Russia, China and Iran on notice as Trump revives Monroe Doctrine",
-      "summary": "President Donald Trump's Cuba strikes target Russian and Chinese intelligence footholds, but experts say Moscow and Beijing may stop at protests.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s6",
+      "id": "s7",
       "topic": "tech",
       "weight": "standard",
       "source": "WSJ Tech",
@@ -1094,7 +1105,7 @@
       "whyItMatters": null
     },
     {
-      "id": "s7",
+      "id": "s8",
       "topic": "tech",
       "weight": "standard",
       "source": "TechCrunch",
@@ -1103,18 +1114,6 @@
       "readMinutes": null,
       "headline": "AI’s gift to workers in 2027 could be more security holes to patch",
       "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s8",
-      "topic": "geopolitics",
-      "weight": "standard",
-      "source": "WSJ Tech",
-      "url": "https://www.wsj.com/world/china/china-has-edge-over-u-s-as-it-races-to-bring-robots-to-battlefield-97b8d3fb?mod=rss_Technology",
-      "publishedAt": "2026-12-28T03:00:00.000Z",
-      "readMinutes": null,
-      "headline": "China Has Edge Over U.S. as It Races to Bring Robots to Battlefield",
-      "summary": "The country is harnessing its expertise as it experiments with robots across a range of applications.",
       "whyItMatters": null
     }
   ],
