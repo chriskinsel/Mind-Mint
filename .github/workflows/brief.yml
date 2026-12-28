@@ -1,15 +1,19 @@
 # Rebuilds the brief every weekday morning and commits the result.
 #
-# Not enabled until a real source is wired — right now it would commit the
-# same sample file every day. Uncomment the schedule when WIRED has a true
-# in it.
+# Enabled now that weather is a real source, so each run genuinely produces
+# a different file. The commit step is a no-op on any day nothing changed.
+#
+# A push to main here also triggers the Pages deploy, so the new brief is
+# live a minute or so after this finishes.
 
 name: Build the brief
 
 on:
   workflow_dispatch:
-  # schedule:
-  #   - cron: '30 10 * * 1-5'   # 5:30am America/New_York (UTC-5). Runners use UTC.
+  schedule:
+    # 5:37am America/New_York. Runners use UTC, and an off-the-hour minute
+    # avoids the crowd of jobs that all ask for :00.
+    - cron: '37 10 * * 1-5'
 
 permissions:
   contents: write
@@ -23,6 +27,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Test
+        run: npm test
 
       - name: Build
         env:

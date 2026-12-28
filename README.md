@@ -74,13 +74,15 @@ the same one all day, a different one tomorrow. Add your own and delete mine.
 | Command | What it does |
 |---|---|
 | `npm run build` | Rebuilds `public/data/brief.json` |
+| `npm test` | Runs the tests |
 | `npm run serve` | Serves `public/` without rebuilding |
 | `npm start` | Both |
 
 ## Putting it on your phone
 
-Mind Mint is an installable app. Once it's hosted at a real URL (GitHub Pages
-is free and takes minutes), you get an icon on your home screen, a fullscreen
+Mind Mint is an installable app, live at
+<https://chriskinsel.github.io/Mind-Mint/>. You get an icon on your home
+screen, a fullscreen
 launch with no browser bars, and the last brief readable with no signal.
 
 - **iPhone / iPad** — open the URL in Safari, tap Share, then *Add to Home

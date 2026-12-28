@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 import * as sample from './sources/sample.js';
 import { quoteOfTheDay, bigIdeas } from './sources/library.js';
+import { fetchWeather } from './sources/weather.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG = resolve(root, 'config/profile.json');
@@ -24,8 +25,26 @@ const WIRED = {
   news: false,
   happenings: false,
   voices: false,
-  weather: false
+  weather: true
 };
+
+// Sections that came back live this run. A source being down must not take
+// the whole brief down with it, so each one falls back to sample data and
+// records what actually happened — the banner then tells the reader the
+// truth rather than what we intended.
+const liveNow = new Set();
+
+async function source(name, fetchLive, fallback) {
+  if (!WIRED[name]) return fallback();
+  try {
+    const value = await fetchLive();
+    liveNow.add(name);
+    return value;
+  } catch (err) {
+    console.warn(`  ${name}: live fetch failed — ${err.message}. Falling back to sample.`);
+    return fallback();
+  }
+}
 
 function editionLabel(date, timezone) {
   return new Intl.DateTimeFormat('en-US', {
@@ -41,7 +60,25 @@ async function build() {
   const tz = profile.brand.timezone || 'America/New_York';
 
   const editionYmd = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(now);
-  const unwired = Object.entries(WIRED).filter(([, on]) => !on).map(([k]) => k);
+
+  // Fetch first, then build meta — sampleSections has to reflect what the
+  // sources actually returned, not what WIRED hoped for.
+  const weather    = await source('weather',    () => fetchWeather(profile.brand),
+                                                () => sample.weather(profile.brand.location));
+  const markets    = await source('quotes',     () => { throw new Error('not implemented'); },
+                                                () => sample.markets());
+  const watchlist  = await source('quotes',     () => { throw new Error('not implemented'); },
+                                                () => sample.watchlist(profile.watchlist));
+  const movers     = await source('quotes',     () => { throw new Error('not implemented'); },
+                                                () => sample.movers());
+  const happenings = await source('happenings', () => { throw new Error('not implemented'); },
+                                                () => sample.happenings());
+  const stories    = await source('news',       () => { throw new Error('not implemented'); },
+                                                () => sample.stories());
+  const voices     = await source('voices',     () => { throw new Error('not implemented'); },
+                                                () => sample.voices());
+
+  const unwired = Object.keys(WIRED).filter((k) => !liveNow.has(k));
 
   const brief = {
     meta: {
@@ -55,14 +92,14 @@ async function build() {
       preferences: profile.preferences
     },
 
-    weather:    WIRED.weather    ? null : sample.weather(profile.brand.location),
-    markets:    WIRED.quotes     ? null : sample.markets(),
-    watchlist:  WIRED.quotes     ? null : sample.watchlist(profile.watchlist),
-    movers:     WIRED.quotes     ? null : sample.movers(),
-    happenings: WIRED.happenings ? null : sample.happenings(),
+    weather,
+    markets,
+    watchlist,
+    movers,
+    happenings,
     trends:     sample.trends(),
-    stories:    WIRED.news       ? null : sample.stories(),
-    voices:     WIRED.voices     ? null : sample.voices(),
+    stories,
+    voices,
     challenge:  sample.challenge(),
 
     // Curated, not fetched. Real from day one.

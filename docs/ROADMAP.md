@@ -17,9 +17,16 @@ half-wired.
 - [x] Sample edition so the layout is visible before any source is real
 - [x] Pick the name
 - [x] Installable as a home-screen app: manifest, icons, offline service worker
-- [ ] Put it on GitHub and deploy to GitHub Pages — the install needs a real URL
+- [x] Put it on GitHub and deploy to GitHub Pages — the install needs a real URL
 
-## Week 2 — Real market data
+## Week 2 — Real data
+
+- [x] Weather (Open-Meteo), with tests covering the one piece of logic that
+      can silently lie: a daily weather code the precipitation probability
+      does not support.
+- [x] Daily rebuild on a schedule, now that one source genuinely changes.
+
+### Market data
 
 Replace `sample.markets()`, `sample.watchlist()` and `sample.movers()`.
 
@@ -31,10 +38,12 @@ Replace `sample.markets()`, `sample.watchlist()` and `sample.movers()`.
       **Finnhub** (free key, 60/min), **Polygon** (paid, best).
 - [ ] `src/sources/rates.js` — FRED for yields and mortgage rates. Free key,
       no rate limit worth worrying about.
-- [ ] `src/sources/weather.js` — **Open-Meteo**. Free, no key, no sign-up, no
-      attribution required. Takes a latitude and longitude, returns current
-      conditions and a daily forecast. This is the easiest real source in the
-      whole project; do it first to prove the pipeline end to end.
+- [x] `src/sources/weather.js` — **Open-Meteo**. Free, no key, no sign-up, no
+      attribution required. **Live.** It proved the pipeline end to end and
+      set the pattern every other source should follow: a `source()` wrapper
+      in `build.js` that falls back to sample data and records what actually
+      came back, so a provider being down degrades the brief instead of
+      failing the build.
 - [ ] Cache responses in `.cache/` so a rebuild during development doesn't
       burn the daily quota.
 - [ ] Flip `WIRED.quotes = true`.

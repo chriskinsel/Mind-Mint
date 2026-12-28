@@ -7,7 +7,10 @@
   "scripts": {
     "build": "node src/build.js",
     "start": "node src/build.js && node src/serve.js",
-    "serve": "node src/serve.js"
+    "serve": "node src/serve.js",
+    "test": "node --test"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

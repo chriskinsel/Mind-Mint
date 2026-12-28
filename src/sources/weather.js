@@ -58,6 +58,17 @@ export function describeCode(code) {
 
 export const isWet = (code) => code >= 51;
 
+// Open-Meteo's daily weather_code is the *dominant* code for the day, so a
+// day with a 2% chance of drizzle still comes back coded as drizzle. Taken at
+// face value that paints a rain cloud over a dry day. Both the icon and the
+// written summary therefore need the probability to agree before they call a
+// day wet, and they have to use the same number — otherwise the strip can say
+// "Dry all week" under a row of rain clouds.
+export const WET_CHANCE = 30;        // at or above this, it is a wet day
+export const WORTH_SAYING = 20;      // at or above this, show the percentage
+
+export const wetDay = (code, pop) => isWet(code) && pop >= WET_CHANCE;
+
 /* -------------------------------------------------------------- shaping -- */
 
 // "2026-12-28T06:52" -> "6:52a". Open-Meteo returns local time already, so
@@ -88,7 +99,7 @@ export function summarize(current, daily, dayNames) {
   else parts.push(`Steady around ${high}\u00B0`);
 
   const popToday = round(daily.precipitation_probability_max?.[0] ?? 0);
-  const wetToday = isWet(daily.weather_code[0]) && popToday >= 40;
+  const wetToday = wetDay(daily.weather_code[0], popToday);
   const snowy = daily.weather_code[0] >= 71 && daily.weather_code[0] <= 86;
 
   if (wetToday) {
@@ -96,7 +107,7 @@ export function summarize(current, daily, dayNames) {
   } else {
     // Look ahead for the next wet day so you know when it's coming.
     const next = daily.weather_code.findIndex((c, i) =>
-      i > 0 && isWet(c) && round(daily.precipitation_probability_max?.[i] ?? 0) >= 50);
+      i > 0 && wetDay(c, round(daily.precipitation_probability_max?.[i] ?? 0)));
     parts.push(next > 0 ? `Dry until ${dayNames[next]}` : 'Dry all week');
   }
 
@@ -130,12 +141,18 @@ export function shapeForecast(data, locationLabel) {
     // days[] is the week ahead — today is already covered above.
     days: daily.time.slice(1).map((date, i) => {
       const n = i + 1;
+      const pop = round(daily.precipitation_probability_max?.[n] ?? 0);
       return {
         date,
         high: round(daily.temperature_2m_max[n]),
         low: round(daily.temperature_2m_min[n]),
-        precipChance: round(daily.precipitation_probability_max?.[n] ?? 0),
-        ...describeCode(daily.weather_code[n])
+        precipChance: pop,
+        // Only a wet code the probability does not support gets downgraded;
+        // a clear day keeps its own description. A drizzle code at 2% still
+        // means cloud, so say the part we are confident about.
+        ...(isWet(daily.weather_code[n]) && !wetDay(daily.weather_code[n], pop)
+          ? { condition: 'Cloudy', icon: 'cloudy' }
+          : describeCode(daily.weather_code[n]))
       };
     })
   };
