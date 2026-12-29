@@ -9,7 +9,8 @@
     "start": "node src/build.js && node src/serve.js",
     "serve": "node src/serve.js",
     "test": "node --test",
-    "universe": "node src/universe.js"
+    "universe": "node src/universe.js",
+    "probe": "node src/probe.js"
   },
   "engines": {
     "node": ">=20"

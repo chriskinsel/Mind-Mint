@@ -1,0 +1,24 @@
+# Checks the configured price key against the live provider for nine credits.
+#
+# Run this after adding or rotating TWELVEDATA_KEY, before trusting a morning
+# build with it: the full run costs about 510 of the free tier's 800 daily
+# credits, so discovering a bad key there costs the rest of the day.
+#
+# It prints the key's length and nothing else about it.
+
+name: Check the price key
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
+        run: npm run probe
