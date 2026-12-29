@@ -164,7 +164,7 @@ async function readCache() {
   try { return JSON.parse(await readFile(CACHE, 'utf8')); } catch { return {}; }
 }
 
-// Turns "Nashville, TN" into coordinates, and remembers the answer. A city
+// Turns "Charleston, SC" into coordinates, and remembers the answer. A city
 // doesn't move, so this should hit the network roughly once ever.
 export async function geocode(place) {
   const cache = await readCache();

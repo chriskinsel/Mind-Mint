@@ -61,19 +61,19 @@ const REPLY = {
 };
 
 test('a drizzle code the probability does not support is not drawn as rain', () => {
-  const { days } = shapeForecast(REPLY, 'Nashville, Tennessee');
+  const { days } = shapeForecast(REPLY, 'Charleston, South Carolina');
   assert.equal(days[0].precipChance, 2);
   assert.equal(days[0].icon, 'cloudy', 'drizzle at 2% must not show a rain icon');
   assert.notEqual(days[0].condition, 'Light drizzle');
 });
 
 test('a clear day keeps its own description rather than being flattened', () => {
-  const { days } = shapeForecast(REPLY, 'Nashville, Tennessee');
+  const { days } = shapeForecast(REPLY, 'Charleston, South Carolina');
   assert.equal(days[1].icon, 'clear');
 });
 
 test('a wet code the probability does support is left alone', () => {
-  const { days } = shapeForecast(REPLY, 'Nashville, Tennessee');
+  const { days } = shapeForecast(REPLY, 'Charleston, South Carolina');
   assert.equal(days[2].precipChance, 70);
   assert.equal(days[2].icon, 'rain');
 });
@@ -93,7 +93,7 @@ const DRY_REPLY = {
 };
 
 test('a week drawn with no wet icons is described as dry', () => {
-  const { today, days } = shapeForecast(DRY_REPLY, 'Nashville, Tennessee');
+  const { today, days } = shapeForecast(DRY_REPLY, 'Charleston, South Carolina');
   assert.ok(!days.some((d) => d.icon === 'rain' || d.icon === 'snow'),
     'fixture should produce no wet icons');
   assert.match(today.summary, /Dry all week/);
@@ -101,7 +101,7 @@ test('a week drawn with no wet icons is described as dry', () => {
 
 test('a week containing a wet day is not described as dry all week', () => {
   // REPLY's third day is drizzle-coded at 70%, which clears the bar.
-  const { today, days } = shapeForecast(REPLY, 'Nashville, Tennessee');
+  const { today, days } = shapeForecast(REPLY, 'Charleston, South Carolina');
   assert.ok(days.some((d) => d.icon === 'rain' || d.icon === 'snow'),
     'fixture should produce a wet icon');
   assert.doesNotMatch(today.summary, /Dry all week/,
@@ -109,8 +109,8 @@ test('a week containing a wet day is not described as dry all week', () => {
 });
 
 test('shapeForecast carries the location label and a usable today block', () => {
-  const out = shapeForecast(REPLY, 'Nashville, Tennessee');
-  assert.equal(out.location, 'Nashville, Tennessee');
+  const out = shapeForecast(REPLY, 'Charleston, South Carolina');
+  assert.equal(out.location, 'Charleston, South Carolina');
   assert.equal(out.now.temp, 42);
   assert.equal(out.today.high, 42);
   assert.equal(out.today.low, 37);
