@@ -1,17 +1,16 @@
 {
   "meta": {
-    "generatedAt": "2026-12-29T20:23:39.703Z",
+    "generatedAt": "2026-12-29T22:52:59.642Z",
     "edition": "Tuesday, December 29, 2026",
     "brand": {
       "name": "Mind Mint",
       "tagline": "Refresh your mind.",
       "reader": "Chris",
       "timezone": "America/New_York",
-      "location": "Nashville, TN"
+      "location": "Charleston, SC"
     },
     "dataMode": "sample",
     "sampleSections": [
-      "quotes",
       "movers"
     ],
     "today": "2026-12-29",
@@ -53,29 +52,31 @@
       "deepStoryCount": 24,
       "showChallenge": true,
       "weekendEdition": true
-    }
+    },
+    "readSeconds": 124,
+    "readingTime": "About 2 minutes"
   },
   "weather": {
-    "location": "Nashville, Tennessee",
+    "location": "Charleston, South Carolina",
     "now": {
-      "temp": 44,
-      "feelsLike": 37,
-      "condition": "Overcast",
-      "icon": "cloudy"
+      "temp": 46,
+      "feelsLike": 40,
+      "condition": "Clear",
+      "icon": "clear"
     },
     "today": {
-      "high": 44,
-      "low": 31,
+      "high": 55,
+      "low": 38,
       "precipChance": 0,
-      "sunrise": "6:57a",
-      "sunset": "4:41p",
-      "summary": "Near today's high already; 31° tonight. Dry until Friday."
+      "sunrise": "7:21a",
+      "sunset": "5:22p",
+      "summary": "Warming to 55°. Dry all week."
     },
     "days": [
       {
         "date": "2026-12-30",
-        "high": 40,
-        "low": 31,
+        "high": 50,
+        "low": 36,
         "precipChance": 0,
         "condition": "Overcast",
         "icon": "cloudy"
@@ -83,34 +84,34 @@
       {
         "date": "2026-12-31",
         "high": 52,
-        "low": 30,
+        "low": 37,
         "precipChance": 0,
         "condition": "Overcast",
         "icon": "cloudy"
       },
       {
         "date": "2027-01-01",
-        "high": 52,
-        "low": 40,
-        "precipChance": 46,
-        "condition": "Light drizzle",
-        "icon": "rain"
+        "high": 54,
+        "low": 39,
+        "precipChance": 0,
+        "condition": "Overcast",
+        "icon": "cloudy"
       },
       {
         "date": "2027-01-02",
-        "high": 55,
-        "low": 50,
-        "precipChance": 46,
-        "condition": "Drizzle",
-        "icon": "rain"
+        "high": 62,
+        "low": 41,
+        "precipChance": 8,
+        "condition": "Overcast",
+        "icon": "cloudy"
       },
       {
         "date": "2027-01-03",
-        "high": 56,
-        "low": 51,
-        "precipChance": 30,
-        "condition": "Overcast",
-        "icon": "cloudy"
+        "high": 55,
+        "low": 45,
+        "precipChance": 1,
+        "condition": "Partly cloudy",
+        "icon": "partly"
       }
     ]
   },
@@ -360,87 +361,234 @@
   "watchlist": [
     {
       "symbol": "AAPL",
-      "name": "AAPL",
-      "last": null,
-      "change": null,
-      "changePct": null,
-      "monthPct": null,
-      "spark": [],
+      "name": "Apple",
+      "last": 343.4,
+      "change": -0.36,
+      "changePct": -0.1,
+      "monthPct": -4.22,
+      "spark": [
+        351.19,
+        350.95,
+        346.85,
+        345.87,
+        349.46,
+        354.05,
+        352.27,
+        341.43,
+        338.65,
+        332.67,
+        327.68,
+        326.57,
+        328.73,
+        337.76,
+        342.01,
+        341.54,
+        342.43,
+        345.67,
+        343.76,
+        343.4
+      ],
       "note": "Apple.",
       "trigger": null,
-      "awaitingPrices": true
+      "inTheNews": []
     },
     {
       "symbol": "TSLA",
-      "name": "TSLA",
-      "last": null,
-      "change": null,
-      "changePct": null,
-      "monthPct": null,
-      "spark": [],
+      "name": "Tesla",
+      "last": 384.24,
+      "change": -1.59,
+      "changePct": -0.41,
+      "monthPct": -3.94,
+      "spark": [
+        424.46,
+        424.59,
+        424.76,
+        410.65,
+        368.12,
+        364.7,
+        349.02,
+        347.87,
+        349.17,
+        362.57,
+        366.18,
+        363.56,
+        376.03,
+        393.33,
+        391.54,
+        392.16,
+        394.02,
+        393.52,
+        385.83,
+        384.24
+      ],
       "note": "Tesla.",
       "trigger": null,
-      "awaitingPrices": true
+      "inTheNews": []
     },
     {
       "symbol": "SPCX",
-      "name": "SPCX",
-      "last": null,
-      "change": null,
-      "changePct": null,
-      "monthPct": null,
-      "spark": [],
+      "name": "SpaceX",
+      "last": 154.5,
+      "change": 0.03,
+      "changePct": 0.02,
+      "monthPct": 15.65,
+      "spark": [
+        137.5,
+        139.87,
+        138.74,
+        132.01,
+        128.2,
+        135.13,
+        137.98,
+        139.22,
+        144.76,
+        146.95,
+        149.25,
+        147.21,
+        152.41,
+        154,
+        151.77,
+        150.35,
+        154.91,
+        155.15,
+        154.47,
+        154.5
+      ],
       "note": "SpaceX. Listed on Nasdaq 12 June 2026.",
       "trigger": null,
-      "awaitingPrices": true
+      "inTheNews": []
     },
     {
       "symbol": "NVDA",
-      "name": "NVDA",
-      "last": null,
-      "change": null,
-      "changePct": null,
-      "monthPct": null,
-      "spark": [],
+      "name": "Nvidia",
+      "last": 140.11,
+      "change": -1.74,
+      "changePct": -1.23,
+      "monthPct": -6.9,
+      "spark": [
+        156.67,
+        151.72,
+        150.57,
+        138.81,
+        130.87,
+        129.86,
+        132.82,
+        125.57,
+        127.53,
+        123.62,
+        119.22,
+        123.28,
+        137.77,
+        141.22,
+        141.44,
+        134.93,
+        140.81,
+        141.83,
+        141.85,
+        140.11
+      ],
       "note": "Nvidia.",
       "trigger": null,
-      "awaitingPrices": true
+      "inTheNews": []
     },
     {
       "symbol": "ANT",
-      "name": "ANT",
-      "last": null,
-      "change": null,
-      "changePct": null,
-      "monthPct": null,
-      "spark": [],
+      "name": "Anthropic",
+      "last": 150.34,
+      "change": -3.82,
+      "changePct": -2.48,
+      "monthPct": 63.63,
+      "spark": [
+        110.76,
+        111.78,
+        121.04,
+        126,
+        115.68,
+        116.8,
+        118.47,
+        116.2,
+        121.64,
+        123.21,
+        129.22,
+        131.4,
+        137.5,
+        155.07,
+        148.5,
+        137.85,
+        152.91,
+        157.05,
+        154.16,
+        150.34
+      ],
       "note": "Anthropic. Listed on Nasdaq 19 November 2026.",
       "trigger": null,
-      "awaitingPrices": true
+      "inTheNews": []
     },
     {
       "symbol": "SPY",
-      "name": "SPY",
-      "last": null,
-      "change": null,
-      "changePct": null,
-      "monthPct": null,
-      "spark": [],
+      "name": "S&P 500",
+      "last": 736.27,
+      "change": -2.31,
+      "changePct": -0.31,
+      "monthPct": 1.09,
+      "spark": [
+        739.05,
+        738.86,
+        739.18,
+        728.08,
+        721.14,
+        724.36,
+        724.75,
+        703.5,
+        705.29,
+        697.43,
+        688.57,
+        696.15,
+        719.14,
+        727.39,
+        731.48,
+        728.7,
+        734.44,
+        740.23,
+        738.58,
+        736.27
+      ],
       "note": "S&P 500. The broad US market in one ticker.",
       "trigger": null,
-      "awaitingPrices": true
+      "inTheNews": []
     },
     {
       "symbol": "QQQ",
-      "name": "QQQ",
-      "last": null,
-      "change": null,
-      "changePct": null,
-      "monthPct": null,
-      "spark": [],
+      "name": "Nasdaq 100",
+      "last": 674.72,
+      "change": -3.95,
+      "changePct": -0.58,
+      "monthPct": 3.65,
+      "spark": [
+        670.01,
+        666.26,
+        672.16,
+        654.41,
+        644.16,
+        649.73,
+        653.69,
+        632.6,
+        640.57,
+        631.8,
+        626.53,
+        638.94,
+        667.39,
+        677.9,
+        677.99,
+        669.19,
+        677.26,
+        680.84,
+        678.67,
+        674.72
+      ],
       "note": "Nasdaq 100. Tech-weighted.",
       "trigger": null,
-      "awaitingPrices": true
+      "inTheNews": []
     }
   ],
   "movers": {
@@ -490,6 +638,7 @@
     {
       "id": "curve",
       "title": "The shape of the yield curve",
+      "plainly": "It has gone negative before every recession since 1970, and sometimes without one.",
       "summary": "The gap between the 10-year and the 2-year Treasury is the market's view of whether the future is riskier than the present. It spent the longest stretch on record inverted, meaning the short end paid more, and has since come back above zero.",
       "whyItMatters": "Almost every rate that touches a household (a mortgage, a car loan, a savings yield) is priced off some point on this curve. Its shape, not just its level, decides whether borrowing long is cheaper than borrowing short.",
       "tags": [
@@ -500,38 +649,38 @@
         "label": "10-year minus 2-year Treasury, %",
         "unit": "%",
         "points": [
-          0.28,
+          0.31,
           0.34,
-          0.25,
-          0.3,
-          0.5,
-          0.5,
-          0.5,
+          0.2,
+          0.29,
           0.53,
-          0.56,
-          0.57,
-          0.56,
-          0.62,
-          0.65,
-          0.64,
           0.5,
+          0.52,
+          0.51,
           0.54,
+          0.55,
+          0.55,
+          0.67,
+          0.64,
+          0.62,
+          0.46,
+          0.55,
           0.54,
           0.27,
-          0.36,
+          0.34,
           0.5,
-          0.25,
-          0.31,
-          0.28,
-          0.19
+          0.26,
+          0.32,
+          0.24,
+          0.22
         ]
       },
       "reading": {
-        "value": "0.19%",
-        "asOf": "2026-12-28",
+        "value": "0.22%",
+        "asOf": "2026-12-29",
         "direction": "down",
-        "change": "-0.49%",
-        "changePct": -72.1,
+        "change": "-0.45%",
+        "changePct": -67.2,
         "over": "over the past year"
       },
       "source": "FRED series T10Y2Y"
@@ -539,6 +688,7 @@
     {
       "id": "mortgage",
       "title": "The 30-year mortgage rate",
+      "plainly": "Each point adds about $200 a month to a $300,000 loan.",
       "summary": "Freddie Mac's weekly survey of the average 30-year fixed rate. It follows the 10-year Treasury more closely than it follows the Fed, which is why a Fed cut does not automatically make a house cheaper to finance.",
       "whyItMatters": "This single number sets the monthly payment on most American homes, and so decides who can afford to move. It is the hinge between the rates story and the housing story.",
       "tags": [
@@ -588,6 +738,7 @@
     {
       "id": "existing",
       "title": "How many homes are actually changing hands",
+      "plainly": "A normal year is nearer five million; under four, the market is stuck.",
       "summary": "Existing-home sales counts completed transactions, not listings or prices. Owners holding mortgages well below the current rate have little reason to sell, so supply does not arrive and volume stays thin even when prices hold.",
       "whyItMatters": "Volume tells you more about a frozen market than price does. Prices can look stable simply because nobody is transacting, which is a different condition from a market that is healthy.",
       "tags": [
@@ -625,6 +776,7 @@
     {
       "id": "starts",
       "title": "How many new homes are being started",
+      "plainly": "Keeping up with new households takes roughly 1.5 million a year.",
       "summary": "Census counts the homes on which construction began. Unlike existing sales, this is new supply entering the market, and it responds to builder financing costs and local permitting rather than to who is sitting on a cheap mortgage.",
       "whyItMatters": "New construction is the only way the housing shortage actually resolves. Watching starts alongside existing sales separates a supply problem from a mobility problem.",
       "tags": [
@@ -632,40 +784,40 @@
         "construction"
       ],
       "series": {
-        "label": "Housing starts, thousands, annual rate",
+        "label": "Housing starts, annual rate",
         "unit": "",
         "points": [
-          1494,
-          1353,
-          1491,
-          1346,
-          1400,
-          1289,
-          1379,
-          1432,
-          1291,
-          1319,
-          1273,
-          1319,
-          1378,
-          1385,
-          1346,
-          1522,
-          1414,
-          1182,
-          1439,
-          1369,
-          1280,
-          1197,
-          1282,
-          1191
+          1.494,
+          1.353,
+          1.491,
+          1.346,
+          1.4000000000000001,
+          1.289,
+          1.379,
+          1.432,
+          1.291,
+          1.319,
+          1.2730000000000001,
+          1.319,
+          1.3780000000000001,
+          1.385,
+          1.346,
+          1.522,
+          1.414,
+          1.182,
+          1.439,
+          1.369,
+          1.28,
+          1.197,
+          1.282,
+          1.191
         ]
       },
       "reading": {
-        "value": "1191",
+        "value": "1.19M",
         "asOf": "2026-11-01",
         "direction": "down",
-        "change": "-128",
+        "change": "-0.13M",
         "changePct": -9.7,
         "over": "over the past 12 months"
       },
@@ -682,8 +834,8 @@
         "Fox News",
         "WSJ"
       ],
-      "pieces": 17,
-      "newest": "2026-12-29T20:03:37.000Z",
+      "pieces": 16,
+      "newest": "2026-12-29T22:49:00.000Z",
       "sources": [
         {
           "headline": "U.S. strikes on Cuba send ripples abroad. And, the science of keeping crime down",
@@ -718,29 +870,57 @@
       ]
     },
     {
-      "line": "A new blood test for Alzheimer's was reported to rival brain scans and spinal taps.",
-      "written": true,
+      "line": "Life goes on in Havana the day after",
+      "written": false,
+      "publishers": [
+        "NPR",
+        "BBC",
+        "Fox News"
+      ],
+      "pieces": 3,
+      "newest": "2026-12-29T21:41:24.000Z",
+      "sources": [
+        {
+          "headline": "Life goes on in Havana the day after",
+          "url": "https://www.npr.org/sections/the-picture-show/2026/12/29/g-s1-161590/life-havana-day-after-cuba-us-strikes",
+          "source": "NPR"
+        },
+        {
+          "headline": "Watch: People elated and dancing in Miami's Little Havana",
+          "url": "https://www.bbc.co.uk/news/videos/ck5yy00gl0r1o?at_medium=RSS&at_campaign=rss",
+          "source": "BBC"
+        },
+        {
+          "headline": "Cuba weighs ‘military strike against US’ with Iran backing after Trump attack on Havana",
+          "url": "https://www.foxnews.com/world/cuba-weighs-military-strike-against-us-iran-backing-trump-havana",
+          "source": "Fox News"
+        }
+      ]
+    },
+    {
+      "line": "Coinbase Loses Estimated $86 Million in Christmas Day Hack",
+      "written": false,
       "publishers": [
         "Fox News",
         "WSJ"
       ],
       "pieces": 2,
-      "newest": "2026-12-29T19:58:17.000Z",
+      "newest": "2026-12-29T21:55:01.000Z",
       "sources": [
         {
-          "headline": "New Alzheimer’s blood test rivals costly brain scans and spinal taps, study suggests",
-          "url": "https://www.foxnews.com/health/new-alzheimers-blood-test-rivals-costly-brain-scans-spinal-taps-study-suggests",
+          "headline": "Boater’s body found in pond on wealthy resort island after Christmas search: report",
+          "url": "https://www.foxnews.com/us/boaters-body-found-pond-wealthy-resort-island-christmas-search-report",
           "source": "Fox News"
         },
         {
-          "headline": "Why Scientists See Promise for Alzheimer’s Breakthroughs After Years of Failures",
-          "url": "https://www.wsj.com/health/pharma/why-scientists-see-promise-for-alzheimers-breakthroughs-after-years-of-failures-d618cd16?mod=rss_Technology",
-          "source": "WSJ Tech"
+          "headline": "Coinbase Loses Estimated $86 Million in Christmas Day Hack",
+          "url": "https://www.wsj.com/business/coinbase-loses-estimated-86-million-in-christmas-day-hack-ba64ce06?mod=rss_markets_main",
+          "source": "WSJ Markets"
         }
       ]
     },
     {
-      "line": "U.S. stocks slipped as Treasury yields rose.",
+      "line": "U.S. stocks fell as Treasury yields rose.",
       "written": true,
       "publishers": [
         "WSJ"
@@ -764,8 +944,44 @@
   "stories": [
     {
       "id": "s1",
-      "topic": "national",
+      "topic": "markets",
       "weight": "lead",
+      "source": "WSJ Markets",
+      "url": "https://www.wsj.com/finance/currencies/asian-currencies-consolidate-as-traders-assess-u-s-strike-on-cuba-0079af17?mod=rss_markets_main",
+      "publishedAt": "2026-12-29T22:46:00.000Z",
+      "readMinutes": null,
+      "headline": "WSJ Dollar Index Rises 0.19% to 100.78",
+      "summary": "The WSJ Dollar Index rose 0.2%, up for two consecutive trading days.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s2",
+      "topic": "markets",
+      "weight": "lead",
+      "source": "WSJ Markets",
+      "url": "https://www.wsj.com/finance/stocks/u-s-stocks-fall-amid-higher-treasury-yields-light-trading-5c830d1b?mod=rss_markets_main",
+      "publishedAt": "2026-12-29T21:35:00.000Z",
+      "readMinutes": null,
+      "headline": "U.S. Stocks Fall Amid Higher Treasury Yields, Light Trading",
+      "summary": "U.S. stocks declined as Treasury yields rose and trading remained light in the final week of the year.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s3",
+      "topic": "tech",
+      "weight": "standard",
+      "source": "WSJ Tech",
+      "url": "https://www.wsj.com/tech/ai/democrats-rework-their-congressional-agenda-after-attack-on-cuba-fb0e69ef?mod=rss_Technology",
+      "publishedAt": "2026-12-29T22:49:00.000Z",
+      "readMinutes": null,
+      "headline": "Democrats Rework Their Congressional Agenda After Attack on Cuba",
+      "summary": "Plus, Google says its Gemini AI model was hacked last week, and Ukraine is turning to robots to keep its soldiers alive.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s4",
+      "topic": "national",
+      "weight": "standard",
       "source": "NPR",
       "url": "https://www.npr.org/2026/12/29/nx-s1-6090087/turkey-cave-paintings-mining-art",
       "publishedAt": "2026-12-29T20:01:21.000Z",
@@ -775,31 +991,7 @@
       "whyItMatters": null
     },
     {
-      "id": "s2",
-      "topic": "markets",
-      "weight": "lead",
-      "source": "WSJ Markets",
-      "url": "https://www.wsj.com/finance/stocks/nasdaq-futures-follow-asia-europe-higher-72318904?mod=rss_markets_main",
-      "publishedAt": "2026-12-29T19:21:00.000Z",
-      "readMinutes": null,
-      "headline": "U.S. Stocks Slip as Treasury Yields Climb",
-      "summary": "U.S. stocks slipped as investors weighed higher borrowing costs against a strong session for artificial-intelligence stocks in Asia.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s3",
-      "topic": "markets",
-      "weight": "standard",
-      "source": "WSJ Markets",
-      "url": "https://www.wsj.com/finance/commodities-futures/gold-rises-market-attention-turns-to-fed-minutes-599f0e2f?mod=rss_markets_main",
-      "publishedAt": "2026-12-29T19:19:00.000Z",
-      "readMinutes": null,
-      "headline": "Gold Futures Fall As Market Awaits Fed Minutes",
-      "summary": "Gold futures posted back-to-back losses as the U.S. dollar strengthened and yields rose.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s4",
+      "id": "s5",
       "topic": "geopolitics",
       "weight": "standard",
       "source": "NPR",
@@ -811,7 +1003,19 @@
       "whyItMatters": null
     },
     {
-      "id": "s5",
+      "id": "s6",
+      "topic": "geopolitics",
+      "weight": "standard",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cwj33e3vxmglo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T15:03:20.000Z",
+      "readMinutes": null,
+      "headline": "'Huge disappointment' or 'very hopeful': How Americans feel about Cuba strikes",
+      "summary": "While some Americans have welcomed the military action, others worry about the potential for involvement in another conflict.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s7",
       "topic": "tech",
       "weight": "standard",
       "source": "WSJ Tech",
@@ -823,39 +1027,15 @@
       "whyItMatters": null
     },
     {
-      "id": "s6",
+      "id": "s8",
       "topic": "national",
       "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/politics/cuba-strike-months-years-making-not-last-minute-move-former-socom-advisor-says",
-      "publishedAt": "2026-12-29T19:58:55.000Z",
-      "readMinutes": null,
-      "headline": "Cuba strike was likely months or years in the making, not a last-minute move, former SOCOM advisor says",
-      "summary": "Monday's Cuba strike was a calculated chess move, Christine Balling says, built on months of covert CIA outreach to insiders for change without war.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s7",
-      "topic": "tech",
-      "weight": "standard",
-      "source": "WSJ Tech",
-      "url": "https://www.wsj.com/tech/ai/google-says-hackers-stole-code-from-two-gemini-models-f75b860e?mod=rss_Technology",
-      "publishedAt": "2026-12-29T18:11:00.000Z",
-      "readMinutes": null,
-      "headline": "Google Says Hackers Stole Code From Two Gemini Models",
-      "summary": "The company is working with the FBI to identify the attacker.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s8",
-      "topic": "geopolitics",
-      "weight": "standard",
       "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/articles/cwj33e3vxmglo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-29T15:03:20.000Z",
+      "url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T14:27:41.000Z",
       "readMinutes": null,
-      "headline": "'Huge disappointment' or 'very hopeful': How Americans feel about Cuba strikes",
-      "summary": "While some Americans have welcomed the military action, others worry about the potential for involvement in another conflict.",
+      "headline": "One dead and five injured after California Sikh temple shooting",
+      "summary": "Police say Sunday's incident appears to have been isolated and there is currently nothing to indicate the Sikh community was intentionally targeted.",
       "whyItMatters": null
     }
   ],
@@ -870,6 +1050,7 @@
       "url": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/chrt.fm/track/33A3GE/pdrl.fm/e4c771/pscrb.fm/rss/p/traffic.megaphone.fm/RAHRN7420736822.mp3",
       "title": "The 3 Best Businesses to Buy in 2027 | Bobby Graham",
       "excerpt": "Ready to be your own boss? Explore thousands of small businesses for sale across the country, with the data to help you evaluate them: bizscout.com/buy-a-business Bobby Graham is the president of BizScout, the world's second largest business buying marketplace. In this episode,…",
+      "notes": "Ready to be your own boss? Explore thousands of small businesses for sale across the country, with the data to help you evaluate them: Bobby Graham is the president of BizScout, the world's second largest business buying marketplace. In this episode, he reveals the best and worst businesses to buy in 2027, what every entrepreneur should know before buying a business, and how to spot the red flags that separate winning deals from money pits. From why restaurants destroyed his bank account to the three industries about to explode, Bobby breaks down the exact framework you need to find, finance, and close your first acquisition. In this episode, you'll learn: The three best businesses to buy in 2027: oil field services, youth sports, and property management Why buying a business is safer than starting one, with SBA loan failure rates under 5% Why restaurants cost Bobby over a million dollars,…",
       "durationMinutes": 47,
       "takeaway": null
     },
@@ -883,8 +1064,9 @@
       "url": "https://pscrb.fm/rss/p/episode.flightcast.com/01MAZN29ZQRQCCTP0JBJX790D5.mp3",
       "title": "How to Get So Rich in 2027 That It Feels ILLEGAL | Ep 1024",
       "excerpt": "Download your free scaling roadmap: https://link.acquisition.com/roadmap-pod Alex Hormozi made $106 million in one weekend, and that was still less than the $250 million a year his holding company brings in. He explains why getting customers to stay beats getting more of them,…",
+      "notes": "Download your free scaling roadmap: Alex Hormozi made $106 million in one weekend, and that was still less than the $250 million a year his holding company brings in. He explains why getting customers to stay beats getting more of them, and why he looks for businesses that keep at least 90% of their revenue each year. He then breaks down how the cost of one customer turns into business value, with or without investors. He also covers how to protect that math from rising costs and hiring bottlenecks. In this episode 00:00 The biggest lie in business: more customers means more money 01:54 Permanent revenue: find a business that keeps 90% every year 04:54 The wealth equation: turn customer cost into business value 09:41 How three funding rounds take a $10M business to $480M on paper 13:37 No investors? How the same math works when you bootstrap 17:18 Protect…",
       "durationMinutes": 24,
-      "takeaway": null
+      "takeaway": "Businesses that keep at least 90% of their revenue each year build wealth faster than those that chase new customers."
     },
     {
       "id": "v3",
@@ -896,6 +1078,7 @@
       "url": "https://pscrb.fm/rss/p/mgln.ai/e/p814400/traffic.megaphone.fm/UHLLC1280786220.mp3",
       "title": "334. Jonah Kest: The Back Door to Your Nervous System Is Your Breath",
       "excerpt": "Your breath is one of the few things your body does on its own that you can also control. Yoga teacher Jonah Kest joins Gary Brecka to share why we over breathe, why slowing down helps, and how simple movement paired with…",
+      "notes": "Your breath is one of the few things your body does on its own that you can also control. Yoga teacher Jonah Kest joins Gary Brecka to share why we over breathe, why slowing down helps, and how simple movement paired with breathing may support a calmer nervous system (your body's stress and rest control). You don't need to be flexible to start. Try a gentle 10 minute class and notice how you feel. Don't guess, test. Click here to join Gary’s VIP Community: Join Jonah Kest’s “Become a Yogi” community for free yoga learning and support: Connect with Jonah Kest Website: YouTube: Instagram: TikTok: Thank you to our partners AION: “ULTIMATE10” FOR 10% OFF: BAJA GOLD: “ULTIMATE10” FOR 10% OFF: BODYHEALTH: “ULTIMATE20” FOR 20% OFF: BREW: THE ULTIMATE COFFEE: COLD LIFE: THE ULTIMATE HUMAN PLUNGE: CYMBIOTIKA: “BRECKACYM30” FOR 30% OFF: EUCLASE: A NEW SIGNAL IN SKINCARE: GENETIC METHYLATION TEST…",
       "durationMinutes": 50,
       "takeaway": null
     },
@@ -909,8 +1092,9 @@
       "url": "https://www.hubermanlab.com/episode/improve-fascia-for-health-mobility-and-pain-relief",
       "title": "Improve Fascia for Health, Mobility & Pain Relief",
       "excerpt": "In this episode, I explain the biology of fascia—the network of connective tissue throughout your body involved in mobility and performance of all kinds, from everyday activities to exercise and athletics. Improving fascia health can help reduce pain, improve mobility and posture,…",
+      "notes": "In this episode, I explain the biology of fascia—the network of connective tissue throughout your body involved in mobility and performance of all kinds, from everyday activities to exercise and athletics. Improving fascia health can help reduce pain, improve mobility and posture, and overcome recent or longstanding injuries. I discuss how to do that through a process known as fascial plasticity, which has many similarities to neuroplasticity in the brain. Throughout, I share various simple yet potent, zero-cost tools such as dynamic end-range stretching, self-myofascial release, and specific movements that take very little time but can help improve mobility and reduce pain, particularly in the lower back, hips, and feet. Read the full episode show notes at hubermanlab.com. Thank you to our sponsors AG1: David: Function: LMNT: Timestamps (00:00:00) Fascia (00:01:33) Fascial Network, Microbiome, Lymphatic System; Acupuncture (00:07:00) Sponsors: David & LMNT (00:09:28) Fascia Anatomy; Connective Tissue, Collagen & Elastin…",
       "durationMinutes": 96,
-      "takeaway": null
+      "takeaway": "Fascia is a body-wide connective tissue network, and improving its health can reduce pain and restore mobility."
     },
     {
       "id": "v5",
@@ -922,6 +1106,7 @@
       "url": "http://jockopodcast.com",
       "title": "Jocko Underground: Jocko Underground 241: Would You Tell Your Friend His Wife is Cheating?",
       "excerpt": ">Join Jocko Underground Full Episodes< Whether to tell a friend that his wife may be cheating on him. Dealing with an aggressive neighbor and knowing when physical confrontation is justified. Starting Jiu-Jitsu with a demanding job, family obligations, and limited training time.…",
+      "notes": ">Join Jocko Underground Full Episodes< Whether to tell a friend that his wife may be cheating on him. Dealing with an aggressive neighbor and knowing when physical confrontation is justified. Starting Jiu-Jitsu with a demanding job, family obligations, and limited training time. Applying leadership principles and Extreme Ownership to raising toddlers. Handling a coworker who repeatedly insults your religion and professional abilities. Support this podcast at — Advertising Inquiries: Privacy & Opt-Out:",
       "durationMinutes": 11,
       "takeaway": null
     },
@@ -935,43 +1120,44 @@
       "url": "https://traffic.megaphone.fm/GLT7288463595.mp3",
       "title": "BROOKS NADER: Leaving Her Marriage, Chasing Her Dreams & Refusing to Settle",
       "excerpt": "Brooks Nader opens up about what it took to build the life she always dreamed of, from growing up in a strict Southern household to giving up a full-ride scholarship to pursue modeling in New York. She reflects on getting married young,…",
+      "notes": "Brooks Nader opens up about what it took to build the life she always dreamed of, from growing up in a strict Southern household to giving up a full-ride scholarship to pursue modeling in New York. She reflects on getting married young, why walking away from a good partner was the hardest decision she’s ever made, and what her divorce taught her about love, friendship, and trusting herself. Brooks shares what it’s like building a career alongside her sisters and gets candid about plastic surgery, the pressure to look a certain way, and what she’s looking for in a relationship now. She also reveals her biggest dating green flags and icks, She also reveals her biggest dating green flags and icks and gives a glimpse into what fans can expect from season two of her reality series, Love Thy Nader. With Love and Gratitude, Jay Shetty Try AG1 Now at…",
       "durationMinutes": 75,
-      "takeaway": null
+      "takeaway": "Walking away from a good marriage was harder for Brooks Nader than any other decision she has made."
     }
   ],
   "challenge": {
-    "id": "attention",
+    "id": "quits",
     "steelman": {
-      "consensus": "Discipline is what separates people who get what they want from people who do not.",
-      "claim": "Environment does more of that work than discipline does.",
-      "theOtherSide": "Willpower is a depleting resource measured in hours; environment operates all day without being spent. The people who look most disciplined have usually engineered situations where the wrong choice is inconvenient. Treating it as a character trait makes it a source of shame rather than a design problem you can solve.",
-      "question": "Name the habit you have been trying hardest to hold. Is it failing because you lack resolve, or because nothing in your day makes it the easy option?"
+      "consensus": "People leaving their jobs in large numbers is a sign the labour market is in trouble.",
+      "claim": "Quitting is what confidence looks like in the data.",
+      "theOtherSide": "Nobody resigns without somewhere to go. A high quits rate means workers believe they can be hired, and it is one of the few labour indicators that leads rather than lags. The worrying reading is the low one: when quits collapse, people are staying put because they are frightened, and wage growth stalls behind it.",
+      "question": "If quits fell by half next quarter, would you read that as stability or as people being trapped?"
     },
     "twoTakes": {
-      "subject": "Whether men should talk more about what they are struggling with",
+      "subject": "Whether staying loyal to one employer still pays",
       "sideA": {
-        "label": "Yes",
-        "text": "Isolation is measurable and it kills. Men hold fewer close friendships than they did a generation ago and are far likelier to die by suicide. Naming a difficulty out loud is the cheapest available intervention and most men never try it.",
+        "label": "It pays",
+        "text": "Tenure buys the things that do not appear in a salary band: trust, latitude, the benefit of the doubt when you are wrong, and first refusal on the interesting work. Serial movers restart at zero on all of it, repeatedly.",
         "source": "Curated"
       },
       "sideB": {
-        "label": "Not indiscriminately",
-        "text": "Disclosure without a trustworthy audience can make things worse, and 'open up' is advice that ignores whether anyone competent is listening. What most men need is not more talking but one or two relationships where it would be safe, which takes years to build and cannot be substituted with an audience.",
+        "label": "It does not",
+        "text": "Internal raises are benchmarked against your current pay; external offers are benchmarked against the market. Job changers have consistently out-earned stayers by several points a year, and the gap compounds for the rest of a career.",
         "source": "Curated"
       }
     },
     "learn": {
-      "term": "Hedonic adaptation",
-      "definition": "The tendency to return to a stable baseline of wellbeing after a change in circumstances, good or bad.",
-      "why": "It explains why the raise, the house and the win all stop registering sooner than expected, and why plans built on arriving somewhere tend to disappoint.",
-      "example": "Lottery winners and people who become paralysed both drift back toward their prior baseline within roughly a year, though not all the way."
+      "term": "The quits rate",
+      "definition": "The share of employed people who voluntarily leave their job in a month, from the government's JOLTS survey.",
+      "why": "It is the clearest available read on worker confidence, and it turns before unemployment does, which makes it more useful than the headline figure.",
+      "example": "It peaked near 3% in 2021 — the period that got called the Great Resignation — against a long-run normal closer to 2%."
     },
     "number": {
-      "value": "4.0%",
-      "asOf": "2026-11-01",
-      "label": "US unemployment rate",
-      "context": "A single national figure hides almost everything that matters about it: who is out of work, for how long, and in which places. A low average can sit on top of a very uneven map.",
-      "source": "FRED series UNRATE"
+      "value": "2.1%",
+      "asOf": "2026-10-01",
+      "label": "US quits rate",
+      "context": "How many people chose to leave a job last month. Read it as a confidence survey that people answered with their resignation rather than a questionnaire.",
+      "source": "FRED series JTSQUR"
     }
   },
   "quote": {
@@ -981,20 +1167,20 @@
   },
   "bigIdeas": [
     {
-      "id": "time-horizon",
-      "title": "Time-horizon arbitrage",
-      "claim": "Your only durable edge over professionals is that nobody can fire you.",
-      "explain": "A fund manager with a bad year loses clients, so they can't hold a position through two years of being wrong even when they're right. You can. That structural impatience is a real, persistent inefficiency, and it is almost the only one available to an individual. Every other edge — information, speed, modelling — belongs to people with more of it than you.",
-      "origin": "Widely discussed; the clearest versions come from Ben Inker at GMO and from Marks's work on cycles",
-      "soWhat": "Stop competing where you lose. You will not out-trade a hedge fund on a quarter. You can out-wait one on a decade. Build the portfolio that lets you actually do that, which mostly means not needing the money."
+      "id": "friction",
+      "title": "Friction",
+      "claim": "Fees and taxes compound against you exactly the way returns compound for you.",
+      "explain": "A one-percent annual fee does not cost one percent. Over thirty years at seven percent it takes roughly a quarter of the final balance, because every dollar taken out is also every dollar that stops earning. Turnover does the same thing through tax: each realised gain pays the bill early, and the money that paid it never compounds again.",
+      "origin": "Made concrete for ordinary investors by John Bogle, 'The Little Book of Common Sense Investing'",
+      "soWhat": "Costs are the only part of a future return you know today. Treat a fee reduction as a guaranteed gain, because that is exactly what it is."
     },
     {
-      "id": "convexity",
-      "title": "Convexity",
-      "claim": "Prefer bets where you know the worst case and don't know the best.",
-      "explain": "A convex position loses a little when wrong and gains a lot when right. The asymmetry matters more than the probability: you can be wrong most of the time and still come out well ahead. Its opposite — collecting small steady gains while carrying an unbounded loss — feels safe right up until the day it isn't.",
-      "origin": "Nassim Taleb, Antifragile",
-      "soWhat": "Audit each holding for which shape it has. Anything that pays you reliably and could lose everything at once deserves far more scrutiny than its track record suggests."
+      "id": "liquidity",
+      "title": "Liquidity",
+      "claim": "An asset is worth what someone will pay today, not what you calculate it is worth.",
+      "explain": "Value is an opinion; price is a transaction. The gap between them is liquidity, and it vanishes precisely when you need it: in a forced sale the buyer knows you must sell. Illiquid assets look less volatile mainly because nobody marks them, which is not the same as being safer.",
+      "origin": "A standing theme in market-microstructure work; the 2008 credit markets are the textbook case",
+      "soWhat": "Ask of anything you own: if I had to sell this in a week, who buys it and at what discount. The honest answer is its real price."
     }
   ]
 }
