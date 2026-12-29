@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  describeCode, isWet, wetDay, clockTime, shapeForecast,
+  describeCode, isWet, wetDay, clockTime, shapeForecast, fetchWeather,
   WET_CHANCE, WORTH_SAYING
 } from '../src/sources/weather.js';
 
@@ -125,4 +125,67 @@ test('describeCode always returns something renderable', () => {
     assert.ok(condition && typeof condition === 'string', `condition for ${code}`);
     assert.ok(icon && typeof icon === 'string', `icon for ${code}`);
   }
+});
+
+test('a location and a timezone that disagree are reported, not ignored', async () => {
+  const realFetch = globalThis.fetch;
+  const realWarn = console.warn;
+  const warnings = [];
+  console.warn = (m) => warnings.push(m);
+  // A place name nothing has cached, so geocode has to go through fetch.
+  const place = `Testville-${Date.now()}, ZZ`;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('geocoding-api')) {
+      return { ok: true, json: async () => ({ results: [{
+        name: 'Testville', admin1: 'Tennessee', latitude: 36.1, longitude: -86.7,
+        timezone: 'America/Chicago'
+      }] }) };
+    }
+    throw new Error('stop here: the forecast call is not what this test is about');
+  };
+  try {
+    await fetchWeather({ location: place, timezone: 'America/New_York' });
+    assert.fail('the stubbed forecast call should have thrown');
+  } catch (err) {
+    // Only the stub's own error. Anything else — a typo, a missing import —
+    // must not be swallowed: a bare catch here previously hid a ReferenceError
+    // and made a working check look like a broken one.
+    assert.match(err.message, /stop here/, `unexpected error: ${err.message}`);
+  }
+  globalThis.fetch = realFetch;
+  console.warn = realWarn;
+
+  assert.equal(warnings.length, 1, 'the mismatch should be reported exactly once');
+  assert.match(warnings[0], /America\/Chicago/);
+  assert.match(warnings[0], /America\/New_York/);
+});
+
+test('a location and a timezone that agree say nothing', async () => {
+  const realFetch = globalThis.fetch;
+  const realWarn = console.warn;
+  const warnings = [];
+  console.warn = (m) => warnings.push(m);
+  const place = `Agreeville-${Date.now()}, ZZ`;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('geocoding-api')) {
+      return { ok: true, json: async () => ({ results: [{
+        name: 'Agreeville', admin1: 'New York', latitude: 40.7, longitude: -74,
+        timezone: 'America/New_York'
+      }] }) };
+    }
+    throw new Error('stop here');
+  };
+  try {
+    await fetchWeather({ location: place, timezone: 'America/New_York' });
+    assert.fail('the stubbed forecast call should have thrown');
+  } catch (err) {
+    // Only the stub's own error. Anything else — a typo, a missing import —
+    // must not be swallowed: a bare catch here previously hid a ReferenceError
+    // and made a working check look like a broken one.
+    assert.match(err.message, /stop here/, `unexpected error: ${err.message}`);
+  }
+  globalThis.fetch = realFetch;
+  console.warn = realWarn;
+
+  assert.deepEqual(warnings, []);
 });

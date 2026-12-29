@@ -194,9 +194,21 @@ export async function fetchWeather(brand) {
   const place = brand.location;
   if (!place) throw new Error('no brand.location set in config/profile.json');
 
-  const { latitude, longitude, label } = brand.latitude
-    ? { latitude: brand.latitude, longitude: brand.longitude, label: place }
+  const found = brand.latitude
+    ? { latitude: brand.latitude, longitude: brand.longitude, label: place, timezone: null }
     : await geocode(place);
+  const { latitude, longitude, label } = found;
+
+  // The config carries a location and a timezone independently, and nothing
+  // was checking that they agree. They did not: "Nashville, TN" was paired
+  // with America/New_York, and Nashville is Central. That combination is
+  // silent — the forecast is right for the city, the date and the build
+  // schedule are right for the other zone, and the only visible symptom is a
+  // brief that builds an hour off and can label the wrong day near midnight.
+  if (found.timezone && brand.timezone && found.timezone !== brand.timezone) {
+    console.warn(`  weather: ${label} is in ${found.timezone}, but config/profile.json ` +
+                 `says brand.timezone is ${brand.timezone}. One of the two is wrong.`);
+  }
 
   const url = `${FORECAST}?latitude=${latitude}&longitude=${longitude}`
     + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m'
