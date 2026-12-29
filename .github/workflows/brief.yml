@@ -36,6 +36,11 @@ jobs:
           # Add each key here as you wire a source, and store the value in
           # Settings → Secrets and variables → Actions.
           ALPHAVANTAGE_KEY: ${{ secrets.ALPHAVANTAGE_KEY }}
+          FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
+          # Movers ranks the whole index, which needs batched quotes; Alpha
+          # Vantage's free tier serves one symbol per request, Twelve Data takes
+          # up to a hundred.
+          TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
           FRED_KEY: ${{ secrets.FRED_KEY }}
         run: npm run build
 
@@ -44,5 +49,9 @@ jobs:
           git config user.name  "mindmint-bot"
           git config user.email "noreply@github.com"
           git add public/data/brief.json
+          # The price history is what lets the monthly ranking exist without
+          # asking a provider for a month of data for five hundred symbols every
+          # morning, so it has to persist between runs.
+          git add data/prices.json || true
           git diff --staged --quiet || git commit -m "Brief for $(date -u +%Y-%m-%d)"
           git push

@@ -225,23 +225,51 @@ function renderWatchlist(items) {
 // Market-wide, deliberately: the question this answers is what moved that you
 // weren't already watching. The reason sits in the detail like every other
 // row on the page, so Expand opens all six at once.
+function moverRow(m) {
+  return row('mv-row', {
+    trigger: [
+      h('span', { class: 'mv__id' },
+        h('span', { class: 'mv__sym' }, m.symbol),
+        h('span', { class: 'mv__name' }, m.name)
+      ),
+      h('span', { class: `mv__delta ${signClass(m.changePct)}` }, pct(m.changePct))
+    ],
+    detail: [
+      m.why && h('p', {}, m.why),
+      m.sector && h('p', { class: 'row__source' }, m.sector)
+    ]
+  });
+}
+
+function moverGroup(label, rows, emptyNote) {
+  return h('div', { class: 'mv-group' },
+    h('h3', { class: 'mv-group__title' }, label),
+    rows.length
+      ? h('div', {}, ...rows.map(moverRow))
+      // An empty list is explained rather than left blank: the monthly ranking
+      // needs a month of mornings behind it and says so until it has one.
+      : h('p', { class: 'panel__note' }, emptyNote)
+  );
+}
+
 function renderMovers(movers) {
-  // A visitor who was here before the contract changed can be holding a
-  // cached brief with no movers in it. Hide the panel rather than throw.
-  if (!movers || !movers.length) { $('#movers').hidden = true; return; }
+  // Older cached briefs held a plain array here. Accept both rather than
+  // throwing at a visitor whose browser kept yesterday's shape.
+  const shaped = Array.isArray(movers)
+    ? { daily: movers, monthly: [], monthlyReady: false }
+    : movers;
+  if (!shaped || (!shaped.daily?.length && !shaped.monthly?.length)) {
+    $('#movers').hidden = true;
+    return;
+  }
   $('#movers').hidden = false;
-  $('#movers-body').replaceChildren(...movers.map((m) =>
-    row('mv-row', {
-      trigger: [
-        h('span', { class: 'mv__id' },
-          h('span', { class: 'mv__sym' }, m.symbol),
-          h('span', { class: 'mv__name' }, m.name)
-        ),
-        h('span', { class: `mv__delta ${signClass(m.changePct)}` }, pct(m.changePct))
-      ],
-      detail: [m.why && h('p', {}, m.why)]
-    })
-  ));
+  $('#movers-body').replaceChildren(
+    moverGroup('Today', shaped.daily ?? [], 'No prices came back this morning.'),
+    moverGroup('This month', shaped.monthly ?? [],
+      shaped.monthlyReady === false
+        ? 'Monthly ranking starts once a month of daily prices has been collected.'
+        : 'No monthly moves to report.')
+  );
 }
 
 function renderMarkets(markets) {

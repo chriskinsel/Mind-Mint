@@ -1,0 +1,130 @@
+// The biggest daily and monthly movers inside the S&P 500.
+//
+// Why this is built the way it is. Ranking the top five movers "in SPY or QQQ"
+// means knowing today's and this month's change for all five hundred members,
+// and the obvious shortcuts do not work:
+//
+//   - A market-wide gainers feed is free but useless here. Alpha Vantage's top
+//     gainers on a normal day are sub-dollar warrants up 650%; intersect that
+//     with the S&P 500 and you get an empty list most mornings.
+//   - Asking a provider for a month of history for five hundred symbols is
+//     five hundred requests every morning, which no free tier allows.
+//
+// So the build keeps its own price history. Each morning it fetches one round
+// of current prices, appends them, and computes the monthly change from what it
+// already has. The daily change comes from the provider, which knows the real
+// previous close including splits; the monthly change comes from the history
+// file, and reads null until enough mornings have accumulated. A null is
+// honest. A figure computed from four days of history and labelled "this
+// month" would not be.
+
+export const HISTORY_DAYS = 40;      // a little over a trading month, with slack
+export const MONTH_BACK = 21;        // trading days in a month
+export const BATCH = 100;            // symbols per request
+
+// Twelve Data takes a comma-separated list and answers with an object keyed by
+// symbol; a single symbol comes back bare, which is the usual shape trap.
+export function readBatch(body, symbols) {
+  const out = {};
+  const one = (v, fallback) => {
+    if (!v || typeof v !== 'object') return;
+    const symbol = (v.symbol || fallback || '').toUpperCase();
+    const close = Number(v.close ?? v.price);
+    const prev = Number(v.previous_close);
+    if (!symbol || !Number.isFinite(close)) return;
+    out[symbol] = {
+      close,
+      // percent_change is given, but deriving it from the two closes agrees
+      // with it and survives the field being absent.
+      changePct: Number.isFinite(prev) && prev !== 0
+        ? Number((((close - prev) / prev) * 100).toFixed(2))
+        : null
+    };
+  };
+  // Decide the shape from the answer, not from how many symbols were asked
+  // for. Keying off the request count dropped the quote whenever a provider
+  // returned a map for a single symbol, and would drop all of them if one ever
+  // returned a bare object for many.
+  const bare = body && typeof body === 'object'
+    && (body.close !== undefined || body.price !== undefined);
+  if (bare) one(body, symbols[0]);
+  else for (const [k, v] of Object.entries(body ?? {})) one(v, k);
+  return out;
+}
+
+export function chunk(list, size = BATCH) {
+  const out = [];
+  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+  return out;
+}
+
+export async function fetchPrices(symbols, { key, fetchImpl = fetch, batch = BATCH } = {}) {
+  if (!key) throw new Error('no API key for movers');
+  const prices = {};
+  for (const group of chunk(symbols, batch)) {
+    const url = `https://api.twelvedata.com/quote?symbol=${group.join(',')}&apikey=${encodeURIComponent(key)}`;
+    const res = await fetchImpl(url, { headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error(`quote batch: HTTP ${res.status}`);
+    const body = await res.json();
+    // A quota message arrives as HTTP 200 with a code field, the same trap
+    // Alpha Vantage sets. Without this the brief fills with nothing.
+    if (body?.code && body.code !== 200) throw new Error(`quote batch: ${String(body.message).slice(0, 120)}`);
+    Object.assign(prices, readBatch(body, group));
+  }
+  if (!Object.keys(prices).length) throw new Error('no prices returned');
+  return prices;
+}
+
+// History is { symbol: [{ date, close }, ...] }, oldest first, trimmed.
+export function appendHistory(history = {}, prices = {}, date) {
+  const out = {};
+  for (const [symbol, p] of Object.entries(prices)) {
+    const past = (history[symbol] ?? []).filter((e) => e.date !== date);
+    out[symbol] = [...past, { date, close: p.close }].slice(-HISTORY_DAYS);
+  }
+  return out;
+}
+
+export function monthlyChange(entries = []) {
+  if (entries.length < MONTH_BACK + 1) return null;   // not enough mornings yet
+  const last = entries[entries.length - 1].close;
+  const prior = entries[entries.length - 1 - MONTH_BACK].close;
+  if (!prior) return null;
+  return Number((((last - prior) / prior) * 100).toFixed(2));
+}
+
+const byAbs = (a, b) => Math.abs(b.changePct) - Math.abs(a.changePct);
+
+// Biggest movers in either direction, not just gainers: a holding down nine
+// percent is the one worth knowing about.
+export function rankMovers(rows, count = 5) {
+  return rows.filter((r) => Number.isFinite(r.changePct)).sort(byAbs).slice(0, count);
+}
+
+export function buildMovers(universe, prices, history, { count = 5 } = {}) {
+  const named = new Map(universe.map((u) => [u.symbol, u]));
+  const daily = [];
+  const monthly = [];
+  for (const [symbol, p] of Object.entries(prices)) {
+    const meta = named.get(symbol);
+    if (!meta) continue;                       // outside the index, so not eligible
+    const base = { symbol, name: meta.name, sector: meta.sector, last: p.close };
+    if (Number.isFinite(p.changePct)) daily.push({ ...base, changePct: p.changePct });
+    const month = monthlyChange(history[symbol]);
+    if (Number.isFinite(month)) monthly.push({ ...base, changePct: month });
+  }
+  return {
+    daily: rankMovers(daily, count),
+    monthly: rankMovers(monthly, count),
+    // Says plainly why a list is empty, rather than leaving a blank section.
+    monthlyReady: monthly.length > 0,
+    universeSize: named.size,
+    priced: Object.keys(prices).length
+  };
+}
+
+export async function fetchMovers(universe, history, opts = {}) {
+  const symbols = universe.map((u) => u.symbol);
+  const prices = await fetchPrices(symbols, opts);
+  return { ...buildMovers(universe, prices, history, opts), prices };
+}

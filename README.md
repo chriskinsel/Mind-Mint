@@ -80,6 +80,31 @@ the same one all day, a different one tomorrow. Add your own and delete mine.
 
 ## Turning on live prices
 
+Two sections need a key: the watchlist and the movers. Neither key ever reaches
+the browser or this repository — the build reads it from GitHub's encrypted
+secrets, and the page only ever sees the numbers it produced.
+
+| Section | Secret name | Provider | Free tier |
+| --- | --- | --- | --- |
+| Watchlist | `ALPHAVANTAGE_KEY` or `FINNHUB_KEY` | alphavantage.co / finnhub.io | 25/day or 60/min |
+| Movers | `TWELVEDATA_KEY` | twelvedata.com | 800 credits/day |
+
+Movers needs a different provider because it ranks all 503 S&P 500 members, and
+that only works with batched quotes — Alpha Vantage's free tier answers one
+symbol per request, while Twelve Data takes up to a hundred.
+
+The monthly ranking is computed from `data/prices.json`, a price history the
+build appends to each morning and commits. That avoids asking for a month of
+data for five hundred symbols every day, which no free tier allows. It also
+means the monthly list is empty for the first month and says so, rather than
+showing a figure derived from four days and calling it a month.
+
+To refresh S&P 500 membership after an index change, run `npm run universe`.
+
+## Original notes on prices
+
+
+
 The Watchlist and Movers panels show sample numbers until a quote provider has
 a key. The key never goes in this repository and Claude never needs to see it:
 

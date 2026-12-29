@@ -17,12 +17,17 @@ import { fetchNews, USER_AGENT } from './sources/news.js';
 import { fetchHappenings } from './sources/happenings.js';
 import { fetchVoices } from './sources/voices.js';
 import { fetchEcon } from './sources/fred.js';
+import { fetchMovers, appendHistory } from './sources/movers.js';
 import { fetchQuotes } from './sources/quotes.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG = resolve(root, 'config/profile.json');
 const LIBRARY = resolve(root, 'config/library.json');
 const OUT = resolve(root, 'public/data/brief.json');
+const UNIVERSE = resolve(root, 'config/universe.json');
+// Kept out of public/ deliberately: it is working data for the build, not
+// something the page fetches, and it is large enough to matter on a phone.
+const HISTORY = resolve(root, 'data/prices.json');
 
 // Which sources are real yet. Flip these to true as each one lands.
 // Quote providers need a key, and the key lives in GitHub's Actions secrets
@@ -30,6 +35,11 @@ const OUT = resolve(root, 'public/data/brief.json');
 // provider, so adding the secret is the only step: no code change, no commit.
 const QUOTE_KEY = process.env.FINNHUB_KEY || process.env.ALPHAVANTAGE_KEY || '';
 const QUOTE_PROVIDER = process.env.FINNHUB_KEY ? 'finnhub' : 'alphavantage';
+
+// Movers needs batched quotes for five hundred symbols, which is a different
+// shape of request from the watchlist's per-symbol history, so it has its own
+// key rather than overloading one that may be on a provider without batching.
+const MOVERS_KEY = process.env.TWELVEDATA_KEY || '';
 
 // Essays and podcasts are one section on the page, so they are one list here,
 // each entry carrying the kind it is. Voices stays unwired while the list is
@@ -48,6 +58,7 @@ const WIRED = {
   // These two called sample data directly and sat outside WIRED, so the
   // banner reported three sample sections when there were five. A banner
   // that under-reports is worse than no banner.
+  movers: Boolean(MOVERS_KEY),
   trends: true,
   // challenge is curated, not fetched — see challengeOfTheDay. It has no
   // live/sample distinction to report, so it is deliberately absent here.
@@ -99,8 +110,20 @@ async function build() {
   const watchlist  = await source('quotes',     () => fetchQuotes(profile.watchlist,
                                                     { provider: QUOTE_PROVIDER, key: QUOTE_KEY }),
                                                 () => sample.watchlist(profile.watchlist));
-  const movers     = await source('quotes',     () => { throw new Error('not implemented'); },
-                                                () => sample.movers());
+  // Movers rank within the S&P 500, so they need the whole index priced. The
+  // daily change comes from the provider; the monthly change is computed from
+  // a price history this build maintains itself, because asking for a month of
+  // data for five hundred symbols every morning exceeds any free quota.
+  const universe = JSON.parse(await readFile(UNIVERSE, 'utf8')).symbols ?? [];
+  const priceHistory = await readFile(HISTORY, 'utf8').then(JSON.parse).catch(() => ({}));
+  const moversResult = await source('movers', () => fetchMovers(universe, priceHistory,
+                                                    { key: MOVERS_KEY }),
+                                              () => null);
+  const movers     = moversResult
+    ? { daily: moversResult.daily, monthly: moversResult.monthly,
+        monthlyReady: moversResult.monthlyReady, universeSize: moversResult.universeSize,
+        priced: moversResult.priced }
+    : { daily: sample.movers().slice(0, 5), monthly: [], monthlyReady: false, sample: true };
   const happenings = await source('happenings', () => fetchHappenings({ userAgent: USER_AGENT }),
                                                 () => sample.happenings());
   const stories    = await source('news',       () => fetchNews(profile.feeds.news, profile.topics),
@@ -150,6 +173,17 @@ async function build() {
 
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(brief, null, 2) + '\n', 'utf8');
+
+  // Append today's closes so tomorrow's build can measure a month. Written
+  // only when prices actually came back: recording a day of nothing would
+  // shift the monthly window without adding an observation to it.
+  if (moversResult?.prices) {
+    const updated = appendHistory(priceHistory, moversResult.prices, editionYmd);
+    await mkdir(dirname(HISTORY), { recursive: true });
+    await writeFile(HISTORY, JSON.stringify(updated) + '\n', 'utf8');
+    const deepest = Math.max(0, ...Object.values(updated).map((v) => v.length));
+    console.log(`Price history: ${Object.keys(updated).length} symbols, ${deepest} sessions deep`);
+  }
 
   const kb = (JSON.stringify(brief).length / 1024).toFixed(1);
   console.log(`Wrote public/data/brief.json  (${kb} KB, mode: ${brief.meta.dataMode})`);

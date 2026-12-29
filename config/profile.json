@@ -1,6 +1,6 @@
 {
   "_comment": "This is YOUR file. Everything personal about the brief lives here. Edit it; never edit the code to change what's in the brief.",
-  "_holdings_note": "One watchlist. Tickers you want to keep an eye on, each with a note on why it's there and an optional trigger \u2014 the thing that would make you act. No share counts and no cost basis: Mind Mint never holds what you own or what you paid, so the page stays safe to hand to anyone.",
+  "_holdings_note": "Tickers to watch, not holdings. Nothing here says anything about what anyone owns, and the notes describe what the ticker is rather than what to think about it \u2014 an earlier version carried investment opinions written as if they were the reader's own.",
   "brand": {
     "name": "Mind Mint",
     "tagline": "Refresh your mind.",
@@ -11,37 +11,31 @@
   "watchlist": [
     {
       "symbol": "AAPL",
-      "note": "Services margin is the thesis."
+      "note": "Apple."
     },
     {
-      "symbol": "MSFT",
-      "note": "Azure and the Copilot attach rate."
+      "symbol": "TSLA",
+      "note": "Tesla."
     },
     {
-      "symbol": "BRK.B",
-      "note": "Ballast. Watching the cash pile."
-    },
-    {
-      "symbol": "VTI",
-      "note": "The boring engine. A proxy for everything."
+      "symbol": "SPCX",
+      "note": "SpaceX. Listed on Nasdaq 12 June 2026."
     },
     {
       "symbol": "NVDA",
-      "note": "Worth owning, not at this multiple.",
-      "trigger": "Revisit under 30x forward"
+      "note": "Nvidia."
     },
     {
-      "symbol": "O",
-      "note": "REIT income, and rate-sensitive with it."
+      "symbol": "ANT",
+      "note": "Anthropic. Listed on Nasdaq 19 November 2026."
     },
     {
-      "symbol": "TLT",
-      "note": "The long end of the curve in one ticker.",
-      "trigger": "FOMC, Jan 27-28"
+      "symbol": "SPY",
+      "note": "S&P 500. The broad US market in one ticker."
     },
     {
-      "symbol": "URA",
-      "note": "Uranium supply is the entire story."
+      "symbol": "QQQ",
+      "note": "Nasdaq 100. Tech-weighted."
     }
   ],
   "tape": [

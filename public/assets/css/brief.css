@@ -981,3 +981,15 @@ body[data-mode="brief"] .idea .why { display: none; }
   color: var(--ink-3);
   margin-top: var(--space-2);
 }
+
+/* Movers now carries two rankings, by day and by month, so each needs a
+   heading. Kept quiet: these are labels inside a panel, not panel titles. */
+.mv-group + .mv-group { margin-top: var(--space-4); }
+.mv-group__title {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0 0 var(--space-2);
+}
