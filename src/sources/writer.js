@@ -41,8 +41,11 @@ export const SYSTEM = [
   'Write the sentence and nothing else. No preamble, no quotation marks.'
 ].join('\n');
 
-export function promptFor(group) {
-  const lines = group
+export function promptFor(headlines) {
+  if (!Array.isArray(headlines) || headlines.length === 0) {
+    throw new Error('no headlines to summarise');
+  }
+  const lines = headlines
     .slice(0, 8)
     .map((s) => `- ${s.headline}`)
     .join('\n');
@@ -75,7 +78,7 @@ export function authHeaders({ key, token } = {}) {
   throw new Error('no credential for summaries');
 }
 
-export async function writeLine(group, { key, token, fetchImpl = fetch, model = MODEL } = {}) {
+export async function writeLine(headlines, { key, token, fetchImpl = fetch, model = MODEL } = {}) {
   const res = await fetchImpl(ENDPOINT, {
     method: 'POST',
     headers: {
@@ -87,7 +90,7 @@ export async function writeLine(group, { key, token, fetchImpl = fetch, model = 
       model,
       max_tokens: 100,
       system: SYSTEM,
-      messages: [{ role: 'user', content: promptFor(group) }]
+      messages: [{ role: 'user', content: promptFor(headlines) }]
     })
   });
   if (!res.ok) {
@@ -108,7 +111,12 @@ export async function writeLines(events, { key, token, fetchImpl = fetch, model 
   const out = [];
   for (const event of events.slice(0, limit)) {
     try {
-      out.push({ ...event, line: await writeLine(event.group, { key, token, fetchImpl, model }), written: true });
+      // buildDigest emits page-shaped events: the cluster itself is gone by
+      // then, and `sources` is what carries the headlines. Reaching for
+      // `group` here was a bug the unit tests could not see, because they
+      // built their own input instead of taking buildDigest's.
+      const line = await writeLine(event.sources, { key, token, fetchImpl, model });
+      out.push({ ...event, line, written: true });
     } catch (err) {
       console.warn(`  digest: ${err.message}`);
       out.push({ ...event, written: false });

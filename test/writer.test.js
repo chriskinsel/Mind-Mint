@@ -76,7 +76,7 @@ test('writeLines marks which events were written and which fell back', async () 
     if (n === 2) return { ok: false, status: 529, text: async () => 'overloaded' };
     return (await reply('Something happened.')());
   };
-  const out = await writeLines([{ group }, { group }, { group }], { key: 'k', fetchImpl });
+  const out = await writeLines([{ sources: group }, { sources: group }, { sources: group }], { key: 'k', fetchImpl });
   assert.equal(out.length, 3);
   assert.equal(out[0].written, true);
   assert.equal(out[1].written, false, 'the failed one is flagged, not dropped');
@@ -85,15 +85,15 @@ test('writeLines marks which events were written and which fell back', async () 
 });
 
 test('writeLines refuses without a credential, and throws if nothing could be written', async () => {
-  await assert.rejects(() => writeLines([{ group }], { key: '' }), /no credential/);
+  await assert.rejects(() => writeLines([{ sources: group }], { key: '' }), /no credential/);
   const dead = async () => ({ ok: false, status: 500, text: async () => '' });
-  await assert.rejects(() => writeLines([{ group }], { key: 'k', fetchImpl: dead }), /no summary was written/);
+  await assert.rejects(() => writeLines([{ sources: group }], { key: 'k', fetchImpl: dead }), /no summary was written/);
 });
 
 test('writeLines honours the limit so a busy morning cannot run up a bill', async () => {
   let calls = 0;
   const fetchImpl = async () => { calls += 1; return (await reply('A thing happened.')()); };
-  await writeLines(Array.from({ length: 40 }, () => ({ group })), { key: 'k', fetchImpl, limit: 6 });
+  await writeLines(Array.from({ length: 40 }, () => ({ sources: group })), { key: 'k', fetchImpl, limit: 6 });
   assert.equal(calls, 6);
 });
 
@@ -122,10 +122,53 @@ test('writeLine authenticates with a token when given one', async () => {
 });
 
 test('writeLines accepts a token in place of a key', async () => {
-  const out = await writeLines([{ group }], {
+  const out = await writeLines([{ sources: group }], {
     token: 't',
     fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text: 'It happened.' }] }) })
   });
   assert.equal(out[0].written, true);
   assert.equal(out[0].line, 'It happened.');
+});
+
+// The bug these cover: writeLines reached for `event.group`, which exists
+// inside the clustering step and not in what buildDigest hands back. Both
+// modules' own tests passed because each built its own input. Anything that
+// crosses the seam goes here, against buildDigest's real output.
+test('promptFor refuses an event with no headlines rather than sending a blank prompt', () => {
+  assert.throws(() => promptFor(undefined), /no headlines/);
+  assert.throws(() => promptFor([]), /no headlines/);
+});
+
+test('writeLines reads the shape buildDigest actually produces', async () => {
+  const { buildDigest } = await import('../src/sources/digest.js');
+  const now = Date.parse('2026-12-29T12:00:00Z');
+  const at = (mins) => new Date(now - mins * 60000).toISOString();
+  const pool = [
+    { headline: 'US strikes three military sites in Cuba', url: 'https://a.test/1', source: 'BBC', publisher: 'BBC', publishedAt: at(60) },
+    { headline: 'United States launches strikes on Cuba sites', url: 'https://b.test/1', source: 'NPR', publisher: 'NPR', publishedAt: at(70) },
+    { headline: 'Cuba hit by US military strikes overnight', url: 'https://c.test/1', source: 'WSJ', publisher: 'WSJ', publishedAt: at(80) }
+  ];
+  const events = buildDigest(pool, { now });
+  assert.ok(events.length > 0, 'the fixture must actually cluster, or this proves nothing');
+
+  const prompts = [];
+  const written = await writeLines(events, {
+    key: 'k',
+    fetchImpl: async (_url, init) => {
+      prompts.push(JSON.parse(init.body).messages[0].content);
+      return { ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text: 'The US struck sites in Cuba.' }] }) };
+    }
+  });
+  assert.equal(written[0].written, true);
+  assert.equal(written[0].line, 'The US struck sites in Cuba.');
+  // The headlines have to reach the model; an empty list would still have
+  // produced a line and hidden the fault.
+  assert.match(prompts[0], /strikes/i);
+  // Every source the event carries reaches the prompt — pinned to the event's
+  // own count rather than the fixture's, because dedupeGroup legitimately
+  // collapses near-identical wire copies before this point.
+  assert.equal((prompts[0].match(/^- /gm) ?? []).length, events[0].sources.length);
+  // The page's own fields survive being written over.
+  assert.ok(Array.isArray(written[0].sources) && written[0].sources.length >= 2);
+  assert.ok(written[0].publishers.length >= 2);
 });
