@@ -10,6 +10,11 @@
 //   - Asking a provider for a month of history for five hundred symbols is
 //     five hundred requests every morning, which no free tier allows.
 //
+// One round of current prices for the whole index is still five hundred odd
+// credits, which the free tier allows per day but meters at eight a minute, so
+// the round takes about an hour. That is why it is paced rather than batched
+// large, and why the build runs well before anyone is awake.
+//
 // So the build keeps its own price history. Each morning it fetches one round
 // of current prices, appends them, and computes the monthly change from what it
 // already has. The daily change comes from the provider, which knows the real
@@ -20,7 +25,10 @@
 
 export const HISTORY_DAYS = 40;      // a little over a trading month, with slack
 export const MONTH_BACK = 21;        // trading days in a month
-export const BATCH = 100;            // symbols per request
+// Symbols per request. Capped by the free tier's burst, not by the endpoint:
+// each symbol costs a credit and only eight are available at once, so a batch
+// of a hundred could never be paid for.
+export const BATCH = 8;
 
 // Twelve Data takes a comma-separated list and answers with an object keyed by
 // symbol; a single symbol comes back bare, which is the usual shape trap.
@@ -58,18 +66,34 @@ export function chunk(list, size = BATCH) {
   return out;
 }
 
-export async function fetchPrices(symbols, { key, fetchImpl = fetch, batch = BATCH } = {}) {
+// A batch that fails costs its symbols, not the ranking: five hundred names
+// are being fetched over an hour and one bad minute in the middle should not
+// throw the other four hundred away. Whatever came back is ranked, and
+// buildMovers only ever ranks what it has.
+export async function fetchPrices(symbols, { key, fetchImpl = fetch, batch = BATCH, pace, onProgress } = {}) {
   if (!key) throw new Error('no API key for movers');
   const prices = {};
-  for (const group of chunk(symbols, batch)) {
+  const groups = chunk(symbols, batch);
+  let failed = 0;
+  for (const [i, group] of groups.entries()) {
+    if (pace) await pace.spend(group.length);
     const url = `https://api.twelvedata.com/quote?symbol=${group.join(',')}&apikey=${encodeURIComponent(key)}`;
-    const res = await fetchImpl(url, { headers: { Accept: 'application/json' } });
-    if (!res.ok) throw new Error(`quote batch: HTTP ${res.status}`);
-    const body = await res.json();
-    // A quota message arrives as HTTP 200 with a code field, the same trap
-    // Alpha Vantage sets. Without this the brief fills with nothing.
-    if (body?.code && body.code !== 200) throw new Error(`quote batch: ${String(body.message).slice(0, 120)}`);
-    Object.assign(prices, readBatch(body, group));
+    try {
+      const res = await fetchImpl(url, { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const body = await res.json();
+      // A quota message arrives as HTTP 200 with a code field, the same trap
+      // Alpha Vantage sets. Without this the brief fills with nothing.
+      if (body?.code && body.code !== 200) throw new Error(String(body.message).slice(0, 120));
+      Object.assign(prices, readBatch(body, group));
+    } catch (err) {
+      failed += 1;
+      // Half the batches failing is a spent quota or a dead provider, not a
+      // bad minute, and a ranking drawn from the remainder would be a lie.
+      if (failed > groups.length / 2) throw new Error(`quote batch: ${err.message}`);
+      console.warn(`  movers: batch ${i + 1}/${groups.length} failed — ${err.message}`);
+    }
+    onProgress?.(i + 1, groups.length);
   }
   if (!Object.keys(prices).length) throw new Error('no prices returned');
   return prices;

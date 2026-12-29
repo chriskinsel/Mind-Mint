@@ -97,7 +97,9 @@ export async function finnhubDaily(symbol, key, fetchImpl = fetch) {
 const TWELVE = 'https://api.twelvedata.com/time_series';
 const TWELVE_DAYS = 40;   // clears 21 sessions with room for holidays
 
-export async function twelveDataDaily(symbol, key, fetchImpl = fetch) {
+export async function twelveDataDaily(symbol, key, fetchImpl = fetch, pace) {
+  // One symbol, one credit — from the same bucket the movers ranking spends.
+  if (pace) await pace.spend(1);
   const url = `${TWELVE}?symbol=${encodeURIComponent(symbol)}&interval=1day`
             + `&outputsize=${TWELVE_DAYS}&order=desc&apikey=${encodeURIComponent(key)}`;
   const res = await fetchImpl(url);
@@ -131,7 +133,7 @@ const ADAPTERS = {
 
 // Names are not worth a second API call each. The config can carry one, and
 // the symbol is a fine fallback.
-export async function fetchQuotes(entries, { provider, key, fetchImpl = fetch } = {}) {
+export async function fetchQuotes(entries, { provider, key, fetchImpl = fetch, pace } = {}) {
   const adapter = ADAPTERS[provider];
   if (!adapter) throw new Error(`unknown quote provider "${provider}"`);
   if (!key) throw new Error(`no API key for ${provider}`);
@@ -139,7 +141,7 @@ export async function fetchQuotes(entries, { provider, key, fetchImpl = fetch } 
   const out = [];
   for (const entry of entries) {
     const symbol = typeof entry === 'string' ? entry : entry.symbol;
-    const closes = await adapter(symbol, key, fetchImpl);
+    const closes = await adapter(symbol, key, fetchImpl, pace);
     out.push({
       ...shapeQuote(symbol, entry.name, closes),
       note: entry.note ?? null,

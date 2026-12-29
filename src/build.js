@@ -21,6 +21,7 @@ import { fetchMovers, appendHistory } from './sources/movers.js';
 import { buildDigest } from './sources/digest.js';
 import { writeLines } from './sources/writer.js';
 import { resolveAuth, canFederate, federationConfig } from './sources/auth.js';
+import { freeTierPace } from './sources/pace.js';
 import { fetchQuotes } from './sources/quotes.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,6 +46,11 @@ const QUOTE_KEY = process.env.TWELVEDATA_KEY
 const QUOTE_PROVIDER = process.env.TWELVEDATA_KEY ? 'twelvedata'
                      : process.env.FINNHUB_KEY    ? 'finnhub'
                      : 'alphavantage';
+
+// The watchlist and the movers ranking bill the same Twelve Data account, so
+// they share one credit budget. Paced separately they would overrun the free
+// tier's eight-a-minute rate and whichever ran second would start failing.
+const pace = QUOTE_PROVIDER === 'twelvedata' ? freeTierPace() : undefined;
 
 // Movers needs batched quotes for five hundred symbols, which is a different
 // shape of request from the watchlist's per-symbol history, so it has its own
@@ -128,16 +134,21 @@ async function build() {
   const markets    = await source('quotes',     () => { throw new Error('not implemented'); },
                                                 () => sample.markets());
   const watchlist  = await source('quotes',     () => fetchQuotes(profile.watchlist,
-                                                    { provider: QUOTE_PROVIDER, key: QUOTE_KEY }),
+                                                    { provider: QUOTE_PROVIDER, key: QUOTE_KEY, pace }),
                                                 () => sample.watchlist(profile.watchlist));
   // Movers rank within the S&P 500, so they need the whole index priced. The
   // daily change comes from the provider; the monthly change is computed from
   // a price history this build maintains itself, because asking for a month of
   // data for five hundred symbols every morning exceeds any free quota.
+  // Five hundred symbols at eight credits a minute is about an hour, so the
+  // log says where it is rather than going silent.
+  const onProgress = (done, total) => {
+    if (done === 1 || done === total || done % 10 === 0) console.log(`  movers: batch ${done}/${total}`);
+  };
   const universe = JSON.parse(await readFile(UNIVERSE, 'utf8')).symbols ?? [];
   const priceHistory = await readFile(HISTORY, 'utf8').then(JSON.parse).catch(() => ({}));
   const moversResult = await source('movers', () => fetchMovers(universe, priceHistory,
-                                                    { key: MOVERS_KEY }),
+                                                    { key: MOVERS_KEY, pace, onProgress }),
                                               () => null);
   const movers     = moversResult
     ? { daily: moversResult.daily, monthly: moversResult.monthly,

@@ -13,9 +13,13 @@ name: Build the brief
 on:
   workflow_dispatch:
   schedule:
-    # 5:37am America/New_York. Runners use UTC, and an off-the-hour minute
+    # 4:07am America/New_York. Runners use UTC, and an off-the-hour minute
     # avoids the crowd of jobs that all ask for :00.
-    - cron: '37 10 * * 1-5'
+    #
+    # Earlier than it needs to be for its own sake: pricing the whole index
+    # inside the free tier's eight credits a minute takes about an hour, so
+    # the run has to start well before anyone would read it.
+    - cron: '07 9 * * 1-5'
 
 permissions:
   contents: write
@@ -29,6 +33,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The paced price round is about an hour. This is headroom over that, and
+    # a ceiling on a run that has hung rather than slowed.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -45,9 +52,11 @@ jobs:
           # Settings → Secrets and variables → Actions.
           ALPHAVANTAGE_KEY: ${{ secrets.ALPHAVANTAGE_KEY }}
           FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
-          # Movers ranks the whole index, which needs batched quotes; Alpha
-          # Vantage's free tier serves one symbol per request, Twelve Data takes
-          # up to a hundred.
+          # Twelve Data serves both the watchlist and the movers ranking, so
+          # this one key lights up both sections. Its free tier bills a credit
+          # per symbol at eight a minute, which is what paces the run; the
+          # whole index plus the watchlist is about 510 of the 800 credits a
+          # day, so a single re-run in the same day will hit the ceiling.
           TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
           FRED_KEY: ${{ secrets.FRED_KEY }}
           # Writes the one-line event summaries in "What happened". Without a

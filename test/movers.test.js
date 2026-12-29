@@ -1,9 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  readBatch, chunk, fetchPrices, appendHistory, monthlyChange,
-  rankMovers, buildMovers, HISTORY_DAYS, MONTH_BACK
-} from '../src/sources/movers.js';
+import { readBatch, chunk, fetchPrices, appendHistory, monthlyChange, rankMovers, buildMovers, HISTORY_DAYS, MONTH_BACK, BATCH } from '../src/sources/movers.js';
 
 const universe = [
   { symbol: 'AAA', name: 'Alpha', sector: 'Tech' },
@@ -140,4 +137,72 @@ test('buildMovers produces monthly once the history is deep enough', () => {
   const out = buildMovers(universe, { AAA: { close: 120, changePct: 1 } }, { AAA: history(closes) });
   assert.equal(out.monthlyReady, true);
   assert.equal(out.monthly[0].changePct, 20);
+});
+
+/* ------------------------------------------- paced, partial-failure fetch -- */
+
+const quoteBody = (syms) => Object.fromEntries(
+  syms.map((s, i) => [s, { symbol: s, close: 100 + i, previous_close: 99 + i }])
+);
+const okRes = (syms) => ({ ok: true, status: 200, json: async () => quoteBody(syms) });
+
+test('fetchPrices batches at the free tier burst, not at a hundred', () => {
+  assert.equal(BATCH, 8, 'a batch bigger than the burst could never be paid for');
+});
+
+test('fetchPrices spends one credit per symbol from the shared pace', async () => {
+  const spent = [];
+  const pace = { spend: async (n) => { spent.push(n); } };
+  const symbols = Array.from({ length: 20 }, (_, i) => `S${i}`);
+  await fetchPrices(symbols, {
+    key: 'k', pace,
+    fetchImpl: async (url) => okRes(new URL(url).searchParams.get('symbol').split(','))
+  });
+  assert.deepEqual(spent, [8, 8, 4]);
+  assert.equal(spent.reduce((a, b) => a + b, 0), symbols.length);
+});
+
+test('one bad batch costs its symbols, not the ranking', async () => {
+  let n = 0;
+  const symbols = Array.from({ length: 24 }, (_, i) => `S${i}`);
+  const prices = await fetchPrices(symbols, {
+    key: 'k',
+    fetchImpl: async (url) => {
+      n += 1;
+      if (n === 2) throw new Error('socket hang up');
+      return okRes(new URL(url).searchParams.get('symbol').split(','));
+    }
+  });
+  assert.equal(Object.keys(prices).length, 16, 'the other two batches survive');
+  assert.equal(prices.S0.close, 100);
+});
+
+test('most batches failing is a dead provider, and must not produce a ranking', async () => {
+  const symbols = Array.from({ length: 40 }, (_, i) => `S${i}`);
+  await assert.rejects(
+    () => fetchPrices(symbols, { key: 'k', fetchImpl: async () => { throw new Error('nope'); } }),
+    /quote batch: nope/
+  );
+});
+
+test('a spent quota arriving as HTTP 200 still stops the run', async () => {
+  const symbols = Array.from({ length: 16 }, (_, i) => `S${i}`);
+  await assert.rejects(
+    () => fetchPrices(symbols, {
+      key: 'k',
+      fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ code: 429, message: 'out of credits' }) })
+    }),
+    /out of credits/
+  );
+});
+
+test('fetchPrices reports progress so an hour-long round is not silent', async () => {
+  const seen = [];
+  const symbols = Array.from({ length: 24 }, (_, i) => `S${i}`);
+  await fetchPrices(symbols, {
+    key: 'k',
+    onProgress: (done, total) => seen.push(`${done}/${total}`),
+    fetchImpl: async (url) => okRes(new URL(url).searchParams.get('symbol').split(','))
+  });
+  assert.deepEqual(seen, ['1/3', '2/3', '3/3']);
 });
