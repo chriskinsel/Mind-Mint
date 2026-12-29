@@ -520,7 +520,30 @@ function runLength(v) {
 }
 
 function renderVoices(voices) {
-  $('#voices-body').replaceChildren(...voices.map((v) =>
+  // The section is for ideas, not episodes. A take is not written when an
+  // episode's notes are only sponsors and a guest bio, so on an ordinary
+  // morning some shows have one and some do not — and a promotional title
+  // sitting in the same column as real ideas reads as though it were one.
+  // Show the ideas; account for the rest in a line rather than padding the
+  // list with them.
+  const withTake = voices.filter((v) => v.takeaway);
+  const note = $('#voices-note');
+  const shown = withTake.length ? withTake : voices;
+
+  if (withTake.length) {
+    const quiet = voices.length - withTake.length;
+    note.textContent = quiet
+      ? `${quiet} other ${quiet === 1 ? 'show' : 'shows'} posted nothing worth pulling out.`
+      : '';
+    note.hidden = !quiet;
+  } else if (voices.length) {
+    note.textContent = 'No takeaways written this morning — these are the episodes themselves.';
+    note.hidden = false;
+  } else {
+    note.hidden = true;
+  }
+
+  $('#voices-body').replaceChildren(...shown.map((v) =>
     row('voice-row', {
       // The idea is the line. The episode title is demoted to the meta, where
       // it belongs: it identifies which episode the idea came out of, and the

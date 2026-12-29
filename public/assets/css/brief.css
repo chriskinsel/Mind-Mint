@@ -1098,13 +1098,29 @@ body[data-mode="brief"] .idea__origin { display: none; }
   /* A podcast title is written to win a click, so it runs to four lines and
      makes one voice as tall as the whole watchlist. Two lines is enough to
      recognise it by; the rest is there when the row is opened. */
+  /* The takeaway is a sentence, so it gets the width of the panel and the
+     kind and author drop beneath it. In three columns on a 390px phone the
+     middle one is about 190px, which clamped "Most people quit a business
+     right before it compounds." down to "Most people quit a..." — the whole
+     value of the line, removed. Clamping was right when this row held an
+     episode title, which is a label you only need to recognise; it is wrong
+     for the idea, which is the thing you came to read. */
+  #voices .row__trigger {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
   #voices .row__title {
+    grid-column: 1 / -1;
+    order: -1;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
+  #voices .row__meta { text-align: right; }
 
   /* The challenge's paragraph is not clamped. Three lines cut it mid-word —
      "a confidence survey that people answered with thei…" — and unlike a
