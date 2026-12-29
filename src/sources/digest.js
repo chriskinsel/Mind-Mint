@@ -243,3 +243,19 @@ export function buildDigest(pool, { now = Date.now(), isJunk, limit = 7, follows
     }))
   }));
 }
+
+// Which of the written events the page should actually show.
+//
+// The panel promises "Events, not articles. One line each, no opinion." An
+// event the writer could not state keeps a raw headline, and a raw headline is
+// the thing the section exists to replace: on 2026-12-29 it put up "Life goes
+// on in Havana the day after", a follow-up feature about the strike already
+// summarised two rows above it.
+//
+// An empty summary is also the model's own judgement that the cluster states
+// no event, so these are dropped — unless nothing could be written at all,
+// which means there was no credential rather than no news. A section that
+// falls back is better than one that vanishes when a key expires.
+export function statedEvents(events = []) {
+  return events.some((e) => e.written) ? events.filter((e) => e.written) : events;
+}

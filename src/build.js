@@ -18,7 +18,7 @@ import { fetchHappenings } from './sources/happenings.js';
 import { fetchVoices } from './sources/voices.js';
 import { fetchEcon } from './sources/fred.js';
 import { fetchMovers, appendHistory } from './sources/movers.js';
-import { buildDigest } from './sources/digest.js';
+import { buildDigest, statedEvents } from './sources/digest.js';
 import { writeLines, writeTakes } from './sources/writer.js';
 import { resolveAuth, canFederate, federationConfig } from './sources/auth.js';
 import { freeTierPace } from './sources/pace.js';
@@ -188,10 +188,15 @@ async function build() {
     .map((n) => namePattern(n))
     .filter(Boolean);
   const clustered = buildDigest(newsResult.pool, { isJunk: looksLikeJunk, follows });
-  const digest = clustered.length
+  const written = clustered.length
     ? await source('digest', async () => writeLines(clustered, { ...(await resolveAuth()) }),
                              () => clustered)
     : [];
+
+  const digest = statedEvents(written);
+  if (digest.length < written.length) {
+    console.log(`  digest: dropped ${written.length - digest.length} cluster(s) with no event to state`);
+  }
   // Voices are fetched, then read. The fetch is what the section is; the
   // reading is what makes it worth opening — an episode title is written to
   // win a click, so it is the worst available summary of the thought in it.

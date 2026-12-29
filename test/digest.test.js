@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { stem, terms, properNouns, similarity, featurise, cluster, SAME_EVENT, statesAFact, dedupeGroup, publishersIn, extractLine, rankEvents, corroborated, usable, buildDigest, aboutFollowed } from '../src/sources/digest.js';
+import { stem, terms, properNouns, similarity, featurise, cluster, SAME_EVENT, statesAFact, dedupeGroup, publishersIn, extractLine, rankEvents, corroborated, usable, buildDigest, aboutFollowed, statedEvents } from '../src/sources/digest.js';
 
 const NOW = Date.UTC(2026, 11, 29, 12, 0, 0);
 const at = (hoursAgo) => new Date(NOW - hoursAgo * 3600000).toISOString();
@@ -201,4 +201,37 @@ test('aboutFollowed reads every piece in the cluster, not just the first', () =>
   assert.equal(aboutFollowed(event, follows), true);
   assert.equal(aboutFollowed({ group: [{ headline: 'Carmakers slump' }] }, follows), false);
   assert.equal(aboutFollowed(event, []), false, 'no follows means no exemption');
+});
+
+/* ------------------------------------------------ only events that are stated -- */
+
+test('a cluster the writer could not state is dropped', () => {
+  // The exact shape of 2026-12-29: two written, two left as raw headlines, one
+  // of them a follow-up feature about the event summarised above it.
+  const events = [
+    { written: true,  line: 'The United States carried out strikes on Cuba.' },
+    { written: false, line: 'Life goes on in Havana the day after' },
+    { written: false, line: 'Coinbase Loses Estimated $86 Million in Christmas Day Hack' },
+    { written: true,  line: 'U.S. stocks fell as Treasury yields rose.' }
+  ];
+  const out = statedEvents(events);
+  assert.equal(out.length, 2);
+  assert.ok(out.every((e) => e.written));
+  assert.match(out[0].line, /strikes on Cuba/);
+});
+
+test('with nothing written the headlines come back rather than the section emptying', () => {
+  // No credential is not the same as no news.
+  const events = [{ written: false, line: 'A' }, { written: false, line: 'B' }];
+  assert.deepEqual(statedEvents(events), events);
+});
+
+test('all written passes everything through untouched', () => {
+  const events = [{ written: true, line: 'A' }, { written: true, line: 'B' }];
+  assert.deepEqual(statedEvents(events), events);
+});
+
+test('an empty digest stays empty', () => {
+  assert.deepEqual(statedEvents([]), []);
+  assert.deepEqual(statedEvents(), []);
 });
