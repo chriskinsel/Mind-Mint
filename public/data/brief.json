@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-29T20:12:46.760Z",
+    "generatedAt": "2026-12-29T20:15:14.015Z",
     "edition": "Tuesday, December 29, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -12,8 +12,7 @@
     "dataMode": "sample",
     "sampleSections": [
       "quotes",
-      "movers",
-      "digest"
+      "movers"
     ],
     "today": "2026-12-29",
     "topics": [
@@ -59,8 +58,8 @@
   "weather": {
     "location": "Nashville, Tennessee",
     "now": {
-      "temp": 43,
-      "feelsLike": 36,
+      "temp": 44,
+      "feelsLike": 37,
       "condition": "Overcast",
       "icon": "cloudy"
     },
@@ -675,8 +674,8 @@
   ],
   "digest": [
     {
-      "line": "Nasdaq Sent Lower By Cuba Strike, Chip Bill",
-      "written": false,
+      "line": "The United States carried out strikes on Cuba.",
+      "written": true,
       "publishers": [
         "NPR",
         "BBC",
@@ -719,8 +718,8 @@
       ]
     },
     {
-      "line": "New Alzheimer’s blood test rivals costly brain scans and spinal taps, study suggests",
-      "written": false,
+      "line": "A new blood test for Alzheimer's was reported to match costlier brain scans and spinal taps.",
+      "written": true,
       "publishers": [
         "Fox News",
         "WSJ"
@@ -741,8 +740,8 @@
       ]
     },
     {
-      "line": "U.S. Stocks Slip as Treasury Yields Climb",
-      "written": false,
+      "line": "U.S.",
+      "written": true,
       "publishers": [
         "WSJ"
       ],
@@ -813,18 +812,6 @@
     },
     {
       "id": "s5",
-      "topic": "national",
-      "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/politics/cuba-strike-months-years-making-not-last-minute-move-former-socom-advisor-says",
-      "publishedAt": "2026-12-29T19:58:55.000Z",
-      "readMinutes": null,
-      "headline": "Cuba strike was likely months or years in the making, not a last-minute move, former SOCOM advisor says",
-      "summary": "Monday's Cuba strike was a calculated chess move, Christine Balling says, built on months of covert CIA outreach to insiders for change without war.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s6",
       "topic": "tech",
       "weight": "standard",
       "source": "WSJ Tech",
@@ -833,6 +820,18 @@
       "readMinutes": null,
       "headline": "Democrats Turn Up Heat on AI’s Top Executives",
       "summary": "Lawmakers want to hear from Musk, Zuckerberg, Altman, others about the risks posed by artificial intelligence.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s6",
+      "topic": "national",
+      "weight": "standard",
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/politics/cuba-strike-months-years-making-not-last-minute-move-former-socom-advisor-says",
+      "publishedAt": "2026-12-29T19:58:55.000Z",
+      "readMinutes": null,
+      "headline": "Cuba strike was likely months or years in the making, not a last-minute move, former SOCOM advisor says",
+      "summary": "Monday's Cuba strike was a calculated chess move, Christine Balling says, built on months of covert CIA outreach to insiders for change without war.",
       "whyItMatters": null
     },
     {
