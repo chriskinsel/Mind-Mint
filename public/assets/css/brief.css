@@ -922,7 +922,13 @@ body[data-mode="deep"] .row:not([data-open="false"]) .row__detail { display: gri
 
 .idea__explain { font-size: 0.875rem; color: var(--ink-soft); max-width: 64ch; }
 body[data-mode="brief"] .idea__explain,
-body[data-mode="brief"] .idea .why { display: none; }
+body[data-mode="brief"] .idea .why,
+/* The citation was the only part of an idea left standing in Glance, so a
+   three-line monospace provenance note sat beside a three-line claim and got
+   equal room. Where an idea comes from matters when you are weighing it, not
+   when you are reading it at six in the morning; it joins the explanation and
+   the what-to-do-with-it behind Expand. */
+body[data-mode="brief"] .idea__origin { display: none; }
 .idea__origin { font-family: var(--mono); font-size: 0.6875rem; color: var(--ink-faint); }
 
 /* ----------------------------------------------------------- last word -- */
@@ -960,63 +966,70 @@ body[data-mode="brief"] .idea .why { display: none; }
 .trend__reading {
   display: flex;
   align-items: baseline;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--ink-2);
+  gap: var(--s2);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
 }
 .trend__reading b {
-  font-family: var(--font-numeric, var(--font-body));
-  font-size: var(--text-md);
+  font-family: var(--mono);
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--ink-1);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.trend__reading[data-direction='up'] b { color: var(--up, var(--ink-1)); }
-.trend__reading[data-direction='down'] b { color: var(--down, var(--ink-1)); }
+/* Deliberately not coloured by direction.
+   On the watchlist, green-for-up is unambiguous: you hold the thing, so up is
+   good. On an economic series it is a judgment the page is not entitled to
+   make, and it was making the wrong one — a 30-year mortgage at 7.21% was
+   rendered in green because the number had risen. The sign is already printed
+   beside it, so colour was only ever adding the good/bad reading, and that is
+   exactly the part that was false. The plain-English line does the
+   interpreting now. */
+.trend__reading b { color: var(--ink); }
 
 /* Where a figure came from, shown inside the detail rather than on the row:
    a reader who wants to check it can, without it crowding the glance. */
 .row__source {
-  font-size: var(--text-xs);
-  color: var(--ink-3);
-  margin-top: var(--space-2);
+  font-size: 0.6875rem;
+  color: var(--ink-faint);
+  margin-top: var(--s2);
 }
 
 /* Movers now carries two rankings, by day and by month, so each needs a
    heading. Kept quiet: these are labels inside a panel, not panel titles. */
-.mv-group + .mv-group { margin-top: var(--space-4); }
+.mv-group + .mv-group { margin-top: var(--s4); }
 .mv-group__title {
-  font-size: var(--text-xs);
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-3);
-  margin: 0 0 var(--space-2);
+  color: var(--ink-faint);
+  margin: 0 0 var(--s2);
 }
 
 /* A watchlist row with no price behind it. Muted on purpose: it must not be
    mistakable for a real quote at a glance. */
-.wl__last--none { color: var(--ink-3); }
+.wl__last--none { color: var(--ink-faint); }
 .wl__awaiting {
-  font-size: var(--text-xs);
-  color: var(--ink-3);
+  font-size: 0.6875rem;
+  color: var(--ink-faint);
   font-style: italic;
 }
 
 /* What happened. The line is the content here, so it carries the weight the
    headline normally would, and the underlying coverage sits in the detail. */
 .digest__line {
-  font-size: var(--text-md);
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.35;
-  color: var(--ink-1);
+  color: var(--ink);
 }
-.digest__sources { margin: 0; padding-left: var(--space-4); }
-.digest__sources li { margin-bottom: var(--space-1); font-size: var(--text-sm); }
+.digest__sources { margin: 0; padding-left: var(--s4); }
+.digest__sources li { margin-bottom: var(--s1); font-size: 0.8125rem; }
 .digest__outlet {
-  color: var(--ink-3);
-  font-size: var(--text-xs);
-  margin-left: var(--space-2);
+  color: var(--ink-faint);
+  font-size: 0.6875rem;
+  margin-left: var(--s2);
 }
 
 /* ==================================================================== phone -- */
@@ -1087,14 +1100,10 @@ body[data-mode="brief"] .idea .why { display: none; }
     overflow: hidden;
   }
 
-  /* Same for the challenge's standing paragraph. */
-  .big-number__context {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
+  /* The challenge's paragraph is not clamped. Three lines cut it mid-word —
+     "a confidence survey that people answered with thei…" — and unlike a
+     podcast title, which is a label you only need to recognise, this is the
+     module's whole argument. Thirty words is what it costs. */
 
   /* The sparkline earns its height on a desktop rail. On a phone it is one
      line of a four-line trend row. */
@@ -1106,10 +1115,18 @@ body[data-mode="brief"] .idea .why { display: none; }
      the reader and the first fact. */
   .tape { display: none; }
 
+  /* The toolbar sticks 44px down to clear the tape. With the tape gone that
+     allowance became a 44px strip of page scrolling past above the toolbar. */
+  .controls { top: 0; }
+
   /* Glance/Expand still earns its place. The hint beside it does not: the
      rows are obviously tappable once you have tapped one. */
   .controls { padding: var(--s2) 0; }
   .controls .panel__meta { display: none; }
+
+  /* Anything scrolled to lands below the sticky toolbar rather than under it,
+     which was hiding the heading of whatever section you jumped to. */
+  .panel { scroll-margin-top: 64px; }
 }
 
 /* ------------------------------------------------------------- voices -- */
@@ -1127,7 +1144,7 @@ body[data-mode="brief"] .idea .why { display: none; }
 }
 
 .voice__from b {
-  color: var(--ink-3);
+  color: var(--ink-faint);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;

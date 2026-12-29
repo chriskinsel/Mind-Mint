@@ -455,7 +455,7 @@ function renderTrends(trends) {
         // is context for it. Sample data carries no reading, so fall back to
         // the bare endpoints rather than printing 'undefined'.
         t.reading
-          ? h('span', { class: 'trend__reading', 'data-direction': t.reading.direction },
+          ? h('span', { class: 'trend__reading' },
               h('b', {}, t.reading.value),
               h('span', {}, `${t.reading.change} ${t.reading.over}`))
           : null,
