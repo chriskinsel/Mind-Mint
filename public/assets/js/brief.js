@@ -190,6 +190,20 @@ function renderQuote(q) {
 // name does not fit: symbol and price on top, then name, month shape, and the
 // two changes. The sparkline spans the month so it matches the month figure
 // beside it rather than telling a second, shorter story.
+// Whether today's news touched this holding. Shared by both branches below:
+// a holding with no price still has news, and the first version of this put
+// the marker only on the priced one, so it vanished in exactly the state the
+// page happened to be in.
+// A word, not a dot. The first version was a single blue bullet, which landed
+// in whichever grid column happened to be free — beside an absent sparkline it
+// read as a loading spinner — and nothing about it said "news", so it taught a
+// first-time reader nothing. One short word costs almost nothing on the rare
+// morning a row has it, and on every other morning there is no row to cost
+// anything.
+const newsTag = (q) => (q.inTheNews?.length
+  ? h('span', { class: 'wl__news', title: `In today's news (${q.inTheNews.length})` }, 'news')
+  : null);
+
 function watchTrigger(q) {
   // A ticker with no price yet says so, instead of borrowing the look of a
   // real quote. The dashes are deliberate: they read as absent, not as zero.
@@ -203,7 +217,7 @@ function watchTrigger(q) {
       // times it wrapped to three lines apiece and made the watchlist the
       // tallest thing on a phone. The dash already says this row has no price.
       h('span', { class: 'wl__bot' },
-        h('span', { class: 'wl__name' }, q.name)
+        h('span', { class: 'wl__name' }, q.name, newsTag(q))
       )
     ];
   }
@@ -213,7 +227,10 @@ function watchTrigger(q) {
       h('span', { class: 'wl__last' }, price(q.last, q.unit))
     ),
     h('span', { class: 'wl__bot' },
-      h('span', { class: 'wl__name' }, q.name),
+      // The tag sits inside the name rather than beside it: the row is a grid,
+      // and a loose child lands in whatever column is free, which is not a
+      // place that means anything.
+      h('span', { class: 'wl__name' }, q.name, newsTag(q)),
       sparkline(q.spark, q.monthPct),
       h('span', { class: `wl__day ${signClass(q.changePct)}` }, pct(q.changePct)),
       h('span', { class: `wl__mo ${signClass(q.monthPct)}` }, pct(q.monthPct))
@@ -245,6 +262,17 @@ function renderWatchlist(items) {
     return row('wl-row', {
       trigger: watchTrigger(w),
       detail: [
+        w.inTheNews?.length
+          ? h('div', { class: 'wl-news' },
+              h('b', {}, w.inTheNews.length === 1 ? 'In the news today' : `In the news today (${w.inTheNews.length})`),
+              ...w.inTheNews.map((n) => h('p', {},
+                n.url
+                  ? h('a', { href: n.url, rel: 'noopener', target: '_blank' }, n.headline)
+                  : n.headline,
+                n.source ? h('span', { class: 'wl-news__src' }, ` ${n.source}`) : null
+              ))
+            )
+          : null,
         w.note && h('p', { class: 'why why--signal' }, h('b', {}, 'Why it\'s here'), w.note),
         w.trigger && h('div', { class: 'kv' },
           h('span', { class: 'trigger-badge' }, w.trigger)

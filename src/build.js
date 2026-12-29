@@ -22,6 +22,7 @@ import { buildDigest } from './sources/digest.js';
 import { writeLines, writeTakes } from './sources/writer.js';
 import { resolveAuth, canFederate, federationConfig } from './sources/auth.js';
 import { freeTierPace } from './sources/pace.js';
+import { linkNews } from './sources/holdings.js';
 import { readSeconds, readingTime } from './readtime.js';
 import { fetchQuotes } from './sources/quotes.js';
 
@@ -236,6 +237,16 @@ async function build() {
     quote:      quoteOfTheDay(library, editionYmd),
     bigIdeas:   bigIdeas(library, editionYmd, 2)
   };
+
+  // Both halves of this were already in the brief and nothing put them
+  // together: seven holdings on one side, the day's headlines on the other.
+  // Runs after the brief is assembled because it reads the digest and the
+  // story pool, and writes only onto the watchlist.
+  brief.watchlist = linkNews(brief.watchlist, brief);
+  const touched = brief.watchlist.filter((w) => w.inTheNews.length);
+  if (touched.length) {
+    console.log(`In the news: ${touched.map((w) => w.symbol).join(', ')}`);
+  }
 
   // The page is for someone who gives it ninety seconds. Measuring that here
   // is what keeps it true: sections get added, each defensible on its own, and

@@ -1175,3 +1175,36 @@ body[data-mode="brief"] .idea__origin { display: none; }
   margin-top: 2px;
   font-weight: 400;
 }
+
+/* --------------------------------------------------- holdings in the news -- */
+/* Answered in one character, because the answer is usually no and a row that
+   spends a line saying "no news" every morning for seven tickers is the kind
+   of thing that turns a ninety-second page into a five-minute one. */
+.wl__news {
+  display: inline-block;
+  margin-left: var(--s2);
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+.wl-news { margin-bottom: var(--s3); }
+
+.wl-news b {
+  display: block;
+  color: var(--ink-faint);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
+  margin-bottom: var(--s1);
+}
+
+.wl-news p { font-size: 0.875rem; line-height: 1.45; margin: 0 0 var(--s1); }
+.wl-news__src { color: var(--ink-faint); font-size: 0.75rem; }
