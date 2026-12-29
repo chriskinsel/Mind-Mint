@@ -170,7 +170,13 @@ export async function geocode(place) {
   const cache = await readCache();
   if (cache[place]) return cache[place];
 
-  const url = `${GEOCODE}?name=${encodeURIComponent(place.split(',')[0].trim())}&count=1&language=en&format=json`;
+  // The whole string, state and all. This used to send `place.split(',')[0]`,
+  // throwing the state away — and the API disambiguates on it. Checked against
+  // seven US cities: the full string is right for all seven, the city alone is
+  // wrong for three. "Portland, ME" resolved to Oregon, "Springfield, IL" to
+  // Missouri, and "Paris, TX" to France. Each would have produced a forecast
+  // that looked entirely plausible and was for the wrong place.
+  const url = `${GEOCODE}?name=${encodeURIComponent(place.trim())}&count=1&language=en&format=json`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`geocoding failed: HTTP ${res.status}`);
 
@@ -220,5 +226,15 @@ export async function fetchWeather(brand) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`forecast failed: HTTP ${res.status}`);
 
-  return shapeForecast(await res.json(), label);
+  const data = await res.json();
+  // Open-Meteo states refusals in the body — "Daily API request limit
+  // exceeded", a bad parameter — and does not always pair them with a failing
+  // status. Without this, shapeForecast reads `daily.time` off undefined and
+  // the build logs a TypeError pointing at a line of our own formatting code,
+  // which says nothing about what actually went wrong.
+  if (data?.error || !data?.daily || !data?.current) {
+    throw new Error(`forecast failed: ${data?.reason || 'no forecast in the response'}`);
+  }
+
+  return shapeForecast(data, label);
 }

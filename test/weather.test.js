@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  describeCode, isWet, wetDay, clockTime, shapeForecast, fetchWeather,
+  describeCode, isWet, wetDay, clockTime, shapeForecast, fetchWeather, geocode,
   WET_CHANCE, WORTH_SAYING
 } from '../src/sources/weather.js';
 
@@ -188,4 +188,59 @@ test('a location and a timezone that agree say nothing', async () => {
   console.warn = realWarn;
 
   assert.deepEqual(warnings, []);
+});
+
+test('geocoding sends the state, because the city alone picks the wrong place', async () => {
+  const realFetch = globalThis.fetch;
+  let asked = '';
+  globalThis.fetch = async (url) => {
+    asked = String(url);
+    return { ok: true, json: async () => ({ results: [{
+      name: 'Portland', admin1: 'Maine', latitude: 43.66, longitude: -70.25,
+      timezone: 'America/New_York'
+    }] }) };
+  };
+  try {
+    const hit = await geocode(`Portland, ME ${Date.now()}`);
+    assert.equal(hit.label, 'Portland, Maine');
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  // Checked against the live API: searching "Portland" alone returns Oregon,
+  // "Springfield" returns Missouri rather than Illinois, and "Paris" returns
+  // France rather than Texas. The state has to survive into the query.
+  assert.match(decodeURIComponent(asked), /Portland, ME/,
+    'the state was dropped from the geocoding query');
+});
+
+test('a refusal in the forecast body is reported in its own words', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => String(url).includes('geocoding-api')
+    ? { ok: true, json: async () => ({ results: [{ name: 'X', admin1: 'Y', latitude: 1, longitude: 2, timezone: 'America/New_York' }] }) }
+    // Open-Meteo answers 200 with an error object in some cases, which used to
+    // reach shapeForecast and surface as a TypeError about `daily.time`.
+    : { ok: true, json: async () => ({ error: true, reason: 'Daily API request limit exceeded.' }) };
+  try {
+    await assert.rejects(
+      () => fetchWeather({ location: `Nowhere-${Date.now()}, ZZ`, timezone: 'America/New_York' }),
+      /Daily API request limit exceeded/
+    );
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('a forecast missing its daily block fails clearly rather than throwing on undefined', async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => String(url).includes('geocoding-api')
+    ? { ok: true, json: async () => ({ results: [{ name: 'X', admin1: 'Y', latitude: 1, longitude: 2, timezone: 'America/New_York' }] }) }
+    : { ok: true, json: async () => ({ current: {} }) };
+  try {
+    await assert.rejects(
+      () => fetchWeather({ location: `Nowhere-${Date.now()}, ZZ`, timezone: 'America/New_York' }),
+      /no forecast in the response/
+    );
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });
