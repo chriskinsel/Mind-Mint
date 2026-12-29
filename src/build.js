@@ -208,10 +208,10 @@ async function build() {
   // Deliberately not a source(): a take that cannot be written does not make
   // the section sample data. The voices are real either way — only the line
   // above each one is missing, and the row says so by showing the title.
-  let written = voiceList;
+  let read = voiceList;
   if (voiceList.length && CAN_WRITE) {
     try {
-      written = await writeTakes(voiceList, { ...(await resolveAuth()) });
+      read = await writeTakes(voiceList, { ...(await resolveAuth()) });
     } catch (err) {
       console.warn(`  voices: no takeaways written — ${err.message}`);
     }
@@ -221,8 +221,8 @@ async function build() {
   // to give. Keeping the filter here rather than in the page means brief.json
   // holds what the page shows, so the reading time measures the real thing —
   // it was counting six voices against three rendered.
-  const voices = written.some((v) => v.takeaway) ? written.filter((v) => v.takeaway) : written;
-  const voicesQuiet = written.length - voices.length;
+  const voices = read.some((v) => v.takeaway) ? read.filter((v) => v.takeaway) : read;
+  const voicesQuiet = read.length - voices.length;
   if (voicesQuiet) {
     console.log(`  voices: ${voicesQuiet} show(s) posted nothing worth pulling out`);
   }
