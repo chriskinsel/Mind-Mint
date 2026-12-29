@@ -191,9 +191,11 @@ function watchTrigger(q) {
         h('span', { class: 'wl__sym' }, q.symbol),
         h('span', { class: 'wl__last wl__last--none' }, '—')
       ),
+      // The reason belongs to the panel, not to each row: repeated seven
+      // times it wrapped to three lines apiece and made the watchlist the
+      // tallest thing on a phone. The dash already says this row has no price.
       h('span', { class: 'wl__bot' },
-        h('span', { class: 'wl__name' }, q.name),
-        h('span', { class: 'wl__awaiting' }, 'No price source connected')
+        h('span', { class: 'wl__name' }, q.name)
       )
     ];
   }
@@ -214,6 +216,15 @@ function watchTrigger(q) {
 function renderWatchlist(items) {
   if (!items || !items.length) { $('#watchlist').hidden = true; return; }
   $('#watchlist').hidden = false;
+
+  // Said once, above the rows, rather than on each of them.
+  const waiting = items.every((w) => w.awaitingPrices || w.last == null);
+  const note = $('#watchlist-note');
+  if (note) {
+    note.hidden = !waiting;
+    note.textContent = waiting ? 'No price source connected yet — the tickers are set, the prices are not.' : '';
+  }
+
   $('#watchlist-body').replaceChildren(...items.map((w) => {
     const id = w.symbol.replace(/\W/g, '');
     const field = h('textarea', {
@@ -424,48 +435,6 @@ function renderHappenings(scope) {
 
 /* ---- the read ------------------------------------------------------- */
 
-function renderStories(stories, topics) {
-  $('#filters').replaceChildren(
-    h('button', { class: 'chip', type: 'button', 'aria-pressed': 'true', 'data-topic': 'all' }, 'All'),
-    ...topics.map((t) => h('button', { class: 'chip', type: 'button', 'aria-pressed': 'false', 'data-topic': t.id }, t.label))
-  );
-
-  const label = Object.fromEntries(topics.map((t) => [t.id, t.label]));
-
-  $('#stories-body').replaceChildren(...stories.map((s) => {
-    const read = h('button', { class: 'mark', type: 'button', 'aria-pressed': String(store.isRead(s.id)), title: 'Mark read (x)' }, '✓');
-    const save = h('button', { class: 'mark mark--save', type: 'button', 'aria-pressed': String(store.isSaved(s.id)), title: 'Save for later (s)' }, '★');
-
-    const node = row(`news-row ${s.weight === 'lead' ? 'news-row--lead' : ''}`, {
-      attrs: { 'data-topic': s.topic, 'data-id': s.id, 'data-read': String(store.isRead(s.id)), tabindex: '-1' },
-      trigger: [
-        h('span', { class: 'topic-tag' }, label[s.topic] || s.topic),
-        h('span', { class: 'row__title' }, s.headline),
-        h('span', { class: 'row__meta' }, `${ago(s.publishedAt)} · ${s.readMinutes}m`)
-      ],
-      marks: [read, save],
-      detail: [
-        h('p', {}, s.summary),
-        s.whyItMatters && h('p', { class: 'why' }, h('b', {}, 'Why it matters'), s.whyItMatters),
-        s.url && h('p', {}, h('a', { href: s.url, rel: 'noopener' }, `Read it at ${s.source} →`))
-      ]
-    });
-
-    read.addEventListener('click', () => {
-      const on = store.toggleRead(s.id);
-      read.setAttribute('aria-pressed', String(on));
-      node.dataset.read = String(on);
-    });
-    save.addEventListener('click', () => {
-      const on = store.toggleSaved(s.id, { title: s.headline, source: s.source, url: s.url });
-      save.setAttribute('aria-pressed', String(on));
-      renderTray();
-    });
-
-    return node;
-  }));
-}
-
 function renderTrends(trends) {
   $('#trends-body').replaceChildren(...trends.map((t) => {
     const pts = t.series.points;
@@ -581,19 +550,6 @@ function renderChallenge(c) {
   );
 }
 
-function renderTray() {
-  const items = store.savedItems();
-  $('#tray-count').textContent = items.length;
-  $('#tray-list').replaceChildren(
-    items.length
-      ? items.map((i) => h('div', { class: 'tray__item' },
-          i.url ? h('a', { href: i.url, rel: 'noopener' }, i.title) : h('span', {}, i.title),
-          h('span', {}, i.source)
-        ))
-      : h('p', { class: 'empty' }, 'Nothing saved. Press ★ on a row to keep it here.')
-  );
-}
-
 /* --------------------------------------------------------------- controls -- */
 
 function setMode(mode) {
@@ -619,14 +575,6 @@ function wireControls() {
     store.set('theme', next);
   });
 
-  $('#filters').addEventListener('click', (e) => {
-    const chip = e.target.closest('.chip');
-    if (!chip) return;
-    $$('#filters .chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-    const topic = chip.dataset.topic;
-    $$('.news-row').forEach((s) => { s.hidden = topic !== 'all' && s.dataset.topic !== topic; });
-  });
-
   $('#tabs').addEventListener('click', (e) => {
     const tab = e.target.closest('[role="tab"]');
     if (tab) renderHappenings(tab.dataset.scope);
@@ -642,46 +590,6 @@ function wireControls() {
     });
   });
 
-  $('#tray-toggle').addEventListener('click', () => {
-    const tray = $('#tray');
-    tray.hidden = !tray.hidden;
-    $('#tray-toggle').setAttribute('aria-pressed', String(!tray.hidden));
-  });
-  $('#tray-close').addEventListener('click', () => {
-    $('#tray').hidden = true;
-    $('#tray-toggle').setAttribute('aria-pressed', 'false');
-  });
-
-  $('#search').addEventListener('input', (e) => {
-    const q = e.target.value.trim().toLowerCase();
-    $$('.news-row').forEach((s) => { s.hidden = Boolean(q) && !s.textContent.toLowerCase().includes(q); });
-  });
-
-  wireKeyboard();
-}
-
-// j/k move, Enter opens, x marks read, s saves.
-function wireKeyboard() {
-  let cursor = -1;
-  addEventListener('keydown', (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
-
-    const visible = $$('.news-row').filter((s) => !s.hidden);
-    if (!visible.length) return;
-
-    if (e.key === 'j' || e.key === 'k') {
-      e.preventDefault();
-      cursor = Math.max(0, Math.min(visible.length - 1, cursor + (e.key === 'j' ? 1 : -1)));
-      visible[cursor].scrollIntoView({ block: 'center', behavior: 'smooth' });
-      visible[cursor].focus({ preventScroll: true });
-    } else if (e.key === 'x' || e.key === 's') {
-      const story = e.target.closest?.('.news-row') || visible[cursor];
-      if (!story) return;
-      e.preventDefault();
-      $(e.key === 'x' ? '.mark' : '.mark--save', story).click();
-    }
-  });
 }
 
 /* ------------------------------------------------------------------- boot -- */
@@ -712,13 +620,11 @@ async function boot() {
   renderDigest(brief.digest);
   renderMovers(brief.movers);
   renderHappenings('today');
-  renderStories(brief.stories, brief.meta.topics);
   renderTrends(brief.trends);
   renderVoices(brief.voices);
   renderBigIdeas(brief.bigIdeas);
   renderChallenge(brief.challenge);
   renderQuote(brief.quote);
-  renderTray();
   wireControls();
 }
 

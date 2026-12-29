@@ -84,10 +84,6 @@
     </div>
 
     <div class="controls__group">
-      <input class="search" id="search" type="search" placeholder="Search stories" aria-label="Search stories">
-      <button class="icon-btn" id="tray-toggle" type="button" aria-pressed="false">
-        Saved <span class="num" id="tray-count">0</span>
-      </button>
       <button class="icon-btn" id="theme-toggle" type="button" title="Switch light and dark">Theme</button>
     </div>
   </div>
@@ -96,6 +92,15 @@
   <div class="grid">
 
     <main class="column">
+
+      <section class="panel" id="digest">
+        <div class="panel__head">
+          <h2 class="panel__title">What happened</h2>
+          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
+        </div>
+        <p class="panel__note">Events, not articles. One line each, no opinion.</p>
+        <div class="panel__body" id="digest-body"></div>
+      </section>
 
       <section class="panel" id="happenings">
         <div class="panel__head">
@@ -113,25 +118,6 @@
         </div>
       </section>
 
-      <section class="panel" id="digest">
-        <div class="panel__head">
-          <h2 class="panel__title">What happened</h2>
-          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
-        </div>
-        <p class="panel__note">Events, not articles. One line each, no opinion.</p>
-        <div class="panel__body" id="digest-body"></div>
-      </section>
-
-      <section class="panel" id="stories">
-        <div class="panel__head">
-          <h2 class="panel__title">The Read</h2>
-          <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
-        </div>
-        <div class="panel__body">
-          <div class="filters" id="filters" role="group" aria-label="Filter stories by topic"></div>
-          <div class="stories" id="stories-body"></div>
-        </div>
-      </section>
 
       <section class="panel" id="trends">
         <div class="panel__head">
@@ -174,6 +160,7 @@
           <h2 class="panel__title">Watchlist</h2>
           <button class="panel__toggle" type="button" aria-expanded="true">Hide</button>
         </div>
+        <p class="panel__note" id="watchlist-note" hidden></p>
         <div class="wl-key" aria-hidden="true"><span></span><span>30d</span><span>Today</span><span>Month</span></div>
         <div class="panel__body" id="watchlist-body"></div>
       </section>
@@ -195,18 +182,9 @@
 
   <footer class="colophon">
     <span>Built from <code>config/profile.json</code>. Nothing you mark or note leaves this browser.</span>
-    <span><span class="kbd">j</span> <span class="kbd">k</span> move · <span class="kbd">x</span> read · <span class="kbd">s</span> save</span>
   </footer>
 </div>
 
-<!-- ============================================================= saved tray -->
-<div class="tray" id="tray" hidden role="region" aria-label="Saved items">
-  <div class="tray__head">
-    <h2 class="eyebrow">Saved for later</h2>
-    <button class="panel__toggle" id="tray-close" type="button">Close</button>
-  </div>
-  <div class="tray__list" id="tray-list"></div>
-</div>
 
 <noscript>
   <div class="shell"><p class="sample-banner"><b>Script required</b>

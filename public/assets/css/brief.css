@@ -819,7 +819,7 @@ body[data-mode="deep"] .row:not([data-open="false"]) .row__detail { display: gri
 .kbd { font-family: var(--mono); font-size: 0.625rem; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: var(--radius-sm); padding: 0 4px; }
 
 /* On a phone, the numbers come before the read. */
-@media (max-width: 999px) { .rail { order: -1; } }
+/* Single-column ordering now lives in the phone block at the end of this file. */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -1017,4 +1017,97 @@ body[data-mode="brief"] .idea .why { display: none; }
   color: var(--ink-3);
   font-size: var(--text-xs);
   margin-left: var(--space-2);
+}
+
+/* ==================================================================== phone -- */
+/*
+   The page opened at eleven screens of scrolling on a phone. For something
+   whose whole purpose is to replace four apps before work, that is the fault,
+   not a detail: nothing below the third screen gets read on a weekday.
+   Everything here is in service of one rule — the morning should be answered
+   before the first scroll, and reachable in three.
+*/
+
+@media (max-width: 999px) {
+  /* The two columns become one list, and every panel becomes a direct child
+     of it. Without `display: contents` the watchlist is trapped behind every
+     section of the main column, because order only sorts among siblings. */
+  .grid { display: flex; flex-direction: column; gap: var(--s5); }
+  .column, .rail { display: contents; }
+
+  /* The morning in the order it is wanted: what happened, then the money,
+     then the day ahead, then the things worth more than a minute. */
+  #digest     { order: 1; }   /* already first in the markup; stated anyway,
+                                 because the rail's panels interleave here */
+  #watchlist  { order: 2; }
+  #movers     { order: 3; }
+  #happenings { order: 4; }
+  #trends     { order: 5; }
+  #voices     { order: 6; }
+  #bigideas   { order: 7; }
+  #challenge  { order: 8; }
+}
+
+@media (max-width: 719px) {
+  /* The masthead was 432px — two thirds of a screen spent on a greeting,
+     before a single fact. The brand and the date share a line, and the
+     greeting carries the weather instead of a separate rule below it. */
+  .masthead { padding: var(--s4) 0 var(--s3); }
+
+  .masthead__brand { gap: var(--s2); }
+  .masthead__mark  { width: 24px; }         /* the book's stated minimum */
+  .masthead__word  { font-size: 0.9375rem; letter-spacing: 0.12em; }
+
+  .masthead__date    { margin-top: var(--s3); font-size: 0.6875rem; }
+  .masthead__hero    { font-size: 1.375rem; margin-top: 2px; }
+  /* The tagline explains the product. Someone opening it at 6am already
+     knows what it is. */
+  .masthead__tagline { display: none; }
+
+  .masthead__rule {
+    margin-top: var(--s3);
+    padding-top: var(--s3);
+    gap: var(--s1) var(--s3);
+    font-size: 0.6875rem;
+  }
+
+  /* Panels: less air between the furniture, none taken from the text. */
+  .grid   { padding-top: var(--s3); gap: var(--s4); }
+  .panel__head  { margin-bottom: var(--s2); }
+  .panel__note  { margin-bottom: var(--s2); }
+
+  /* A podcast title is written to win a click, so it runs to four lines and
+     makes one voice as tall as the whole watchlist. Two lines is enough to
+     recognise it by; the rest is there when the row is opened. */
+  #voices .row__title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Same for the challenge's standing paragraph. */
+  .big-number__context {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* The sparkline earns its height on a desktop rail. On a phone it is one
+     line of a four-line trend row. */
+  .trend__chart, #trends svg { height: 36px; }
+
+  /* The scrolling market tape is the same handful of tickers the watchlist
+     shows in full two panels down. On a desktop it is a glance across the
+     top; on a phone it is a hundred pixels of duplication standing between
+     the reader and the first fact. */
+  .tape { display: none; }
+
+  /* Glance/Expand still earns its place. The hint beside it does not: the
+     rows are obviously tappable once you have tapped one. */
+  .controls { padding: var(--s2) 0; }
+  .controls .panel__meta { display: none; }
 }
