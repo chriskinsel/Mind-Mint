@@ -1,0 +1,30 @@
+# Temporary. Prints the claims GitHub puts in this repository's identity token,
+# so the federation rule can be matched against what is actually sent.
+#
+# It decodes and prints the token's PAYLOAD only — never the token itself,
+# which is a usable credential for about five minutes. The payload is public
+# information about the repository (name, owner, branch, commit).
+#
+# Delete this file once the rule matches.
+
+name: Show OIDC claims
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Decode the claims
+        run: |
+          JWT=$(curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" | jq -r .value)
+          echo "$JWT" | cut -d. -f2 \
+            | tr '_-' '/+' \
+            | awk '{ while (length($0) % 4) $0 = $0 "="; print }' \
+            | base64 -d \
+            | jq -S .
