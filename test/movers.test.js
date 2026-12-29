@@ -46,8 +46,22 @@ test('chunk splits the universe into request-sized groups', () => {
 test('fetchPrices refuses without a key and surfaces an HTTP error', async () => {
   await assert.rejects(() => fetchPrices(['AAA'], { key: '' }), /no API key/);
   await assert.rejects(
-    () => fetchPrices(['AAA'], { key: 'k', fetchImpl: async () => ({ ok: false, status: 429 }) }),
+    // sleep is stubbed because a 429 is now waited out and retried once; the
+    // assertion is about what happens when the retry fails too.
+    () => fetchPrices(['AAA'], {
+      key: 'k',
+      sleep: async () => {},
+      fetchImpl: async () => ({ ok: false, status: 429 })
+    }),
     /HTTP 429/
+  );
+  await assert.rejects(
+    () => fetchPrices(['AAA'], {
+      key: 'k',
+      sleep: async () => {},
+      fetchImpl: async () => ({ ok: false, status: 500 })
+    }),
+    /HTTP 500/
   );
 });
 
@@ -205,4 +219,38 @@ test('fetchPrices reports progress so an hour-long round is not silent', async (
     fetchImpl: async (url) => okRes(new URL(url).searchParams.get('symbol').split(','))
   });
   assert.deepEqual(seen, ['1/3', '2/3', '3/3']);
+});
+
+test('a 429 is waited out and retried once, not counted as a lost batch', async () => {
+  let calls = 0;
+  const slept = [];
+  const prices = await fetchPrices(['A', 'B'], {
+    key: 'k',
+    retryAfterMs: 60000,
+    sleep: async (ms) => { slept.push(ms); },
+    fetchImpl: async (url) => {
+      calls += 1;
+      if (calls === 1) return { ok: false, status: 429 };
+      return okRes(new URL(url).searchParams.get('symbol').split(','));
+    }
+  });
+  assert.equal(calls, 2, 'retried once');
+  assert.deepEqual(slept, [60000]);
+  assert.equal(Object.keys(prices).length, 2, 'the batch survives the rate limit');
+});
+
+test('a 429 that persists through the retry fails that batch and no more', async () => {
+  const symbols = Array.from({ length: 24 }, (_, i) => `S${i}`);
+  let n = 0;
+  const prices = await fetchPrices(symbols, {
+    key: 'k',
+    sleep: async () => {},
+    fetchImpl: async (url) => {
+      n += 1;
+      // The first batch is limited on both its attempts; the rest are fine.
+      if (n <= 2) return { ok: false, status: 429 };
+      return okRes(new URL(url).searchParams.get('symbol').split(','));
+    }
+  });
+  assert.equal(Object.keys(prices).length, 16, 'two of three batches survive');
 });

@@ -7,9 +7,15 @@
 // build uses still return what the adapters expect.
 //
 // It never prints the key, only whether one is set and what came back.
+//
+// It shares one pacer across both calls, exactly as the build does. The first
+// version did not, spent one credit and then asked for eight in the same
+// minute, and was refused with a 429 — which is the thing the pacer exists to
+// prevent, so the probe now proves that too.
 
 import { twelveDataDaily } from './sources/quotes.js';
 import { fetchPrices } from './sources/movers.js';
+import { freeTierPace } from './sources/pace.js';
 
 const key = process.env.TWELVEDATA_KEY || '';
 const probeSymbols = ['AAPL', 'MSFT', 'NVDA', 'TSLA', 'SPY', 'QQQ', 'AMZN', 'GOOGL'];
@@ -21,10 +27,11 @@ if (!key) {
 console.log(`TWELVEDATA_KEY is set (${key.length} characters).`);
 
 let bad = 0;
+const pace = freeTierPace();
 
 // 1 credit — the watchlist path.
 try {
-  const closes = await twelveDataDaily('AAPL', key);
+  const closes = await twelveDataDaily('AAPL', key, fetch, pace);
   console.log(`time_series  ok: ${closes.length} closes, newest ${closes[0]}`);
   if (closes.length < 22) {
     console.warn('  warning: fewer than 22 closes, so the month figure will be short');
@@ -35,9 +42,11 @@ try {
   bad += 1;
 }
 
-// 8 credits — the movers path, at exactly the batch size the build uses.
+// 8 credits — the movers path, at exactly the batch size the build uses. The
+// pacer makes this wait for the credit the call above spent, so the probe
+// takes about eight seconds rather than failing instantly.
 try {
-  const prices = await fetchPrices(probeSymbols, { key });
+  const prices = await fetchPrices(probeSymbols, { key, pace });
   const got = Object.keys(prices);
   console.log(`quote batch  ok: ${got.length}/${probeSymbols.length} symbols`);
   const missing = probeSymbols.filter((s) => !got.includes(s));

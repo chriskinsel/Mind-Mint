@@ -70,7 +70,10 @@ export function chunk(list, size = BATCH) {
 // are being fetched over an hour and one bad minute in the middle should not
 // throw the other four hundred away. Whatever came back is ranked, and
 // buildMovers only ever ranks what it has.
-export async function fetchPrices(symbols, { key, fetchImpl = fetch, batch = BATCH, pace, onProgress } = {}) {
+export async function fetchPrices(symbols, {
+  key, fetchImpl = fetch, batch = BATCH, pace, onProgress,
+  retryAfterMs = 60000, sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+} = {}) {
   if (!key) throw new Error('no API key for movers');
   const prices = {};
   const groups = chunk(symbols, batch);
@@ -79,7 +82,17 @@ export async function fetchPrices(symbols, { key, fetchImpl = fetch, batch = BAT
     if (pace) await pace.spend(group.length);
     const url = `https://api.twelvedata.com/quote?symbol=${group.join(',')}&apikey=${encodeURIComponent(key)}`;
     try {
-      const res = await fetchImpl(url, { headers: { Accept: 'application/json' } });
+      let res = await fetchImpl(url, { headers: { Accept: 'application/json' } });
+      // 429 means the provider's own minute counter disagrees with the pacer —
+      // a clock drift, a retry earlier in the run, or another process on the
+      // same account. One wait and one retry costs a minute of an hour-long
+      // round and saves the batch. The credits are not spent again: the pacer
+      // has already accounted for them.
+      if (res.status === 429) {
+        console.warn(`  movers: rate limited on batch ${i + 1}, waiting ${Math.round(retryAfterMs / 1000)}s`);
+        await sleep(retryAfterMs);
+        res = await fetchImpl(url, { headers: { Accept: 'application/json' } });
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const body = await res.json();
       // A quota message arrives as HTTP 200 with a code field, the same trap
