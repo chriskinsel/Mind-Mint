@@ -76,17 +76,60 @@ jobs:
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
         run: npm run build
 
+      # A full index run takes over an hour, and this step used to push the
+      # checkout it started from. Any commit landing on main during that hour
+      # made the push a non-fast-forward, and the run's whole output was
+      # discarded — which is exactly what happened on 2026-12-29: the brief
+      # built, prices.json was written for all 503 symbols, and the lot was
+      # thrown away by "! [rejected] main -> main (fetch first)".
+      #
+      # The generated files are now replayed onto whatever main has become,
+      # rather than pushed from an hour-old base. They are copied aside first
+      # and restored after a hard reset, because the obvious shortcut —
+      # resetting soft and committing the index — would carry the old version
+      # of every other file in the tree and silently revert the work that
+      # caused the conflict.
       - name: Commit if the brief changed
         run: |
+          set -euo pipefail
           git config user.name  "mindmint-bot"
           git config user.email "noreply@github.com"
-          git add public/data/brief.json
+
+          HOLD="$(mktemp -d)"
+          mkdir -p "$HOLD/public-data"
+          cp public/data/brief.json "$HOLD/public-data/" 2>/dev/null || true
           # The price history is what lets the monthly ranking exist without
           # asking a provider for a month of data for five hundred symbols every
           # morning, so it has to persist between runs.
-          git add data/prices.json || true
-          git diff --staged --quiet || git commit -m "Brief for $(date -u +%Y-%m-%d)"
-          git push
+          cp data/prices.json "$HOLD/" 2>/dev/null || true
+
+          for attempt in 1 2 3; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+
+            mkdir -p public/data data
+            cp "$HOLD/public-data/brief.json" public/data/ 2>/dev/null || true
+            cp "$HOLD/prices.json" data/ 2>/dev/null || true
+
+            git add public/data/brief.json
+            git add data/prices.json || true
+
+            if git diff --staged --quiet; then
+              echo "Nothing changed; main already has this brief."
+              exit 0
+            fi
+
+            git commit -m "Brief for $(date -u +%Y-%m-%d)"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "Pushed on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push rejected; main moved under us. Replaying onto its tip."
+            sleep 5
+          done
+
+          echo "::error::Could not push the brief after three attempts."
+          exit 1
 
       # Publishes the brief this run just produced, straight from the working
       # directory. Nothing is rebuilt and nothing is checked out again, so what
