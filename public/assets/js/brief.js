@@ -519,31 +519,31 @@ function runLength(v) {
   return m < 60 ? `${m}m` : `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`;
 }
 
-function renderVoices(voices) {
+function renderVoices(voices, quiet = 0) {
   // The section is for ideas, not episodes. A take is not written when an
   // episode's notes are only sponsors and a guest bio, so on an ordinary
-  // morning some shows have one and some do not — and a promotional title
-  // sitting in the same column as real ideas reads as though it were one.
-  // Show the ideas; account for the rest in a line rather than padding the
-  // list with them.
-  const withTake = voices.filter((v) => v.takeaway);
+  // morning some shows have one and some do not, and a promotional title in
+  // the same column as real ideas reads as though it were one.
+  //
+  // The build drops those shows before writing brief.json, so that the
+  // reading time measures what is rendered rather than what was fetched. It
+  // passes the count along, because the page cannot recover it from a list
+  // the quiet shows are already gone from.
   const note = $('#voices-note');
-  const shown = withTake.length ? withTake : voices;
 
-  if (withTake.length) {
-    const quiet = voices.length - withTake.length;
+  if (!voices.length) {
+    note.hidden = true;
+  } else if (voices.some((v) => v.takeaway)) {
     note.textContent = quiet
       ? `${quiet} other ${quiet === 1 ? 'show' : 'shows'} posted nothing worth pulling out.`
       : '';
     note.hidden = !quiet;
-  } else if (voices.length) {
+  } else {
     note.textContent = 'No takeaways written this morning — these are the episodes themselves.';
     note.hidden = false;
-  } else {
-    note.hidden = true;
   }
 
-  $('#voices-body').replaceChildren(...shown.map((v) =>
+  $('#voices-body').replaceChildren(...voices.map((v) =>
     row('voice-row', {
       // The idea is the line. The episode title is demoted to the meta, where
       // it belongs: it identifies which episode the idea came out of, and the
@@ -714,7 +714,7 @@ async function boot() {
   renderMovers(brief.movers);
   renderHappenings('today');
   renderTrends(brief.trends);
-  renderVoices(brief.voices);
+  renderVoices(brief.voices, brief.meta.voicesQuiet ?? 0);
   renderBigIdeas(brief.bigIdeas);
   renderChallenge(brief.challenge);
   renderQuote(brief.quote);

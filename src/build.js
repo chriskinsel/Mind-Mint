@@ -208,13 +208,23 @@ async function build() {
   // Deliberately not a source(): a take that cannot be written does not make
   // the section sample data. The voices are real either way — only the line
   // above each one is missing, and the row says so by showing the title.
-  let voices = voiceList;
+  let written = voiceList;
   if (voiceList.length && CAN_WRITE) {
     try {
-      voices = await writeTakes(voiceList, { ...(await resolveAuth()) });
+      written = await writeTakes(voiceList, { ...(await resolveAuth()) });
     } catch (err) {
       console.warn(`  voices: no takeaways written — ${err.message}`);
     }
+  }
+  // Same rule the digest uses, and for the same reason: the section is for
+  // ideas, and a show whose notes were only sponsors and a guest bio has none
+  // to give. Keeping the filter here rather than in the page means brief.json
+  // holds what the page shows, so the reading time measures the real thing —
+  // it was counting six voices against three rendered.
+  const voices = written.some((v) => v.takeaway) ? written.filter((v) => v.takeaway) : written;
+  const voicesQuiet = written.length - voices.length;
+  if (voicesQuiet) {
+    console.log(`  voices: ${voicesQuiet} show(s) posted nothing worth pulling out`);
   }
   // One fetch feeds both: the Trends charts and the Challenge module's number.
   const econ       = await source('trends',     () => fetchEcon(library.trends,
@@ -275,6 +285,7 @@ async function build() {
   // is what keeps it true: sections get added, each defensible on its own, and
   // without a number in the build log nobody notices the morning brief has
   // quietly become a morning read.
+  brief.meta.voicesQuiet = voicesQuiet;
   brief.meta.readSeconds = readSeconds(brief);
   brief.meta.readingTime = readingTime(brief);
 
