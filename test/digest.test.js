@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { stem, terms, properNouns, similarity, featurise, cluster, SAME_EVENT, statesAFact, dedupeGroup, publishersIn, extractLine, rankEvents, corroborated, usable, buildDigest, aboutFollowed, statedEvents } from '../src/sources/digest.js';
+import { stem, terms, properNouns, similarity, featurise, cluster, SAME_EVENT, statesAFact, dedupeGroup, publishersIn, extractLine, rankEvents, corroborated, usable, buildDigest, statedEvents, dedupeStated } from '../src/sources/digest.js';
 
 const NOW = Date.UTC(2026, 11, 29, 12, 0, 0);
 const at = (hoursAgo) => new Date(NOW - hoursAgo * 3600000).toISOString();
@@ -158,7 +158,7 @@ test('buildDigest honours its limit', () => {
   assert.ok(buildDigest(pool, { now: NOW, isJunk: () => false, limit: 4 }).length <= 4);
 });
 
-/* ------------------------------------------------ scoops about followed names -- */
+/* ------------------------------------------------- corroboration, kept -- */
 
 const piece = (headline, source, hoursAgo = 1) => ({
   headline, source, url: `https://x/${encodeURIComponent(headline)}`,
@@ -166,41 +166,22 @@ const piece = (headline, source, hoursAgo = 1) => ({
   publishedAt: new Date(Date.now() - hoursAgo * 3600000).toISOString()
 });
 
-test('a single-outlet story is still dropped when it is about nothing you follow', () => {
-  const out = buildDigest([piece('Cheap Swiss Watches Are Having a Moment', 'WSJ')], { follows: [] });
-  assert.equal(out.length, 0);
+test('a single-outlet story is dropped however interesting its subject', () => {
+  // This was briefly exempted for watchlist names, on the theory that scoops
+  // are single-outlet. In practice the exemption admitted features — "SpaceX
+  // made Future Ventures' investors a lot of money", "Nvidia's biggest
+  // startup bets since 2023" — and no scoops, so it is gone.
+  assert.equal(buildDigest([piece('Cheap Swiss Watches Are Having a Moment', 'WSJ')]).length, 0);
+  assert.equal(buildDigest([piece('Nvidia says it will build a plant in Arizona', 'WSJ')]).length, 0);
 });
 
-test('a single-outlet story about a followed name gets through', () => {
-  const follows = [/(^|[^\w])Nvidia(?![\w])/i];
-  const pool = [piece('Nvidia says it will build a plant in Arizona', 'WSJ')];
-  assert.equal(buildDigest(pool, { follows: [] }).length, 0, 'without follows it is filtered');
-  const out = buildDigest(pool, { follows });
-  assert.equal(out.length, 1, 'with follows it survives');
-  assert.match(out[0].sources[0].headline, /Nvidia/);
-});
-
-test('corroborated events still lead, followed scoops do not jump the queue', () => {
-  const follows = [/(^|[^\w])Nvidia(?![\w])/i];
-  // Clustering is strict — near-synonyms like "the capital" and "the capital
-  // city" score 0.20 against a 0.32 threshold and stay apart — so a pair that
-  // genuinely clusters is needed to have a corroborated event at all.
-  const pool = [
-    piece('A major earthquake struck the capital on Monday', 'NPR', 1),
-    piece('A major earthquake struck the capital on Monday night', 'BBC', 1),
-    piece('Nvidia says it will build a plant in Arizona', 'WSJ', 6)
-  ];
-  const out = buildDigest(pool, { follows });
-  assert.equal(out.length, 2);
-  assert.match(out[0].sources[0].headline, /earthquake/, 'the corroborated event ranks first');
-});
-
-test('aboutFollowed reads every piece in the cluster, not just the first', () => {
-  const follows = [/(^|[^\w])Tesla(?![\w])/i];
-  const event = { group: [{ headline: 'Carmakers slump' }, { headline: 'Tesla leads the fall' }] };
-  assert.equal(aboutFollowed(event, follows), true);
-  assert.equal(aboutFollowed({ group: [{ headline: 'Carmakers slump' }] }, follows), false);
-  assert.equal(aboutFollowed(event, []), false, 'no follows means no exemption');
+test('two newsrooms on one event is enough', () => {
+  const out = buildDigest([
+    piece('A major earthquake struck the capital on Monday', 'NPR'),
+    piece('A major earthquake struck the capital on Monday night', 'BBC')
+  ]);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].publishers.length, 2);
 });
 
 /* ------------------------------------------------ only events that are stated -- */
@@ -234,4 +215,48 @@ test('all written passes everything through untouched', () => {
 test('an empty digest stays empty', () => {
   assert.deepEqual(statedEvents([]), []);
   assert.deepEqual(statedEvents(), []);
+});
+
+/* ---------------------------------------------- one event, stated once -- */
+
+test('two clusters describing one event collapse to the better-backed line', () => {
+  // Clustering compares headlines, which are written to differ: "U.S. strikes
+  // on Cuba send ripples abroad" and "Life goes on in Havana the day after"
+  // score 0.20 against a 0.32 threshold and stay apart. Once both are stated
+  // plainly the page said the same thing twice.
+  const out = dedupeStated([
+    { line: 'The United States carried out strikes on Cuba.', publishers: ['NPR','BBC','Fox','WSJ'], pieces: 16, written: true },
+    { line: 'The United States attacked Havana.', publishers: ['NPR','BBC','Fox'], pieces: 3, written: true },
+    { line: 'U.S. stocks slipped as Treasury yields rose.', publishers: ['WSJ'], pieces: 2, written: true }
+  ]);
+  assert.equal(out.length, 2);
+  assert.match(out[0].line, /strikes on Cuba/, 'the four-outlet line survives, not the three');
+  assert.match(out[1].line, /stocks slipped/);
+});
+
+test('distinct events are never merged', () => {
+  const events = [
+    { line: 'The United States carried out strikes on Cuba.', publishers: ['NPR'], pieces: 2 },
+    { line: 'U.S. stocks slipped as Treasury yields rose.', publishers: ['WSJ'], pieces: 2 },
+    { line: 'The Federal Reserve held interest rates steady.', publishers: ['BBC'], pieces: 2 },
+    { line: 'Nvidia reported record quarterly revenue.', publishers: ['CNBC'], pieces: 2 }
+  ];
+  assert.equal(dedupeStated(events).length, 4);
+});
+
+test('the better-backed line wins whichever order they arrive in', () => {
+  const weak = { line: 'The United States attacked Havana.', publishers: ['NPR'], pieces: 1 };
+  const strong = { line: 'The United States carried out strikes on Cuba.', publishers: ['NPR','BBC','Fox'], pieces: 9 };
+  for (const pair of [[weak, strong], [strong, weak]]) {
+    const out = dedupeStated(pair);
+    assert.equal(out.length, 1);
+    assert.match(out[0].line, /strikes on Cuba/);
+  }
+});
+
+test('an empty or single digest is returned untouched', () => {
+  assert.deepEqual(dedupeStated([]), []);
+  assert.deepEqual(dedupeStated(), []);
+  const one = [{ line: 'A thing happened.', publishers: ['NPR'], pieces: 1 }];
+  assert.deepEqual(dedupeStated(one), one);
 });

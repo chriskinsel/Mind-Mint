@@ -213,24 +213,26 @@ export function usable(pool, { now = Date.now(), isJunk = () => false, hours = D
 // well reported, and not news of an event.
 export const corroborated = (e) => e.publishers.length > 1 || e.group.length > 1;
 
-// Corroboration is a good filter and an imperfect one. It is right about
-// features — a single piece on cheap Swiss watches is not something that
-// happened — and wrong about scoops, which are single-outlet by definition
-// and are exactly the thing worth knowing first. "Google Says Hackers Stole
-// Code From Two Gemini Models" was in the pool on 2026-12-29 and dropped.
+// Earlier today this was loosened for the names on the watchlist, on the
+// theory that a scoop is single-outlet by definition and so the corroboration
+// rule must be wrong about them. Two builds of evidence says otherwise: it
+// admitted exactly two clusters, "SpaceX made Future Ventures' investors a
+// lot of money" and "Nvidia's biggest startup bets since 2023", and both are
+// features. Neither was a scoop.
 //
-// Rather than loosen the rule for everything, it is loosened for the handful
-// of names the reader follows. A single outlet reporting on something they
-// hold is news to them whether or not a second newsroom has caught up; a
-// single outlet on anything else still has to be corroborated.
-export function aboutFollowed(event, patterns = []) {
-  if (!patterns.length) return false;
-  return (event.group ?? []).some((s) => patterns.some((p) => p.test(s.headline ?? '')));
-}
+// While the writer was quietly failing they came out as raw headlines and
+// were dropped. Once it could state them, they appeared as events — "SpaceX
+// returned large profits to Future Ventures' investors" reads as news and is
+// a profile piece. A feature presented as an event is a false impression
+// every morning; a missed scoop is a gap corroboration closes within hours.
+// The exemption is gone. The watchlist still gets its holdings marked when
+// the day's news names them, which was the good half of the idea and invents
+// no events.
 
-export function buildDigest(pool, { now = Date.now(), isJunk, limit = 7, follows = [] } = {}) {
+
+export function buildDigest(pool, { now = Date.now(), isJunk, limit = 7 } = {}) {
   const events = rankEvents(cluster(usable(pool, { now, isJunk })), { now })
-    .filter((e) => corroborated(e) || aboutFollowed(e, follows));
+    .filter(corroborated);
   return events.slice(0, limit).map((e) => ({
     line: extractLine(e.group),
     written: false,
@@ -258,4 +260,44 @@ export function buildDigest(pool, { now = Date.now(), isJunk, limit = 7, follows
 // falls back is better than one that vanishes when a key expires.
 export function statedEvents(events = []) {
   return events.some((e) => e.written) ? events.filter((e) => e.written) : events;
+}
+
+// Two clusters can describe one event. Clustering compares headlines, which
+// are written to differ — "U.S. strikes on Cuba send ripples abroad" and "Life
+// goes on in Havana the day after" share almost no words and score 0.20
+// against a 0.32 threshold, so they stay apart. Once both are stated plainly
+// the overlap is obvious and the page says the same thing twice:
+//
+//   The United States carried out strikes on Cuba.
+//   The United States attacked Havana.
+//
+// So the duplicate check runs on the written lines, which are deliberately
+// uniform in register, rather than on the headlines, which are deliberately
+// not. The better-corroborated line stays; ties go to the one written first,
+// which ranked higher.
+// Measured on 2026-12-29's five events: the duplicate pair scored 0.45 and
+// every other pair scored 0.00. The lines are written to one register — past
+// tense, plain words, under fifteen — so two about different events share
+// only stopwords, and two about one event share its subject. 0.40 sits close
+// to the duplicate and a long way from everything else, which errs toward
+// leaving two events alone rather than merging news away.
+export const SAME_STATEMENT = 0.4;
+
+export function dedupeStated(events = [], { threshold = SAME_STATEMENT } = {}) {
+  const kept = [];
+  for (const event of events) {
+    const line = event.line ?? '';
+    const asStory = { headline: line, summary: line };
+    const twin = kept.find((k) => {
+      const kLine = k.line ?? '';
+      return similarity(featurise(asStory), featurise({ headline: kLine, summary: kLine })) >= threshold;
+    });
+    if (!twin) { kept.push(event); continue; }
+    // Keep whichever the newsrooms backed harder.
+    const weight = (e) => [e.publishers?.length ?? 0, e.pieces ?? 0];
+    const [tp, tc] = weight(twin);
+    const [ep, ec] = weight(event);
+    if (ep > tp || (ep === tp && ec > tc)) kept[kept.indexOf(twin)] = event;
+  }
+  return kept;
 }

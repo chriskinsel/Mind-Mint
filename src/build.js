@@ -18,11 +18,11 @@ import { fetchHappenings } from './sources/happenings.js';
 import { fetchVoices } from './sources/voices.js';
 import { fetchEcon } from './sources/fred.js';
 import { fetchMovers, appendHistory } from './sources/movers.js';
-import { buildDigest, statedEvents } from './sources/digest.js';
+import { buildDigest, statedEvents, dedupeStated } from './sources/digest.js';
 import { writeLines, writeTakes } from './sources/writer.js';
 import { resolveAuth, canFederate, federationConfig } from './sources/auth.js';
 import { freeTierPace } from './sources/pace.js';
-import { linkNews, namesFor, namePattern } from './sources/holdings.js';
+import { linkNews } from './sources/holdings.js';
 import { marketSession } from './sources/session.js';
 import { readSeconds, readingTime } from './readtime.js';
 import { fetchQuotes } from './sources/quotes.js';
@@ -180,22 +180,21 @@ async function build() {
   // clustered so that six pieces about one strike read as one line. Clustering
   // needs no key; the wording of each line does, and falls back to the
   // plainest headline in the cluster, marked as not written.
-  // The names on the watchlist, so a single-outlet story about one of them is
-  // not filtered out for lack of a second newsroom. A scoop about something
-  // you hold is the case the corroboration rule gets wrong.
-  const follows = profile.watchlist
-    .flatMap((w) => namesFor(w))
-    .map((n) => namePattern(n))
-    .filter(Boolean);
-  const clustered = buildDigest(newsResult.pool, { isJunk: looksLikeJunk, follows });
+  const clustered = buildDigest(newsResult.pool, { isJunk: looksLikeJunk });
   const written = clustered.length
     ? await source('digest', async () => writeLines(clustered, { ...(await resolveAuth()) }),
                              () => clustered)
     : [];
 
-  const digest = statedEvents(written);
-  if (digest.length < written.length) {
-    console.log(`  digest: dropped ${written.length - digest.length} cluster(s) with no event to state`);
+  const stated = statedEvents(written);
+  if (stated.length < written.length) {
+    console.log(`  digest: dropped ${written.length - stated.length} cluster(s) with no event to state`);
+  }
+  // Two clusters can describe one event; clustering compares headlines, which
+  // are written to differ, so it cannot see it. The written lines can.
+  const digest = dedupeStated(stated);
+  if (digest.length < stated.length) {
+    console.log(`  digest: merged ${stated.length - digest.length} duplicate statement(s)`);
   }
   // Voices are fetched, then read. The fetch is what the section is; the
   // reading is what makes it worth opening — an episode title is written to
