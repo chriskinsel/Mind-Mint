@@ -1134,3 +1134,16 @@ body[data-mode="brief"] .idea .why { display: none; }
   font-size: 0.6875rem;
   margin-right: var(--s2);
 }
+
+/* -------------------------------------------------------------- trends -- */
+/* The meaning of the number, set as plain prose directly under it. */
+.trend__plainly {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+/* With the endpoints gone the axis is a caption, so it centres under the chart
+   rather than spreading to the edges. */
+.trend__axis { justify-content: center; }

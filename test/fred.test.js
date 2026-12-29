@@ -140,3 +140,21 @@ test('fetchEcon fetches each series once and returns the raw data too', async ()
 test('fetchEcon refuses an empty definition list', async () => {
   await assert.rejects(() => fetchEcon([], [], { fetchImpl: fakeFetch(csv([['2026-01-01', '1']])) }), /no trends defined/);
 });
+
+test('a trend carries its plain-English line through to the page', () => {
+  const def = {
+    id: 'mortgage', series: 'MORTGAGE30US', title: 'The 30-year mortgage rate',
+    plainly: 'Each point adds about $200 a month to a $300,000 loan.',
+    label: 'l', unit: '%', decimals: 2, lookback: 52, summary: 's', whyItMatters: 'w'
+  };
+  const obs = Array.from({ length: 120 }, (_, i) => ({ date: `2026-${String((i % 12) + 1).padStart(2, '0')}-01`, value: 6 + i / 100 }));
+  const t = shapeTrend(def, obs);
+  assert.equal(t.plainly, def.plainly);
+});
+
+test('a trend with no plain-English line says null rather than undefined', () => {
+  const def = { id: 'x', series: 'X', title: 'T', label: 'l', unit: '%', decimals: 2, lookback: 12, summary: 's', whyItMatters: 'w' };
+  const obs = Array.from({ length: 40 }, (_, i) => ({ date: `2026-01-${String((i % 28) + 1).padStart(2, '0')}`, value: 1 + i / 50 }));
+  const t = shapeTrend(def, obs);
+  assert.equal(t.plainly, null);
+});

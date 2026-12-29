@@ -451,11 +451,16 @@ function renderTrends(trends) {
               h('b', {}, t.reading.value),
               h('span', {}, `${t.reading.change} ${t.reading.over}`))
           : null,
+        // What the number means, which is the part that teaches. It used to sit
+        // behind the tap next to a 40-word explanation, where someone giving
+        // the page ninety seconds never saw it.
+        t.plainly ? h('span', { class: 'trend__plainly' }, t.plainly) : null,
         chart,
+        // The axis used to print the first and last point either side of the
+        // label. Both were already in the reading above, and being raw series
+        // values they arrived unrounded: one row read 3.4899999999999998.
         h('span', { class: 'trend__axis' },
-          h('span', {}, `${pts[0]}${t.series.unit}`),
-          h('span', {}, t.series.label),
-          h('span', {}, `${pts.at(-1)}${t.series.unit}`)
+          h('span', {}, t.series.label)
         )
       ],
       detail: [

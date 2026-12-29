@@ -94,6 +94,8 @@ export function shapeTrend(def, all) {
   return {
     id: def.id,
     title: def.title,
+    // The one line most readers will ever see of this trend.
+    plainly: def.plainly ?? null,
     summary: def.summary,
     whyItMatters: def.whyItMatters,
     tags: def.tags ?? [],

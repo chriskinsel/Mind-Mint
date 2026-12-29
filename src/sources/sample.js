@@ -158,6 +158,7 @@ export function trends() {
   return [
     {
       id: 'curve',
+      plainly: 'It has gone negative before every recession since 1970, and sometimes without one.',
       title: 'The yield curve is positive again, and nobody is celebrating',
       summary: 'The 10Y–2Y spread has been positive for most of two years after the longest inversion on record. Historically, un-inversion is the part of the cycle that precedes trouble, not the part that ends it.',
       whyItMatters: 'If you own long-duration assets (your TLT watch, your REIT position), the shape of the curve is the whole trade. A steepener driven by the long end rising is a very different world from one driven by the front end falling.',
@@ -166,6 +167,7 @@ export function trends() {
     },
     {
       id: 'power',
+      plainly: 'A datacenter draws as much power as a small city, every hour of the day.',
       title: 'Datacenter power demand is becoming a utilities story',
       summary: 'Load growth forecasts from regional grid operators have been revised up repeatedly. The constraint on AI buildout is shifting from chips to interconnect queues and transformers.',
       whyItMatters: 'This is the second-order trade behind your NVDA watch. The picks-and-shovels layer is now electrical equipment, independent power producers, and anything with a long-term power purchase agreement.',
@@ -174,6 +176,7 @@ export function trends() {
     },
     {
       id: 'housing',
+      plainly: 'A normal year is nearer five million; under four, the market is stuck.',
       title: 'Housing is frozen, not falling',
       summary: 'Existing-home transaction volume sits near multi-decade lows while prices hold. Owners with sub-4% mortgages are not selling, so supply never arrives to clear the market.',
       whyItMatters: 'A frozen market breaks the usual link between rates and prices. If you are underwriting real estate, volume and days-on-market tell you more right now than the price index does.',
