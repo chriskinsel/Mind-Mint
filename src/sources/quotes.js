@@ -90,9 +90,41 @@ export async function finnhubDaily(symbol, key, fetchImpl = fetch) {
   return [...body.c].reverse();                  // Finnhub returns oldest-first
 }
 
+// Twelve Data is the one provider here that also serves the movers ranking,
+// so a reader who configures a single key gets both sections rather than one.
+// `order=desc` is sent explicitly: the endpoint defaults to newest-first, and
+// shapeQuote silently inverts every figure on the page if that ever changes.
+const TWELVE = 'https://api.twelvedata.com/time_series';
+const TWELVE_DAYS = 40;   // clears 21 sessions with room for holidays
+
+export async function twelveDataDaily(symbol, key, fetchImpl = fetch) {
+  const url = `${TWELVE}?symbol=${encodeURIComponent(symbol)}&interval=1day`
+            + `&outputsize=${TWELVE_DAYS}&order=desc&apikey=${encodeURIComponent(key)}`;
+  const res = await fetchImpl(url);
+  if (!res.ok) throw new Error(`${symbol}: HTTP ${res.status}`);
+
+  const body = await res.json();
+  // A spent quota or an unknown symbol arrives as HTTP 200 with the real
+  // status in the body, the same trap alphaGuard exists for.
+  if (body?.status === 'error' || (body?.code && body.code !== 200)) {
+    throw new Error(`${symbol}: ${String(body.message ?? body.code).slice(0, 120)}`);
+  }
+
+  const values = body?.values;
+  if (!Array.isArray(values) || values.length === 0) {
+    throw new Error(`${symbol}: no daily series in reply`);
+  }
+  // `> 0` is doing real work, not belt and braces: Number(null) is 0, which is
+  // finite, so a null close would otherwise reach the page as a price of 0.00.
+  const closes = values.map((v) => Number(v?.close)).filter((n) => Number.isFinite(n) && n > 0);
+  if (closes.length === 0) throw new Error(`${symbol}: no usable closes`);
+  return closes;
+}
+
 const ADAPTERS = {
   alphavantage: alphaVantageDaily,
-  finnhub: finnhubDaily
+  finnhub: finnhubDaily,
+  twelvedata: twelveDataDaily
 };
 
 /* -------------------------------------------------------------- fetching -- */

@@ -36,8 +36,15 @@ const HISTORY = resolve(root, 'data/prices.json');
 // Quote providers need a key, and the key lives in GitHub's Actions secrets
 // rather than anywhere in this repository. Whichever is present decides the
 // provider, so adding the secret is the only step: no code change, no commit.
-const QUOTE_KEY = process.env.FINNHUB_KEY || process.env.ALPHAVANTAGE_KEY || '';
-const QUOTE_PROVIDER = process.env.FINNHUB_KEY ? 'finnhub' : 'alphavantage';
+// Twelve Data first: it is the only one of the three that also serves the
+// movers ranking, so configuring it lights up both sections instead of one.
+const QUOTE_KEY = process.env.TWELVEDATA_KEY
+               || process.env.FINNHUB_KEY
+               || process.env.ALPHAVANTAGE_KEY
+               || '';
+const QUOTE_PROVIDER = process.env.TWELVEDATA_KEY ? 'twelvedata'
+                     : process.env.FINNHUB_KEY    ? 'finnhub'
+                     : 'alphavantage';
 
 // Movers needs batched quotes for five hundred symbols, which is a different
 // shape of request from the watchlist's per-symbol history, so it has its own

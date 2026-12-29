@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { shapeQuote, alphaVantageDaily, finnhubDaily, fetchQuotes } from '../src/sources/quotes.js';
+import { shapeQuote, alphaVantageDaily, finnhubDaily, fetchQuotes, twelveDataDaily } from '../src/sources/quotes.js';
 
 // Closes are newest-first everywhere in this module. 40 sessions walking
 // steadily up from 100, so every derived figure is checkable by hand.
@@ -114,4 +114,68 @@ test('config notes and triggers survive the fetch', async () => {
   assert.equal(rows[0].note, 'Services margin.');
   assert.equal(rows[0].trigger, 'Under 30x');
   assert.equal(rows[0].name, 'Apple');
+});
+
+/* ------------------------------------------------------ twelve data -- */
+
+const tdOk = (closes) => async () => ({
+  ok: true,
+  status: 200,
+  json: async () => ({
+    meta: { symbol: 'AAPL' },
+    status: 'ok',
+    values: closes.map((c, i) => ({ datetime: `2026-12-${28 - i}`, close: String(c) }))
+  })
+});
+
+test('twelveDataDaily returns closes newest-first and asks for them that way', async () => {
+  let seen;
+  const closes = await twelveDataDaily('AAPL', 'k', async (url) => {
+    seen = url;
+    return (await tdOk([231.4, 230.1, 228.9])());
+  });
+  assert.deepEqual(closes, [231.4, 230.1, 228.9]);
+  assert.match(seen, /order=desc/);
+  assert.match(seen, /interval=1day/);
+  assert.match(seen, /symbol=AAPL/);
+  assert.match(seen, /apikey=k/);
+});
+
+test('twelveDataDaily throws on a spent quota, which arrives as HTTP 200', async () => {
+  const quota = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({ code: 429, message: 'You have run out of API credits', status: 'error' })
+  });
+  await assert.rejects(() => twelveDataDaily('AAPL', 'k', quota), /run out of API credits/);
+});
+
+test('twelveDataDaily throws on an empty or unusable series', async () => {
+  const empty = async () => ({ ok: true, status: 200, json: async () => ({ status: 'ok', values: [] }) });
+  await assert.rejects(() => twelveDataDaily('AAPL', 'k', empty), /no daily series/);
+
+  const junk = async () => ({
+    ok: true, status: 200,
+    json: async () => ({ status: 'ok', values: [{ close: 'n/a' }, { close: null }] })
+  });
+  await assert.rejects(() => twelveDataDaily('AAPL', 'k', junk), /no usable closes/);
+});
+
+test('twelveDataDaily surfaces a transport failure', async () => {
+  const dead = async () => ({ ok: false, status: 500 });
+  await assert.rejects(() => twelveDataDaily('AAPL', 'k', dead), /HTTP 500/);
+});
+
+test('fetchQuotes drives the twelvedata adapter end to end', async () => {
+  const rows = await fetchQuotes([{ symbol: 'AAPL', note: 'Apple.' }], {
+    provider: 'twelvedata',
+    key: 'k',
+    fetchImpl: tdOk(Array.from({ length: 30 }, (_, i) => 200 - i))
+  });
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].symbol, 'AAPL');
+  assert.equal(rows[0].last, 200);
+  assert.equal(rows[0].note, 'Apple.');
+  assert.ok(rows[0].spark.length > 1);
+  assert.ok(rows[0].monthPct > 0, 'a rising series must read as a gain');
 });
