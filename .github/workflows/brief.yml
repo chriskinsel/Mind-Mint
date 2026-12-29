@@ -17,6 +17,10 @@ on:
 
 permissions:
   contents: write
+  # Lets this run ask GitHub for a signed token saying which repository and
+  # branch it is. That token is what the Claude credential is traded for, so
+  # without this line the summaries go unwritten.
+  id-token: write
 
 jobs:
   build:
@@ -42,9 +46,17 @@ jobs:
           # up to a hundred.
           TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
           FRED_KEY: ${{ secrets.FRED_KEY }}
-          # Writes the one-line event summaries in "What happened". Without it
-          # the section still clusters and ranks, but borrows a headline.
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Writes the one-line event summaries in "What happened". Without a
+          # credential the section still clusters and ranks, but borrows a
+          # headline.
+          #
+          # These four are identifiers, not secrets: they name which rule,
+          # organization and account the run authenticates as. The credential
+          # itself is minted per run and expires; nothing is stored.
+          ANTHROPIC_FEDERATION_RULE_ID: fdrl_01R7rda6yWLcUnw5J8nVQsKn
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
         run: npm run build
 
       - name: Commit if the brief changed

@@ -20,6 +20,7 @@ import { fetchEcon } from './sources/fred.js';
 import { fetchMovers, appendHistory } from './sources/movers.js';
 import { buildDigest } from './sources/digest.js';
 import { writeLines } from './sources/writer.js';
+import { resolveAuth, canFederate, federationConfig } from './sources/auth.js';
 import { fetchQuotes } from './sources/quotes.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -44,8 +45,13 @@ const QUOTE_PROVIDER = process.env.FINNHUB_KEY ? 'finnhub' : 'alphavantage';
 const MOVERS_KEY = process.env.TWELVEDATA_KEY || '';
 
 // The digest's one-line summaries are written by a model at build time. The
-// clustering and ranking work without it; only the wording needs the key.
-const WRITER_KEY = process.env.ANTHROPIC_API_KEY || '';
+// clustering and ranking work without it; only the wording needs a credential.
+//
+// Whether one is obtainable is known before the run starts — a key in the
+// environment, or the federation variables a GitHub run carries — so the
+// banner can be honest without first making a network call that may fail for
+// unrelated reasons.
+const CAN_WRITE = Boolean(process.env.ANTHROPIC_API_KEY) || canFederate(federationConfig());
 
 // Essays and podcasts are one section on the page, so they are one list here,
 // each entry carrying the kind it is. Voices stays unwired while the list is
@@ -65,7 +71,7 @@ const WIRED = {
   // banner reported three sample sections when there were five. A banner
   // that under-reports is worse than no banner.
   movers: Boolean(MOVERS_KEY),
-  digest: Boolean(WRITER_KEY),
+  digest: CAN_WRITE,
   trends: true,
   // challenge is curated, not fetched — see challengeOfTheDay. It has no
   // live/sample distinction to report, so it is deliberately absent here.
@@ -145,7 +151,7 @@ async function build() {
   // plainest headline in the cluster, marked as not written.
   const clustered = buildDigest(newsResult.pool, { isJunk: looksLikeJunk });
   const digest = clustered.length
-    ? await source('digest', () => writeLines(clustered, { key: WRITER_KEY }),
+    ? await source('digest', async () => writeLines(clustered, { ...(await resolveAuth()) }),
                              () => clustered)
     : [];
   const voices     = await source('voices',     () => fetchVoices(voiceFeeds(profile)),

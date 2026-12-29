@@ -10,9 +10,11 @@
 // asked not to get.
 //
 // So a model reads each cluster and states the event. It runs once per build,
-// on a GitHub runner, with the key held in Actions secrets. If no key is set
-// the brief falls back to extraction and says which it used, because a reader
-// should be able to tell a written summary from a borrowed headline.
+// on a GitHub runner, with a credential obtained there (see auth.js — the run
+// trades its own identity for a short-lived token, so no key is stored). With
+// no credential the brief falls back to extraction and says which it used,
+// because a reader should be able to tell a written summary from a borrowed
+// headline.
 
 const ENDPOINT = 'https://api.anthropic.com/v1/messages';
 const MODEL = 'claude-haiku-5-5';
@@ -65,12 +67,20 @@ export function tidy(text = '') {
   return out.length > 2 ? out : '';
 }
 
-export async function writeLine(group, { key, fetchImpl = fetch, model = MODEL } = {}) {
+// Two ways in: a key, or a short-lived token from the federation exchange.
+// They differ only in the header, so the choice is made in one place.
+export function authHeaders({ key, token } = {}) {
+  if (token) return { authorization: `Bearer ${token}` };
+  if (key) return { 'x-api-key': key };
+  throw new Error('no credential for summaries');
+}
+
+export async function writeLine(group, { key, token, fetchImpl = fetch, model = MODEL } = {}) {
   const res = await fetchImpl(ENDPOINT, {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
-      'x-api-key': key,
+      ...authHeaders({ key, token }),
       'anthropic-version': '2023-06-01'
     },
     body: JSON.stringify({
@@ -93,12 +103,12 @@ export async function writeLine(group, { key, fetchImpl = fetch, model = MODEL }
 
 // One cluster failing costs that cluster its written line, not the section:
 // it keeps the extracted headline and is marked as such.
-export async function writeLines(events, { key, fetchImpl = fetch, model = MODEL, limit = 8 } = {}) {
-  if (!key) throw new Error('no API key for summaries');
+export async function writeLines(events, { key, token, fetchImpl = fetch, model = MODEL, limit = 8 } = {}) {
+  if (!key && !token) throw new Error('no credential for summaries');
   const out = [];
   for (const event of events.slice(0, limit)) {
     try {
-      out.push({ ...event, line: await writeLine(event.group, { key, fetchImpl, model }), written: true });
+      out.push({ ...event, line: await writeLine(event.group, { key, token, fetchImpl, model }), written: true });
     } catch (err) {
       console.warn(`  digest: ${err.message}`);
       out.push({ ...event, written: false });

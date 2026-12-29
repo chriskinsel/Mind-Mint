@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tidy, promptFor, writeLine, writeLines, SYSTEM } from '../src/sources/writer.js';
+import { tidy, promptFor, writeLine, writeLines, authHeaders, SYSTEM } from '../src/sources/writer.js';
 
 const group = [
   { headline: 'Trump chose a limited strike on Cuba - but what comes next is unclear' },
@@ -84,8 +84,8 @@ test('writeLines marks which events were written and which fell back', async () 
   assert.equal(out[2].written, true);
 });
 
-test('writeLines refuses without a key, and throws if nothing could be written', async () => {
-  await assert.rejects(() => writeLines([{ group }], { key: '' }), /no API key/);
+test('writeLines refuses without a credential, and throws if nothing could be written', async () => {
+  await assert.rejects(() => writeLines([{ group }], { key: '' }), /no credential/);
   const dead = async () => ({ ok: false, status: 500, text: async () => '' });
   await assert.rejects(() => writeLines([{ group }], { key: 'k', fetchImpl: dead }), /no summary was written/);
 });
@@ -95,4 +95,37 @@ test('writeLines honours the limit so a busy morning cannot run up a bill', asyn
   const fetchImpl = async () => { calls += 1; return (await reply('A thing happened.')()); };
   await writeLines(Array.from({ length: 40 }, () => ({ group })), { key: 'k', fetchImpl, limit: 6 });
   assert.equal(calls, 6);
+});
+
+
+test('authHeaders sends a federated token as a bearer, not as a key', () => {
+  assert.deepEqual(authHeaders({ token: 'sk-ant-oat01-x' }), { authorization: 'Bearer sk-ant-oat01-x' });
+  assert.deepEqual(authHeaders({ key: 'sk-ant-key' }), { 'x-api-key': 'sk-ant-key' });
+  // A run that has both is a run someone set a key on deliberately upstream;
+  // the token still wins here because it is the narrower credential.
+  assert.deepEqual(authHeaders({ key: 'sk-ant-key', token: 't' }), { authorization: 'Bearer t' });
+  assert.throws(() => authHeaders({}), /no credential/);
+});
+
+test('writeLine authenticates with a token when given one', async () => {
+  let seen;
+  const line = await writeLine(group, {
+    token: 'sk-ant-oat01-x',
+    fetchImpl: async (_url, init) => {
+      seen = init;
+      return { ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text: 'A thing happened.' }] }) };
+    }
+  });
+  assert.equal(line, 'A thing happened.');
+  assert.equal(seen.headers.authorization, 'Bearer sk-ant-oat01-x');
+  assert.equal('x-api-key' in seen.headers, false);
+});
+
+test('writeLines accepts a token in place of a key', async () => {
+  const out = await writeLines([{ group }], {
+    token: 't',
+    fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text: 'It happened.' }] }) })
+  });
+  assert.equal(out[0].written, true);
+  assert.equal(out[0].line, 'It happened.');
 });
