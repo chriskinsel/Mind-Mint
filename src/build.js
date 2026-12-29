@@ -123,7 +123,9 @@ async function build() {
     ? { daily: moversResult.daily, monthly: moversResult.monthly,
         monthlyReady: moversResult.monthlyReady, universeSize: moversResult.universeSize,
         priced: moversResult.priced }
-    : { daily: sample.movers().slice(0, 5), monthly: [], monthlyReady: false, sample: true };
+    // Same rule as the watchlist: no invented moves. An empty list that
+    // explains itself beats five fabricated tickers that look like a ranking.
+    : { daily: [], monthly: [], monthlyReady: false, awaitingPrices: true };
   const happenings = await source('happenings', () => fetchHappenings({ userAgent: USER_AGENT }),
                                                 () => sample.happenings());
   const stories    = await source('news',       () => fetchNews(profile.feeds.news, profile.topics),

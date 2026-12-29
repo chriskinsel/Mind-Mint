@@ -993,3 +993,12 @@ body[data-mode="brief"] .idea .why { display: none; }
   color: var(--ink-3);
   margin: 0 0 var(--space-2);
 }
+
+/* A watchlist row with no price behind it. Muted on purpose: it must not be
+   mistakable for a real quote at a glance. */
+.wl__last--none { color: var(--ink-3); }
+.wl__awaiting {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+  font-style: italic;
+}

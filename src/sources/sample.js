@@ -69,30 +69,19 @@ export function markets() {
 }
 
 export function watchlist(entries) {
-  // Day move and month-to-date move for each symbol. Both invented.
-  const priced = {
-    'AAPL':  { name: 'Apple',               last: 231.40, day:  0.52, month:  4.1, seed: 301 },
-    'MSFT':  { name: 'Microsoft',           last: 438.12, day:  0.91, month:  2.8, seed: 302 },
-    'BRK.B': { name: 'Berkshire Hathaway',  last: 471.05, day: -0.18, month:  1.4, seed: 303 },
-    'VTI':   { name: 'Vanguard Total Mkt',  last: 298.77, day:  0.34, month:  2.2, seed: 304 },
-    'NVDA':  { name: 'NVIDIA',              last: 141.22, day:  1.84, month: -3.6, seed: 305 },
-    'O':     { name: 'Realty Income',       last:  54.18, day: -1.42, month: -5.1, seed: 306 },
-    'TLT':   { name: '20+ Yr Treasury',     last:  88.14, day: -0.61, month: -2.9, seed: 307 },
-    'URA':   { name: 'Uranium ETF',         last:  34.90, day:  2.21, month:  8.7, seed: 308 }
-  };
-
-  return entries.map((e) => {
-    const p = priced[e.symbol] || { name: e.symbol, last: 100, day: 0, month: 0, seed: 399 };
-    return {
-      ...quote(e.symbol, p.name, p.last, p.day, p.seed),
-      // The sparkline spans the month, so the shape and the month figure
-      // below it tell the same story rather than two different ones.
-      spark: walk(p.last, p.month, p.seed + 50),
-      monthPct: p.month,
-      note: e.note ?? null,
-      trigger: e.trigger ?? null
-    };
-  });
+  // No invented prices. These are the reader's own tickers, and a plausible
+  // figure beside one is indistinguishable from a real quote — the previous
+  // version showed Apple at 231.40 and Tesla at a flat 100 in the same list.
+  // Every row says it has no source until a key is configured.
+  return entries.map((e) => ({
+    symbol: e.symbol,
+    name: e.symbol,
+    last: null, change: null, changePct: null, monthPct: null,
+    spark: [],
+    note: e.note ?? null,
+    trigger: e.trigger ?? null,
+    awaitingPrices: true
+  }));
 }
 
 // The day's most notable moves, market-wide — not from the watchlist. The

@@ -183,6 +183,20 @@ function renderQuote(q) {
 // two changes. The sparkline spans the month so it matches the month figure
 // beside it rather than telling a second, shorter story.
 function watchTrigger(q) {
+  // A ticker with no price yet says so, instead of borrowing the look of a
+  // real quote. The dashes are deliberate: they read as absent, not as zero.
+  if (q.awaitingPrices || q.last === null || q.last === undefined) {
+    return [
+      h('span', { class: 'wl__top' },
+        h('span', { class: 'wl__sym' }, q.symbol),
+        h('span', { class: 'wl__last wl__last--none' }, '—')
+      ),
+      h('span', { class: 'wl__bot' },
+        h('span', { class: 'wl__name' }, q.name),
+        h('span', { class: 'wl__awaiting' }, 'No price source connected')
+      )
+    ];
+  }
   return [
     h('span', { class: 'wl__top' },
       h('span', { class: 'wl__sym' }, q.symbol),
@@ -258,17 +272,23 @@ function renderMovers(movers) {
   const shaped = Array.isArray(movers)
     ? { daily: movers, monthly: [], monthlyReady: false }
     : movers;
-  if (!shaped || (!shaped.daily?.length && !shaped.monthly?.length)) {
+  if (!shaped) { $('#movers').hidden = true; return; }
+  // An empty panel that explains why is kept; one with nothing to say is not.
+  if (!shaped.daily?.length && !shaped.monthly?.length && !shaped.awaitingPrices
+      && shaped.monthlyReady !== false) {
     $('#movers').hidden = true;
     return;
   }
   $('#movers').hidden = false;
+  const noSource = shaped.awaitingPrices === true;
   $('#movers-body').replaceChildren(
-    moverGroup('Today', shaped.daily ?? [], 'No prices came back this morning.'),
+    moverGroup('Today', shaped.daily ?? [],
+      noSource ? 'No price source connected.' : 'No prices came back this morning.'),
     moverGroup('This month', shaped.monthly ?? [],
-      shaped.monthlyReady === false
-        ? 'Monthly ranking starts once a month of daily prices has been collected.'
-        : 'No monthly moves to report.')
+      noSource ? 'No price source connected.'
+        : shaped.monthlyReady === false
+          ? 'Monthly ranking starts once a month of daily prices has been collected.'
+          : 'No monthly moves to report.')
   );
 }
 
