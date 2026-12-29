@@ -688,7 +688,7 @@
       "steelman": {
         "consensus": "A 6% return is a good return.",
         "claim": "Good compared to what? Every return is a comparison, and most people forget to make it.",
-        "theOtherSide": "When Treasuries paid nothing, 6% with risk was a real achievement. When they pay 4.5% guaranteed, the same 6% is 1.5 points of compensation for everything that can go wrong — illiquidity, leverage, concentration, being wrong. The investment did not change. The thing it has to beat did, and almost every deal pitched today was underwritten against the old one.",
+        "theOtherSide": "When Treasuries paid nothing, 6% with risk was a real achievement. When they pay more than that guaranteed — as they do today, the figure is beside this — the same 6% is not compensation at all, it is a worse deal than doing nothing. The investment did not change. The thing it has to beat did, and almost every deal still being pitched was underwritten against the old one.",
         "question": "What is the risk-free rate this morning, and does the last opportunity you looked at still clear it by enough to be worth the risk?"
       },
       "twoTakes": {
@@ -708,7 +708,7 @@
         "term": "The hurdle rate",
         "definition": "The return an investment has to beat before it is worth making, usually the risk-free rate plus compensation for the risk taken.",
         "why": "It converts every decision into a comparison rather than a verdict, which is the difference between evaluating an opportunity and being sold one.",
-        "example": "A rental yielding 5.5% net when Treasuries pay 4.5% is being paid one point for tenants, repairs, vacancy and the inability to sell in a week."
+        "example": "A rental yielding 5.5% net is being paid almost nothing for tenants, repairs, vacancy and the inability to sell in a week, once the ten-year is anywhere near it."
       },
       "number": {
         "series": "DGS10",
