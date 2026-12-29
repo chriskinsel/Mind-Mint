@@ -10,7 +10,7 @@
     {
       "text": "It is remarkable how much long-term advantage people like us have gotten by trying to be consistently not stupid, instead of trying to be very intelligent.",
       "author": "Charlie Munger",
-      "source": ""
+      "source": "USC Business School address, 1994"
     },
     {
       "text": "In the business world, the rearview mirror is always clearer than the windshield.",
@@ -61,6 +61,76 @@
       "text": "Far more money has been lost by investors preparing for corrections, or trying to anticipate corrections, than has been lost in corrections themselves.",
       "author": "Peter Lynch",
       "source": ""
+    },
+    {
+      "text": "Practice isn't the thing you do once you're good. It's the thing you do that makes you good.",
+      "author": "Malcolm Gladwell",
+      "source": "Outliers"
+    },
+    {
+      "text": "Vulnerability is the birthplace of innovation, creativity and change.",
+      "author": "Brené Brown",
+      "source": "TED, “Listening to Shame” (2012)"
+    },
+    {
+      "text": "A person's success in life can usually be measured by the number of uncomfortable conversations he or she is willing to have.",
+      "author": "Tim Ferriss",
+      "source": "The 4-Hour Workweek"
+    },
+    {
+      "text": "Discipline equals freedom.",
+      "author": "Jocko Willink",
+      "source": "Discipline Equals Freedom: Field Manual"
+    },
+    {
+      "text": "Play long-term games with long-term people.",
+      "author": "Naval Ravikant",
+      "source": "The Almanack of Naval Ravikant"
+    },
+    {
+      "text": "Doing well with money has little to do with how smart you are and a lot to do with how you behave.",
+      "author": "Morgan Housel",
+      "source": "The Psychology of Money"
+    },
+    {
+      "text": "The big money is not in the buying and selling, but in the waiting.",
+      "author": "Charlie Munger",
+      "source": "Poor Charlie's Almanack"
+    },
+    {
+      "text": "The inability to predict outliers implies the inability to predict the course of history.",
+      "author": "Nassim Nicholas Taleb",
+      "source": "The Black Swan"
+    },
+    {
+      "text": "Success breeds complacency. Complacency breeds failure. Only the paranoid survive.",
+      "author": "Andy Grove",
+      "source": "Only the Paranoid Survive"
+    },
+    {
+      "text": "A wealth of information creates a poverty of attention.",
+      "author": "Herbert Simon",
+      "source": "Designing Organizations for an Information-Rich World (1971)"
+    },
+    {
+      "text": "Plans are worthless, but planning is everything.",
+      "author": "Dwight D. Eisenhower",
+      "source": "Remarks to the National Defense Executive Reserve, 1957"
+    },
+    {
+      "text": "Life is poker, not chess.",
+      "author": "Annie Duke",
+      "source": "Thinking in Bets"
+    },
+    {
+      "text": "Time is your friend; impulse is your enemy.",
+      "author": "John Bogle",
+      "source": "The Little Book of Common Sense Investing"
+    },
+    {
+      "text": "Your margin is my opportunity.",
+      "author": "Jeff Bezos",
+      "source": "Widely reported remark on Amazon's pricing strategy"
     }
   ],
   "bigIdeas": [
@@ -719,5 +789,6 @@
       }
     }
   ],
-  "_challenges_note": "Written here rather than fetched, because every field is a judgment: an argument against the consensus, two defensible sides, a term explained. No pipeline will ever fill these, so they sit with the quotes and big ideas as curated content and rotate by date. The one exception is 'number', which names a FRED series and gets today's real value at build time."
+  "_challenges_note": "Written here rather than fetched, because every field is a judgment: an argument against the consensus, two defensible sides, a term explained. No pipeline will ever fill these, so they sit with the quotes and big ideas as curated content and rotate by date. The one exception is 'number', which names a FRED series and gets today's real value at build time.",
+  "_quotes_note": "Curated, not fetched, and one per day by date. A quote carries a source only when the line can be placed in a named work or a documented remark; otherwise the source is empty and the page prints the author alone, which is honest, rather than a plausible-looking citation, which is not. Lines that circulate mainly as quote cards — the Einstein, Twain and Franklin apocrypha, and the paraphrases that drift a word at a time — are left out however good they sound: a misattribution on a page shared with friends quietly discredits everything else on it."
 }

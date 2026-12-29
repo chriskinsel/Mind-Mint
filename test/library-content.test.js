@@ -99,3 +99,44 @@ test('a year of editions reaches every item and never shows the same pair twice 
   assert.equal(seenChallenges.size, library.challenges.length, 'some challenges are never shown');
   assert.equal(repeatedPair, 0, 'the same pair of ideas appeared on consecutive days');
 });
+
+/* ------------------------------------------------------------------ quotes -- */
+
+test('every quote has text and an author', () => {
+  for (const q of library.quotes) {
+    assert.ok(q.text?.trim(), `a quote has no text: ${JSON.stringify(q)}`);
+    assert.ok(q.author?.trim(), `no author: "${q.text}"`);
+  }
+});
+
+test('a source is a real citation or nothing at all', () => {
+  // The page prints the author alone when the source is empty. A vague source
+  // is worse than none: it looks like a citation and cannot be checked.
+  const vague = /^(attributed|unknown|anonymous|various|internet|unsourced|probably)\b/i;
+  for (const q of library.quotes) {
+    assert.equal(typeof q.source, 'string', `source must be a string: "${q.text}"`);
+    if (q.source) {
+      assert.doesNotMatch(q.source, vague, `vague source on "${q.text}"`);
+      assert.ok(q.source.trim().length > 3, `source too short to be a citation: "${q.text}"`);
+    }
+  }
+});
+
+test('no quote appears twice, by text or by author-and-opening', () => {
+  const texts = library.quotes.map((q) => q.text.trim().toLowerCase());
+  assert.equal(new Set(texts).size, texts.length, 'a quote is repeated verbatim');
+  const openings = library.quotes.map((q) => `${q.author}|${q.text.slice(0, 40).toLowerCase()}`);
+  assert.equal(new Set(openings).size, openings.length, 'two quotes open identically');
+});
+
+test('the rotation reaches every quote and does not repeat within a fortnight', () => {
+  const seen = new Map();
+  let tooSoon = 0;
+  for (let day = 0; day < 365; day += 1) {
+    const i = day % library.quotes.length;
+    if (seen.has(i) && day - seen.get(i) < 14) tooSoon += 1;
+    seen.set(i, day);
+  }
+  assert.equal(seen.size, library.quotes.length, 'some quotes are never shown');
+  assert.equal(tooSoon, 0, 'a quote came back within a fortnight');
+});
