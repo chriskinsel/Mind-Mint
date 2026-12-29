@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-29T22:52:59.642Z",
+    "generatedAt": "2026-12-29T23:20:00.825Z",
     "edition": "Tuesday, December 29, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -11,6 +11,7 @@
     },
     "dataMode": "sample",
     "sampleSections": [
+      "quotes",
       "movers"
     ],
     "today": "2026-12-29",
@@ -59,8 +60,8 @@
   "weather": {
     "location": "Charleston, South Carolina",
     "now": {
-      "temp": 46,
-      "feelsLike": 40,
+      "temp": 45,
+      "feelsLike": 39,
       "condition": "Clear",
       "icon": "clear"
     },
@@ -117,10 +118,10 @@
   },
   "markets": {
     "status": "closed",
-    "statusNote": "US equities closed. Next session Monday.",
+    "statusNote": "US equities closed. Next session Wednesday.",
     "nextEvent": {
       "label": "Opening bell",
-      "at": "2026-12-28T14:30:00Z"
+      "at": "2026-12-30T14:30:00.000Z"
     },
     "tape": [
       {
@@ -361,233 +362,93 @@
   "watchlist": [
     {
       "symbol": "AAPL",
-      "name": "Apple",
-      "last": 343.4,
-      "change": -0.36,
-      "changePct": -0.1,
-      "monthPct": -4.22,
-      "spark": [
-        351.19,
-        350.95,
-        346.85,
-        345.87,
-        349.46,
-        354.05,
-        352.27,
-        341.43,
-        338.65,
-        332.67,
-        327.68,
-        326.57,
-        328.73,
-        337.76,
-        342.01,
-        341.54,
-        342.43,
-        345.67,
-        343.76,
-        343.4
-      ],
+      "name": "AAPL",
+      "last": null,
+      "change": null,
+      "changePct": null,
+      "monthPct": null,
+      "spark": [],
       "note": "Apple.",
       "trigger": null,
+      "awaitingPrices": true,
       "inTheNews": []
     },
     {
       "symbol": "TSLA",
-      "name": "Tesla",
-      "last": 384.24,
-      "change": -1.59,
-      "changePct": -0.41,
-      "monthPct": -3.94,
-      "spark": [
-        424.46,
-        424.59,
-        424.76,
-        410.65,
-        368.12,
-        364.7,
-        349.02,
-        347.87,
-        349.17,
-        362.57,
-        366.18,
-        363.56,
-        376.03,
-        393.33,
-        391.54,
-        392.16,
-        394.02,
-        393.52,
-        385.83,
-        384.24
-      ],
+      "name": "TSLA",
+      "last": null,
+      "change": null,
+      "changePct": null,
+      "monthPct": null,
+      "spark": [],
       "note": "Tesla.",
       "trigger": null,
+      "awaitingPrices": true,
       "inTheNews": []
     },
     {
       "symbol": "SPCX",
-      "name": "SpaceX",
-      "last": 154.5,
-      "change": 0.03,
-      "changePct": 0.02,
-      "monthPct": 15.65,
-      "spark": [
-        137.5,
-        139.87,
-        138.74,
-        132.01,
-        128.2,
-        135.13,
-        137.98,
-        139.22,
-        144.76,
-        146.95,
-        149.25,
-        147.21,
-        152.41,
-        154,
-        151.77,
-        150.35,
-        154.91,
-        155.15,
-        154.47,
-        154.5
-      ],
+      "name": "SPCX",
+      "last": null,
+      "change": null,
+      "changePct": null,
+      "monthPct": null,
+      "spark": [],
       "note": "SpaceX. Listed on Nasdaq 12 June 2026.",
       "trigger": null,
+      "awaitingPrices": true,
       "inTheNews": []
     },
     {
       "symbol": "NVDA",
-      "name": "Nvidia",
-      "last": 140.11,
-      "change": -1.74,
-      "changePct": -1.23,
-      "monthPct": -6.9,
-      "spark": [
-        156.67,
-        151.72,
-        150.57,
-        138.81,
-        130.87,
-        129.86,
-        132.82,
-        125.57,
-        127.53,
-        123.62,
-        119.22,
-        123.28,
-        137.77,
-        141.22,
-        141.44,
-        134.93,
-        140.81,
-        141.83,
-        141.85,
-        140.11
-      ],
+      "name": "NVDA",
+      "last": null,
+      "change": null,
+      "changePct": null,
+      "monthPct": null,
+      "spark": [],
       "note": "Nvidia.",
       "trigger": null,
+      "awaitingPrices": true,
       "inTheNews": []
     },
     {
       "symbol": "ANT",
-      "name": "Anthropic",
-      "last": 150.34,
-      "change": -3.82,
-      "changePct": -2.48,
-      "monthPct": 63.63,
-      "spark": [
-        110.76,
-        111.78,
-        121.04,
-        126,
-        115.68,
-        116.8,
-        118.47,
-        116.2,
-        121.64,
-        123.21,
-        129.22,
-        131.4,
-        137.5,
-        155.07,
-        148.5,
-        137.85,
-        152.91,
-        157.05,
-        154.16,
-        150.34
-      ],
+      "name": "ANT",
+      "last": null,
+      "change": null,
+      "changePct": null,
+      "monthPct": null,
+      "spark": [],
       "note": "Anthropic. Listed on Nasdaq 19 November 2026.",
       "trigger": null,
+      "awaitingPrices": true,
       "inTheNews": []
     },
     {
       "symbol": "SPY",
-      "name": "S&P 500",
-      "last": 736.27,
-      "change": -2.31,
-      "changePct": -0.31,
-      "monthPct": 1.09,
-      "spark": [
-        739.05,
-        738.86,
-        739.18,
-        728.08,
-        721.14,
-        724.36,
-        724.75,
-        703.5,
-        705.29,
-        697.43,
-        688.57,
-        696.15,
-        719.14,
-        727.39,
-        731.48,
-        728.7,
-        734.44,
-        740.23,
-        738.58,
-        736.27
-      ],
+      "name": "SPY",
+      "last": null,
+      "change": null,
+      "changePct": null,
+      "monthPct": null,
+      "spark": [],
       "note": "S&P 500. The broad US market in one ticker.",
       "trigger": null,
+      "awaitingPrices": true,
       "inTheNews": []
     },
     {
       "symbol": "QQQ",
-      "name": "Nasdaq 100",
-      "last": 674.72,
-      "change": -3.95,
-      "changePct": -0.58,
-      "monthPct": 3.65,
-      "spark": [
-        670.01,
-        666.26,
-        672.16,
-        654.41,
-        644.16,
-        649.73,
-        653.69,
-        632.6,
-        640.57,
-        631.8,
-        626.53,
-        638.94,
-        667.39,
-        677.9,
-        677.99,
-        669.19,
-        677.26,
-        680.84,
-        678.67,
-        674.72
-      ],
+      "name": "QQQ",
+      "last": null,
+      "change": null,
+      "changePct": null,
+      "monthPct": null,
+      "spark": [],
       "note": "Nasdaq 100. Tech-weighted.",
       "trigger": null,
+      "awaitingPrices": true,
       "inTheNews": []
     }
   ],
@@ -939,6 +800,38 @@
           "source": "WSJ Markets"
         }
       ]
+    },
+    {
+      "line": "SpaceX made Future Ventures’ investors a lot of money. Now they want more.",
+      "written": false,
+      "publishers": [
+        "TechCrunch"
+      ],
+      "pieces": 1,
+      "newest": "2026-12-29T19:44:30.000Z",
+      "sources": [
+        {
+          "headline": "SpaceX made Future Ventures’ investors a lot of money. Now they want more.",
+          "url": "https://techcrunch.com/2026/12/29/spacex-made-future-ventures-investors-a-lot-of-money-now-they-want-more/",
+          "source": "TechCrunch"
+        }
+      ]
+    },
+    {
+      "line": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+      "written": false,
+      "publishers": [
+        "TechCrunch"
+      ],
+      "pieces": 1,
+      "newest": "2026-12-29T16:05:00.000Z",
+      "sources": [
+        {
+          "headline": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+          "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+          "source": "TechCrunch"
+        }
+      ]
     }
   ],
   "stories": [
@@ -1066,7 +959,7 @@
       "excerpt": "Download your free scaling roadmap: https://link.acquisition.com/roadmap-pod Alex Hormozi made $106 million in one weekend, and that was still less than the $250 million a year his holding company brings in. He explains why getting customers to stay beats getting more of them,…",
       "notes": "Download your free scaling roadmap: Alex Hormozi made $106 million in one weekend, and that was still less than the $250 million a year his holding company brings in. He explains why getting customers to stay beats getting more of them, and why he looks for businesses that keep at least 90% of their revenue each year. He then breaks down how the cost of one customer turns into business value, with or without investors. He also covers how to protect that math from rising costs and hiring bottlenecks. In this episode 00:00 The biggest lie in business: more customers means more money 01:54 Permanent revenue: find a business that keeps 90% every year 04:54 The wealth equation: turn customer cost into business value 09:41 How three funding rounds take a $10M business to $480M on paper 13:37 No investors? How the same math works when you bootstrap 17:18 Protect…",
       "durationMinutes": 24,
-      "takeaway": "Businesses that keep at least 90% of their revenue each year build wealth faster than those that chase new customers."
+      "takeaway": "Businesses that keep 90% of their revenue each year beat those that must constantly win new customers."
     },
     {
       "id": "v3",
@@ -1108,7 +1001,7 @@
       "excerpt": ">Join Jocko Underground Full Episodes< Whether to tell a friend that his wife may be cheating on him. Dealing with an aggressive neighbor and knowing when physical confrontation is justified. Starting Jiu-Jitsu with a demanding job, family obligations, and limited training time.…",
       "notes": ">Join Jocko Underground Full Episodes< Whether to tell a friend that his wife may be cheating on him. Dealing with an aggressive neighbor and knowing when physical confrontation is justified. Starting Jiu-Jitsu with a demanding job, family obligations, and limited training time. Applying leadership principles and Extreme Ownership to raising toddlers. Handling a coworker who repeatedly insults your religion and professional abilities. Support this podcast at — Advertising Inquiries: Privacy & Opt-Out:",
       "durationMinutes": 11,
-      "takeaway": null
+      "takeaway": "Telling a friend his wife may be cheating is a loyalty question, and the episode weighs whether to speak up."
     },
     {
       "id": "v6",
@@ -1122,7 +1015,7 @@
       "excerpt": "Brooks Nader opens up about what it took to build the life she always dreamed of, from growing up in a strict Southern household to giving up a full-ride scholarship to pursue modeling in New York. She reflects on getting married young,…",
       "notes": "Brooks Nader opens up about what it took to build the life she always dreamed of, from growing up in a strict Southern household to giving up a full-ride scholarship to pursue modeling in New York. She reflects on getting married young, why walking away from a good partner was the hardest decision she’s ever made, and what her divorce taught her about love, friendship, and trusting herself. Brooks shares what it’s like building a career alongside her sisters and gets candid about plastic surgery, the pressure to look a certain way, and what she’s looking for in a relationship now. She also reveals her biggest dating green flags and icks, She also reveals her biggest dating green flags and icks and gives a glimpse into what fans can expect from season two of her reality series, Love Thy Nader. With Love and Gratitude, Jay Shetty Try AG1 Now at…",
       "durationMinutes": 75,
-      "takeaway": "Walking away from a good marriage was harder for Brooks Nader than any other decision she has made."
+      "takeaway": null
     }
   ],
   "challenge": {
@@ -1161,9 +1054,9 @@
     }
   },
   "quote": {
-    "text": "If you are distressed by anything external, the pain is not due to the thing itself, but to your own estimate of it.",
-    "author": "Marcus Aurelius",
-    "source": "Meditations (Long translation)"
+    "text": "Play long-term games with long-term people.",
+    "author": "Naval Ravikant",
+    "source": "The Almanack of Naval Ravikant"
   },
   "bigIdeas": [
     {
