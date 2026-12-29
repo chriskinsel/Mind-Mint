@@ -140,3 +140,48 @@ test('the rotation reaches every quote and does not repeat within a fortnight', 
   assert.equal(seen.size, library.quotes.length, 'some quotes are never shown');
   assert.equal(tooSoon, 0, 'a quote came back within a fortnight');
 });
+
+/* -------------------------------------------------- trend units and labels -- */
+
+// A trend prints its value with a scale and a suffix, and prints a label under
+// the chart. Nothing made the two agree. "Housing starts" was shown as a bare
+// 1191 under a label reading "thousands, annual rate"; rescaling the value to
+// 1.19M without rewriting that label would have left the page contradicting
+// itself in the same glance, with both halves looking deliberate.
+
+const MAGNITUDE = { K: 'thousand', M: 'million', B: 'billion', T: 'trillion' };
+
+test('a trend label never names a magnitude its suffix disagrees with', () => {
+  for (const t of library.trends) {
+    const named = Object.values(MAGNITUDE).find((word) => new RegExp(word, 'i').test(t.label ?? ''));
+    if (!named) continue;
+    const expected = MAGNITUDE[t.suffix];
+    assert.equal(named, expected,
+      `${t.id}: the label says "${named}" but the suffix is ${JSON.stringify(t.suffix)}`);
+  }
+});
+
+test('a scale and its suffix describe the same step', () => {
+  // 0.001 steps thousands to millions; 0.000001 steps units to millions. Both
+  // are M. What must not happen is a scale that shifts and a suffix that does
+  // not, or the reverse.
+  const STEPS = { K: [0.001], M: [0.001, 0.000001], B: [0.000000001, 0.001], T: [0.000000000001, 0.001] };
+  for (const t of library.trends) {
+    if (!t.suffix) {
+      assert.ok((t.scale ?? 1) === 1,
+        `${t.id}: scaled by ${t.scale} but prints no suffix, so the number loses its units`);
+      continue;
+    }
+    assert.ok(STEPS[t.suffix], `${t.id}: unknown suffix ${JSON.stringify(t.suffix)}`);
+    assert.ok(STEPS[t.suffix].includes(t.scale),
+      `${t.id}: suffix ${t.suffix} with scale ${t.scale} does not describe one step`);
+  }
+});
+
+test('a percentage trend says so once, not twice', () => {
+  for (const t of library.trends) {
+    if (t.unit !== '%') continue;
+    assert.ok(/%/.test(t.label ?? ''), `${t.id}: a percentage whose label never says so`);
+    assert.equal(t.suffix ?? '', '', `${t.id}: a percentage must not also carry a magnitude suffix`);
+  }
+});
