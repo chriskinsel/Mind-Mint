@@ -10,7 +10,7 @@
 // So on a plane you get yesterday's brief rather than a blank page, and on
 // wifi you always get today's.
 
-const VERSION = 'mind-mint-v4';
+const VERSION = 'mind-mint-v5';
 const SHELL = `${VERSION}-shell`;
 const DATA  = `${VERSION}-data`;
 const FONTS = `${VERSION}-fonts`;
@@ -95,18 +95,43 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Everything else of ours: cache first, and navigations fall back to the
-  // shell so a deep link still opens when offline.
+  // Everything else of ours: serve the cached copy at once, and refresh it in
+  // the background for next time. Navigations still fall back to the shell so
+  // a deep link opens when offline.
+  //
+  // This was cache-first — the cached copy was served and nothing ever
+  // refetched it, so the shell only changed when VERSION changed and the
+  // worker reinstalled. That makes correctness depend on remembering to bump
+  // a string by hand, and on 2026-12-29 it was not remembered: index.html,
+  // brief.css and brief.js were rewritten through a whole session's work
+  // while VERSION sat at v4, which would have left every installed copy of
+  // the page showing the old layout indefinitely, with no symptom to notice.
+  //
+  // Reading from the cache first keeps the instant load and the offline
+  // behaviour; revalidating afterwards means a deploy reaches the device on
+  // its own. Each load is internally consistent — the requests for a page go
+  // out together, so they all come from the same generation of the cache, and
+  // the next load gets the new one.
   if (url.origin === self.location.origin) {
-    event.respondWith(
-      caches.match(request).then((hit) =>
-        hit || fetch(request)
-          .then((res) => {
-            if (res.ok) { const copy = res.clone(); caches.open(SHELL).then((c) => c.put(request, copy)); }
-            return res;
-          })
-          .catch(() => (request.mode === 'navigate' ? caches.match('index.html') : Response.error()))
-      )
-    );
+    event.respondWith((async () => {
+      const hit = await caches.match(request);
+
+      const live = fetch(request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL).then((c) => c.put(request, copy));
+          }
+          return res;
+        })
+        .catch(() => (request.mode === 'navigate' ? caches.match('index.html') : Response.error()));
+
+      if (hit) {
+        // Don't let the page's lifetime cut the refresh short.
+        event.waitUntil(live.catch(() => {}));
+        return hit;
+      }
+      return live;
+    })());
   }
 });
