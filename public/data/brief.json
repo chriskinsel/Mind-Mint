@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-12-29T00:04:28.875Z",
-    "edition": "Monday, December 28, 2026",
+    "generatedAt": "2026-12-29T11:27:09.951Z",
+    "edition": "Tuesday, December 29, 2026",
     "brand": {
       "name": "Mind Mint",
       "tagline": "Refresh your mind.",
@@ -13,7 +13,7 @@
     "sampleSections": [
       "quotes"
     ],
-    "today": "2026-12-28",
+    "today": "2026-12-29",
     "topics": [
       {
         "id": "markets",
@@ -57,59 +57,59 @@
   "weather": {
     "location": "Nashville, Tennessee",
     "now": {
-      "temp": 41,
-      "feelsLike": 37,
+      "temp": 38,
+      "feelsLike": 33,
       "condition": "Overcast",
       "icon": "cloudy"
     },
     "today": {
       "high": 43,
-      "low": 37,
-      "precipChance": 0,
+      "low": 34,
+      "precipChance": 2,
       "sunrise": "6:57a",
-      "sunset": "4:40p",
-      "summary": "Steady around 43°. Dry all week."
+      "sunset": "4:41p",
+      "summary": "Warming to 43°. Dry until Friday."
     },
     "days": [
       {
-        "date": "2026-12-29",
-        "high": 42,
-        "low": 31,
-        "precipChance": 5,
-        "condition": "Overcast",
-        "icon": "cloudy"
-      },
-      {
         "date": "2026-12-30",
-        "high": 46,
-        "low": 31,
+        "high": 42,
+        "low": 33,
         "precipChance": 0,
-        "condition": "Overcast",
-        "icon": "cloudy"
+        "condition": "Fog",
+        "icon": "fog"
       },
       {
         "date": "2026-12-31",
         "high": 52,
         "low": 35,
-        "precipChance": 3,
-        "condition": "Clear",
-        "icon": "clear"
+        "precipChance": 1,
+        "condition": "Overcast",
+        "icon": "cloudy"
       },
       {
         "date": "2027-01-01",
-        "high": 55,
-        "low": 39,
-        "precipChance": 24,
-        "condition": "Cloudy",
-        "icon": "cloudy"
+        "high": 50,
+        "low": 41,
+        "precipChance": 40,
+        "condition": "Drizzle",
+        "icon": "rain"
       },
       {
         "date": "2027-01-02",
-        "high": 55,
-        "low": 50,
-        "precipChance": 24,
-        "condition": "Cloudy",
-        "icon": "cloudy"
+        "high": 57,
+        "low": 49,
+        "precipChance": 40,
+        "condition": "Light drizzle",
+        "icon": "rain"
+      },
+      {
+        "date": "2027-01-03",
+        "high": 60,
+        "low": 53,
+        "precipChance": 31,
+        "condition": "Light drizzle",
+        "icon": "rain"
       }
     ]
   },
@@ -1022,26 +1022,26 @@
   "stories": [
     {
       "id": "s1",
-      "topic": "geopolitics",
+      "topic": "markets",
       "weight": "lead",
-      "source": "NPR",
-      "url": "https://www.npr.org/2026/12/28/nx-s1-6094113/cubans-in-florida-rejoice-see-glimmer-of-hope-in-us-strike",
-      "publishedAt": "2026-12-28T23:12:47.000Z",
+      "source": "WSJ Markets",
+      "url": "https://www.wsj.com/finance/investing/the-wall-street-capital-bonanza-is-about-to-get-more-intense-b6ff3cb6?mod=rss_markets_main",
+      "publishedAt": "2026-12-29T10:30:00.000Z",
       "readMinutes": null,
-      "headline": "Cubans in Florida rejoice, see glimmer of hope in US strike",
-      "summary": "Hundreds of Cubans gathered in the streets of Little Havana in Miami to celebrate the U.S. attack on a military installation in Cuba. Many in the diaspora have long despaired that the U.S. has not taken more steps to bring down the Communist-led government.",
+      "headline": "The Wall Street Capital Bonanza Is About to Get More Intense",
+      "summary": "The markets absorbed trillions in stocks, corporate bonds and Treasurys thanks to the AI boom. Another deluge of new issuance will test their limits.",
       "whyItMatters": null
     },
     {
       "id": "s2",
-      "topic": "markets",
+      "topic": "geopolitics",
       "weight": "lead",
-      "source": "WSJ Markets",
-      "url": "https://www.wsj.com/finance/stocks/u-s-stocks-decline-slightly-after-cuba-strike-2604b96a?mod=rss_markets_main",
-      "publishedAt": "2026-12-28T21:39:00.000Z",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/29/nx-s1-6093912/china-us-export-control-response",
+      "publishedAt": "2026-12-29T10:00:00.000Z",
       "readMinutes": null,
-      "headline": "U.S. Stocks Decline Slightly After Cuba Strike",
-      "summary": "U.S. stocks ended modestly lower, as investors hope a U.S. strike on Cuba overnight won’t evolve into a bigger conflict.",
+      "headline": "China may prioritize relationship despite rhetoric on U.S. export-control bills",
+      "summary": "A long-time former Chinese envoy to the U.S. tells NPR that Beijing may push back against U.S. tech export controls, while preserving stability in relationship.",
       "whyItMatters": null
     },
     {
@@ -1049,77 +1049,116 @@
       "topic": "markets",
       "weight": "standard",
       "source": "WSJ Markets",
-      "url": "https://www.wsj.com/finance/jgbs-consolidate-amid-year-end-holiday-thinned-trade-a2044180?mod=rss_markets_main",
-      "publishedAt": "2026-12-28T21:14:00.000Z",
+      "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-29-2026?mod=rss_markets_main",
+      "publishedAt": "2026-12-29T09:59:19.000Z",
       "readMinutes": null,
-      "headline": "U.S. Treasury Yields Steady Amid U.S. Strike on Cuba",
-      "summary": "Treasury yields were little changed as investors avoided riskier trades following a strike on a Cuban military facility.",
+      "headline": "Stock Market Today: Treasury Yields Rise as Investors Shrug Off Cuba Strikes",
+      "summary": "High borrowing costs and uncertainty around the fate of the AI trade weigh on stocks",
       "whyItMatters": null
     },
     {
       "id": "s4",
-      "topic": "geopolitics",
+      "topic": "politics",
       "weight": "standard",
       "source": "NPR",
-      "url": "https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba",
-      "publishedAt": "2026-12-28T16:42:44.000Z",
+      "url": "https://www.npr.org/2026/12/29/nx-s1-6068146/what-the-first-muslim-u-s-senator-will-mean-to-these-american-muslims",
+      "publishedAt": "2026-12-29T10:00:00.000Z",
       "readMinutes": null,
-      "headline": "Photos: See the aftermath and reaction to U.S. strikes on Cuba",
-      "summary": "President Trump said the U.S. military attacked and destroyed a Cuban drone facility and naval shipyard at the port of Havana.",
+      "headline": "What the first Muslim U.S. senator will mean to these American Muslims",
+      "summary": "When the new Congress convenes on Jan. 3, Abdul El-Sayed will be sworn in as the new U.S. senator from Michigan. He'll be the first Muslim American to serve in the Senate.",
       "whyItMatters": null
     },
     {
       "id": "s5",
-      "topic": "politics",
+      "topic": "national",
       "weight": "standard",
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/articles/c3lyyerrvewqo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-28T20:12:48.000Z",
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/politics/trumps-havana-strike-lights-fuse-war-powers-showdown",
+      "publishedAt": "2026-12-29T10:00:38.000Z",
       "readMinutes": null,
-      "headline": "Trump chose a limited strike on Cuba - but what comes next is unclear",
-      "summary": "The US president's rationale for the attack will be tested in the weeks ahead, writes Washington correspondent Daniel Bush.",
+      "headline": "Trump's Havana strike lights fuse on war powers showdown",
+      "summary": "Pete Hegseth says U.S. strikes destroyed Cuban attack drones threatening the homeland, as legal experts clash over Donald Trump's Article II war powers.",
       "whyItMatters": null
     },
     {
       "id": "s6",
-      "topic": "national",
+      "topic": "geopolitics",
       "weight": "standard",
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/videos/cjg44596rw00o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-28T14:45:48.000Z",
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/politics/leftist-latin-american-leaders-vested-interest-cuba-regimes-survival-expert-warns",
+      "publishedAt": "2026-12-29T10:00:34.000Z",
       "readMinutes": null,
-      "headline": "'Freedom': People in Miami's Little Havana celebrate US strike on Cuba",
-      "summary": "Crowds gathered overnight in Miami's Little Havana neighbourhood.",
+      "headline": "Leftist Latin American leaders have ‘vested interest’ in Cuba regime’s survival, expert warns",
+      "summary": "Javier Milei praised the U.S. military strikes on Havana as \"EXCELENTE\" on X, while Latin American leaders remain sharply divided over the attack on Cuba.",
       "whyItMatters": null
     },
     {
       "id": "s7",
-      "topic": "tech",
+      "topic": "national",
       "weight": "standard",
       "source": "WSJ Tech",
-      "url": "https://www.wsj.com/tech/ai/ais-impact-on-jobs-is-becoming-clearer-14191e1a?mod=rss_Technology",
-      "publishedAt": "2026-12-28T19:05:00.000Z",
+      "url": "https://www.wsj.com/health/pharma/why-scientists-see-promise-for-alzheimers-breakthroughs-after-years-of-failures-d618cd16?mod=rss_Technology",
+      "publishedAt": "2026-12-29T11:00:00.000Z",
       "readMinutes": null,
-      "headline": "AI’s Impact on Jobs Is Becoming Clearer",
-      "summary": "Senior workers are winning, junior workers are losing. Here’s what we’ve learned about how AI is remaking the labor market and what that means for 2027.",
+      "headline": "Why Scientists See Promise for Alzheimer’s Breakthroughs After Years of Failures",
+      "summary": "Researchers are pushing ahead with a new suite of treatments that target different aspects of the disease.",
       "whyItMatters": null
     },
     {
       "id": "s8",
-      "topic": "tech",
+      "topic": "politics",
       "weight": "standard",
-      "source": "TechCrunch",
-      "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
-      "publishedAt": "2026-12-28T22:30:28.000Z",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c3lyyerrvewqo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T02:51:30.000Z",
       "readMinutes": null,
-      "headline": "AI’s gift to workers in 2027 could be more security holes to patch",
-      "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
+      "headline": "Trump chose a limited strike on Cuba - but what comes next is unclear",
+      "summary": "The US president's rationale for the attack will be tested in the weeks ahead, writes Washington correspondent Daniel Bush.",
       "whyItMatters": null
     }
   ],
   "voices": [
     {
       "id": "v1",
+      "kind": "podcast",
+      "author": "Codie Sanchez",
+      "handle": "",
+      "outlet": "BigDeal",
+      "publishedAt": "2026-12-29T09:30:00.000Z",
+      "url": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/chrt.fm/track/33A3GE/pdrl.fm/e4c771/pscrb.fm/rss/p/traffic.megaphone.fm/RAHRN7420736822.mp3",
+      "title": "The 3 Best Businesses to Buy in 2027 | Bobby Graham",
+      "excerpt": "Ready to be your own boss? Explore thousands of small businesses for sale across the country, with the data to help you evaluate them: bizscout.com/buy-a-business Bobby Graham is the president of BizScout, the world's second largest business buying marketplace. In this episode,…",
+      "durationMinutes": 47,
+      "takeaway": null
+    },
+    {
+      "id": "v2",
+      "kind": "podcast",
+      "author": "Alex Hormozi",
+      "handle": "",
+      "outlet": "The Game",
+      "publishedAt": "2026-12-29T09:00:00.000Z",
+      "url": "https://pscrb.fm/rss/p/episode.flightcast.com/01MAZN29ZQRQCCTP0JBJX790D5.mp3",
+      "title": "How to Get So Rich in 2027 That It Feels ILLEGAL | Ep 1024",
+      "excerpt": "Download your free scaling roadmap: https://link.acquisition.com/roadmap-pod Alex Hormozi made $106 million in one weekend, and that was still less than the $250 million a year his holding company brings in. He explains why getting customers to stay beats getting more of them,…",
+      "durationMinutes": 24,
+      "takeaway": null
+    },
+    {
+      "id": "v3",
+      "kind": "podcast",
+      "author": "Gary Brecka",
+      "handle": "",
+      "outlet": "The Ultimate Human",
+      "publishedAt": "2026-12-29T08:30:00.000Z",
+      "url": "https://pscrb.fm/rss/p/mgln.ai/e/p814400/traffic.megaphone.fm/UHLLC1280786220.mp3",
+      "title": "334. Jonah Kest: The Back Door to Your Nervous System Is Your Breath",
+      "excerpt": "Your breath is one of the few things your body does on its own that you can also control. Yoga teacher Jonah Kest joins Gary Brecka to share why we over breathe, why slowing down helps, and how simple movement paired with…",
+      "durationMinutes": 50,
+      "takeaway": null
+    },
+    {
+      "id": "v4",
       "kind": "podcast",
       "author": "Andrew Huberman",
       "handle": "",
@@ -1132,7 +1171,7 @@
       "takeaway": null
     },
     {
-      "id": "v2",
+      "id": "v5",
       "kind": "podcast",
       "author": "Jocko Willink",
       "handle": "",
@@ -1145,7 +1184,7 @@
       "takeaway": null
     },
     {
-      "id": "v3",
+      "id": "v6",
       "kind": "podcast",
       "author": "Jay Shetty",
       "handle": "",
@@ -1156,103 +1195,64 @@
       "excerpt": "Brooks Nader opens up about what it took to build the life she always dreamed of, from growing up in a strict Southern household to giving up a full-ride scholarship to pursue modeling in New York. She reflects on getting married young,…",
       "durationMinutes": 75,
       "takeaway": null
-    },
-    {
-      "id": "v4",
-      "kind": "podcast",
-      "author": "Lewis Howes",
-      "handle": "",
-      "outlet": "The School of Greatness",
-      "publishedAt": "2026-12-28T08:00:00.000Z",
-      "url": "https://lewishowes.com/2025",
-      "title": "Build Communication Skills That Make People Like You in 3 Months | Francesca Tighinean",
-      "excerpt": "Ask people to rate their communication skills next to cooking or walking, and conversation is the only one they mark below average. Francesca Tighinean, author of How to Be Magnetic: The Science of Charisma, Attraction, and Human Connection , sat down with…",
-      "durationMinutes": 78,
-      "takeaway": null
-    },
-    {
-      "id": "v5",
-      "kind": "podcast",
-      "author": "Steven Bartlett",
-      "handle": "",
-      "outlet": "The Diary Of A CEO",
-      "publishedAt": "2026-12-28T06:00:00.000Z",
-      "url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/1390/claritaspod.com/measure/p.podderapp.com/2544644999/mgln.ai/e/1651/arttrk.com/p/DM22A/episode.flightcast.com/01MA0DH106YDQ4V8PZK35P5DJY.mp3",
-      "title": "Dopamine Detox: How To Fix Your Dopamine in 30 Days | Dr Anna Lembke",
-      "excerpt": "Why does trying harder to control every aspect of your life only leave you feeling more exhausted? Dr Anna Lembke dives into the neuroscience of radical surrender, sharing how letting go of control and healing from grief after the tragic loss of…",
-      "durationMinutes": 114,
-      "takeaway": null
-    },
-    {
-      "id": "v6",
-      "kind": "podcast",
-      "author": "Chris Williamson",
-      "handle": "",
-      "outlet": "Modern Wisdom",
-      "publishedAt": "2026-12-28T06:00:00.000Z",
-      "url": "https://prfx.byspotify.com/e/pscrb.fm/rss/p/claritaspod.com/measure/traffic.megaphone.fm/SIXMSB5772853582.mp3",
-      "title": "17 Lessons For 2027 - #1195",
-      "excerpt": "Get my free End Of Year Review Template here - https://chriswillx.com/review/ It’s the end of 2026 and to celebrate I thought I’d run through some of the best lessons I’ve picked up over the last 12 months. This year has had over…",
-      "durationMinutes": 79,
-      "takeaway": null
     }
   ],
   "challenge": {
-    "id": "ownership",
+    "id": "attention",
     "steelman": {
-      "consensus": "Buying a small business is a smarter path to wealth than a salary.",
-      "claim": "For most people it is a worse one.",
-      "theOtherSide": "The returns quoted are survivorship. Buying a business means buying a job with leverage attached, and the skills that make someone good at their profession are mostly not the skills that make an owner solvent. The failure cases do not post about it, so the base rate looks far better than it is.",
-      "question": "If you bought a business and it needed you sixty hours a week for three years, would that be the outcome you wanted, or the one you tolerated?"
+      "consensus": "Discipline is what separates people who get what they want from people who do not.",
+      "claim": "Environment does more of that work than discipline does.",
+      "theOtherSide": "Willpower is a depleting resource measured in hours; environment operates all day without being spent. The people who look most disciplined have usually engineered situations where the wrong choice is inconvenient. Treating it as a character trait makes it a source of shame rather than a design problem you can solve.",
+      "question": "Name the habit you have been trying hardest to hold. Is it failing because you lack resolve, or because nothing in your day makes it the easy option?"
     },
     "twoTakes": {
-      "subject": "Whether to specialise deeply or stay broadly capable",
+      "subject": "Whether men should talk more about what they are struggling with",
       "sideA": {
-        "label": "Specialise",
-        "text": "Compensation follows scarcity, and scarcity comes from depth. The person who is the best in the building at one valuable thing is hard to replace and easy to price. Breadth is what you buy from other people.",
+        "label": "Yes",
+        "text": "Isolation is measurable and it kills. Men hold fewer close friendships than they did a generation ago and are far likelier to die by suicide. Naming a difficulty out loud is the cheapest available intervention and most men never try it.",
         "source": "Curated"
       },
       "sideB": {
-        "label": "Stay broad",
-        "text": "Depth is a bet that the thing you went deep on stays valuable. Those bets have been losing faster than they used to. The broadly capable person is the one who can see which specialty matters next, and move.",
+        "label": "Not indiscriminately",
+        "text": "Disclosure without a trustworthy audience can make things worse, and 'open up' is advice that ignores whether anyone competent is listening. What most men need is not more talking but one or two relationships where it would be safe, which takes years to build and cannot be substituted with an audience.",
         "source": "Curated"
       }
     },
     "learn": {
-      "term": "Seller financing",
-      "definition": "An arrangement where the seller of a business accepts payment over time out of the business's own cash flow, rather than being paid in full at closing.",
-      "why": "It is the mechanism behind most small acquisitions, and it quietly transfers risk: the seller keeps exposure to whether the business survives you.",
-      "example": "A buyer putting 10% down and paying the rest over seven years is, in effect, asking the seller to underwrite them instead of a bank."
+      "term": "Hedonic adaptation",
+      "definition": "The tendency to return to a stable baseline of wellbeing after a change in circumstances, good or bad.",
+      "why": "It explains why the raise, the house and the win all stop registering sooner than expected, and why plans built on arriving somewhere tend to disappoint.",
+      "example": "Lottery winners and people who become paralysed both drift back toward their prior baseline within roughly a year, though not all the way."
     },
     "number": {
-      "value": "7.21%",
-      "asOf": "2026-12-24",
-      "label": "Average 30-year fixed mortgage rate",
-      "context": "The number that decides who can afford to move. It tracks the 10-year Treasury far more closely than it tracks the Fed, which is why a rate cut does not automatically make a house affordable.",
-      "source": "FRED series MORTGAGE30US"
+      "value": "4.0%",
+      "asOf": "2026-11-01",
+      "label": "US unemployment rate",
+      "context": "A single national figure hides almost everything that matters about it: who is out of work, for how long, and in which places. A low average can sit on top of a very uneven map.",
+      "source": "FRED series UNRATE"
     }
   },
   "quote": {
-    "text": "You can't predict. You can prepare.",
-    "author": "Howard Marks",
-    "source": "Memo title, 2001"
+    "text": "If you are distressed by anything external, the pain is not due to the thing itself, but to your own estimate of it.",
+    "author": "Marcus Aurelius",
+    "source": "Meditations (Long translation)"
   },
   "bigIdeas": [
     {
-      "id": "second-order",
-      "title": "Second-order thinking",
-      "claim": "Being right isn't enough. You have to be right about something the crowd has wrong.",
-      "explain": "First-order thinking says: this is a good company, so I'll buy it. Second-order thinking asks: everyone already knows it's a good company, so what is in the price, and what would have to be true for it to be mispriced anyway? If your view and the consensus are the same, you can be completely correct and still make nothing.",
-      "origin": "Howard Marks, The Most Important Thing",
-      "soWhat": "Before you act on a thesis, write down what the market believes instead. If you can't state the other side, you don't have a position — you have an opinion everyone shares."
+      "id": "time-horizon",
+      "title": "Time-horizon arbitrage",
+      "claim": "Your only durable edge over professionals is that nobody can fire you.",
+      "explain": "A fund manager with a bad year loses clients, so they can't hold a position through two years of being wrong even when they're right. You can. That structural impatience is a real, persistent inefficiency, and it is almost the only one available to an individual. Every other edge — information, speed, modelling — belongs to people with more of it than you.",
+      "origin": "Widely discussed; the clearest versions come from Ben Inker at GMO and from Marks's work on cycles",
+      "soWhat": "Stop competing where you lose. You will not out-trade a hedge fund on a quarter. You can out-wait one on a decade. Build the portfolio that lets you actually do that, which mostly means not needing the money."
     },
     {
-      "id": "reflexivity",
-      "title": "Reflexivity",
-      "claim": "Prices don't just reflect fundamentals. They change them.",
-      "explain": "A rising stock price lets a company raise cheap capital, hire better people and buy competitors — which genuinely improves the fundamentals that justified the price. It runs in reverse too: a falling price raises borrowing costs and drives away customers. The feedback loop means there is no fixed 'true value' sitting underneath, waiting to be discovered.",
-      "origin": "George Soros, The Alchemy of Finance",
-      "soWhat": "In any business that depends on continuous access to capital — banks, REITs, high-growth tech, anything leveraged — the price is part of the fundamentals. Treat a sustained decline as information, not just noise."
+      "id": "convexity",
+      "title": "Convexity",
+      "claim": "Prefer bets where you know the worst case and don't know the best.",
+      "explain": "A convex position loses a little when wrong and gains a lot when right. The asymmetry matters more than the probability: you can be wrong most of the time and still come out well ahead. Its opposite — collecting small steady gains while carrying an unbounded loss — feels safe right up until the day it isn't.",
+      "origin": "Nassim Taleb, Antifragile",
+      "soWhat": "Audit each holding for which shape it has. Anything that pays you reliably and could lose everything at once deserves far more scrutiny than its track record suggests."
     }
   ]
 }
