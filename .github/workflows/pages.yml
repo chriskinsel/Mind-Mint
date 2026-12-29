@@ -1,8 +1,12 @@
-# Builds the brief and publishes public/ to GitHub Pages.
+# Publishes public/ to GitHub Pages, exactly as committed.
 #
-# Runs on every push to main, so the site always matches the code. The
-# scheduled rebuild in brief.yml commits a fresh brief.json each morning,
-# which lands on main and triggers this.
+# It used to run the build first. That was wrong twice over: this job has no
+# credentials, so it rebuilt the brief without them and published a worse one
+# over the good brief.json that brief.yml had just committed — borrowed
+# headlines in place of written ones. And it cannot be what publishes the
+# morning brief anyway: GitHub suppresses workflow runs from commits a
+# workflow pushed, so brief.yml's commit never reached here. brief.yml now
+# deploys its own build, and this handles pushes of the code.
 #
 # The configure-pages step switches Pages on by itself. If that is blocked,
 # do it by hand once:
@@ -20,10 +24,12 @@ permissions:
   pages: write
   id-token: write
 
-# Never let two deploys race. Finish the one in flight, drop the rest.
+# Never let two deploys race. Queued rather than cancelled: the morning
+# brief's deploy shares this group, and a push arriving at the wrong moment
+# must not throw it away.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -33,14 +39,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      # No dependencies to install — the build is plain Node.
-      - name: Build the brief
-        run: npm run build
 
       # enablement lets the action switch Pages on itself if it isn't already,
       # so the first run after a fresh clone doesn't fail on a missing site.

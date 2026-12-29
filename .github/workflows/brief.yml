@@ -3,8 +3,10 @@
 # Enabled now that weather is a real source, so each run genuinely produces
 # a different file. The commit step is a no-op on any day nothing changed.
 #
-# A push to main here also triggers the Pages deploy, so the new brief is
-# live a minute or so after this finishes.
+# It also deploys the result itself. The commit it makes cannot trigger the
+# Pages workflow — GitHub suppresses runs from commits a workflow pushed, to
+# stop loops — so leaving the deploy to that workflow meant each morning's
+# brief sat on main undeployed until something else happened to push.
 
 name: Build the brief
 
@@ -19,8 +21,10 @@ permissions:
   contents: write
   # Lets this run ask GitHub for a signed token saying which repository and
   # branch it is. That token is what the Claude credential is traded for, so
-  # without this line the summaries go unwritten.
+  # without this line the summaries go unwritten. The Pages deploy below uses
+  # the same permission for its own purposes.
   id-token: write
+  pages: write
 
 jobs:
   build:
@@ -74,3 +78,28 @@ jobs:
           git add data/prices.json || true
           git diff --staged --quiet || git commit -m "Brief for $(date -u +%Y-%m-%d)"
           git push
+
+      # Publishes the brief this run just produced, straight from the working
+      # directory. Nothing is rebuilt and nothing is checked out again, so what
+      # reaches the page is exactly what was committed a step ago.
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Shared with the Pages workflow so the two never deploy at once.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
