@@ -1,0 +1,109 @@
+// Writes the one-line event summaries.
+//
+// This is the part of the brief that cannot be assembled from other people's
+// words. A morning's coverage of one event is mostly follow-up — "what's
+// next", "how Americans feel", "what remains unanswered" — all of which assume
+// the reader already knows what happened. Testing the extractive approach
+// against a real morning made that plain: the best available line for the Cuba
+// strike was "Trump chose a limited strike on Cuba - but what comes next is
+// unclear", which carries the fact but buries it in the analysis the reader
+// asked not to get.
+//
+// So a model reads each cluster and states the event. It runs once per build,
+// on a GitHub runner, with the key held in Actions secrets. If no key is set
+// the brief falls back to extraction and says which it used, because a reader
+// should be able to tell a written summary from a borrowed headline.
+
+const ENDPOINT = 'https://api.anthropic.com/v1/messages';
+const MODEL = 'claude-haiku-5-5';
+
+// Deliberately narrow. The instruction is not "summarise" — a summary invites
+// context and consequence — but "state what happened", which is what was asked
+// for and is also the thing least likely to go wrong unsupervised.
+export const SYSTEM = [
+  'You turn clusters of news headlines into one plain sentence stating what happened.',
+  '',
+  'Rules, in order of importance:',
+  '1. State only events. No consequences, no reactions, no analysis, no predictions.',
+  '2. Only what the headlines support. Never add a detail they do not contain.',
+  '3. One sentence, under 15 words, past tense, plain words.',
+  '4. No outlet names, no bylines, no "reportedly", no hedging.',
+  '5. If the headlines do not agree on a single event, describe the one most of',
+  '   them share and ignore the rest.',
+  '',
+  'Examples of the register wanted:',
+  '  "The US carried out limited airstrikes on Cuba."',
+  '  "The Federal Reserve held interest rates steady."',
+  '  "Anthropic listed on the Nasdaq."',
+  '',
+  'Write the sentence and nothing else. No preamble, no quotation marks.'
+].join('\n');
+
+export function promptFor(group) {
+  const lines = group
+    .slice(0, 8)
+    .map((s) => `- ${s.headline}`)
+    .join('\n');
+  return `Headlines about one event:\n\n${lines}\n\nState what happened.`;
+}
+
+// A model asked for one sentence will occasionally hand back a preamble or
+// wrap the line in quotes. Taking the first sentence and stripping the
+// furniture is cheaper and more reliable than asking it again.
+export function tidy(text = '') {
+  let out = String(text).trim().replace(/^["'\u201c]|["'\u201d]$/g, '').trim();
+  // Matched as whole lead-in phrases. A looser rule that stripped anything
+  // before a colon would also eat "Cuba: US strikes hit three sites", where the
+  // prefix is part of the sentence.
+  out = out
+    .replace(/^here(?:'s| is)?(?: the)?\s+(?:summary|sentence|line|event|answer)\s*:\s*/i, '')
+    .replace(/^(?:summary|event|answer|output)\s*:\s*/i, '')
+    .trim();
+  const stop = out.search(/[.!?](\s|$)/);
+  if (stop > 0) out = out.slice(0, stop + 1);
+  if (out && !/[.!?]$/.test(out)) out += '.';
+  return out.length > 2 ? out : '';
+}
+
+export async function writeLine(group, { key, fetchImpl = fetch, model = MODEL } = {}) {
+  const res = await fetchImpl(ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-api-key': key,
+      'anthropic-version': '2023-06-01'
+    },
+    body: JSON.stringify({
+      model,
+      max_tokens: 100,
+      system: SYSTEM,
+      messages: [{ role: 'user', content: promptFor(group) }]
+    })
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    throw new Error(`HTTP ${res.status}${detail ? `: ${detail.slice(0, 160)}` : ''}`);
+  }
+  const body = await res.json();
+  const text = (body?.content ?? []).map((b) => b?.text ?? '').join(' ');
+  const line = tidy(text);
+  if (!line) throw new Error('empty summary');
+  return line;
+}
+
+// One cluster failing costs that cluster its written line, not the section:
+// it keeps the extracted headline and is marked as such.
+export async function writeLines(events, { key, fetchImpl = fetch, model = MODEL, limit = 8 } = {}) {
+  if (!key) throw new Error('no API key for summaries');
+  const out = [];
+  for (const event of events.slice(0, limit)) {
+    try {
+      out.push({ ...event, line: await writeLine(event.group, { key, fetchImpl, model }), written: true });
+    } catch (err) {
+      console.warn(`  digest: ${err.message}`);
+      out.push({ ...event, written: false });
+    }
+  }
+  if (!out.some((e) => e.written)) throw new Error('no summary was written');
+  return out;
+}

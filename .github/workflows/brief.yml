@@ -42,6 +42,9 @@ jobs:
           # up to a hundred.
           TWELVEDATA_KEY: ${{ secrets.TWELVEDATA_KEY }}
           FRED_KEY: ${{ secrets.FRED_KEY }}
+          # Writes the one-line event summaries in "What happened". Without it
+          # the section still clusters and ranks, but borrows a headline.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: npm run build
 
       - name: Commit if the brief changed

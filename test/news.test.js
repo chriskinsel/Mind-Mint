@@ -213,7 +213,7 @@ test('one dead feed does not kill the brief', async () => {
     if (url.includes('dead')) throw new Error('ECONNREFUSED');
     return ok(RSS);
   };
-  const stories = await fetchNews(
+  const { stories } = await fetchNews(
     [{ url: 'https://dead.example.com/feed', source: 'Dead' },
      { url: 'https://live.example.com/feed', source: 'Live' }],
     [], { fetchImpl, now: NOW }
@@ -240,10 +240,13 @@ test('every feed failing is an error the build can fall back from', async () => 
 
 test('RSS and Atom feeds merge into one ranked brief', async () => {
   const fetchImpl = async (url) => ok(url.includes('atom') ? ATOM : RSS);
-  const stories = await fetchNews(
+  const { stories, pool } = await fetchNews(
     [{ url: 'https://x/rss', source: 'Wire' }, { url: 'https://x/atom', source: 'Atom Co' }],
     [{ id: 'markets', weight: 3 }, { id: 'tech', weight: 2 }], { fetchImpl, now: NOW }
   );
+  // The pool is everything collected, which the digest clusters; stories is
+  // the ranked selection the page lists.
+  assert.ok(pool.length >= stories.length);
   assert.equal(stories.length, 3, 'two RSS items plus one Atom entry');
   assert.ok(stories.some((s) => s.source === 'Atom Co'));
   assert.ok(stories.every((s) => s.url.startsWith('https://')));

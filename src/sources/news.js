@@ -178,16 +178,60 @@ export const FILLER_TITLES = [
   /^press release/i,
   /\bwhat to watch\b/i,
   /\brecap\b.*:/i,
-  /^(stocks|markets) (to watch|on the move)/i
+  /^(stocks|markets) (to watch|on the move)/i,
+  // Year-end and best-of features. Real work, but not events.
+  /\bour (picks|favou?rites)\b/i,
+  /\bbest (films?|shows?|books?|albums?|games?|tv) of\b/i,
+  /\b(year|decade) in review\b/i
 ];
 
 export function looksLikeFiller(item) {
   return FILLER_TITLES.some((re) => re.test(item.headline || ''));
 }
 
+// Roundup listicles. "The 18 top logistics and industrial startups from
+// Disrupt Battlefield" is a directory entry wearing a headline, and a feed can
+// publish a dozen in a morning, each one clustering with the last.
+export const LISTICLE = /^(the\s+)?\d{1,3}\s+(top|best|biggest|most|worst)\b/i;
+
+// Individual crimes. These are real and they are tragic, and they are not
+// world events: a brief meant to say what happened today should not lead with
+// a single assault in a single town. Matched narrowly, on the grammar of crime
+// reporting, so that policy and war coverage is untouched.
+export const LOCAL_CRIME = [
+  /\b(shot dead|stabbed|strangled|doused)\b/i,
+  /\b(man|woman|mother|father|teen|boy|girl|student|clinician|officer)\b[^.]{0,60}\b(killed|murdered|arrested|charged with|accused of|found dead)\b/i,
+  /\bboyfriend|girlfriend|ex-husband|ex-wife\b[^.]{0,40}\b(set|killed|attacked)\b/i
+];
+
+// Opinion and editorial. Outlets mark these plainly — WSJ prefixes "Opinion |"
+// — and a brief that asks for events rather than views should drop them at the
+// door rather than rank them.
+export const OPINION = [
+  /^opinion\s*[|:]/i,
+  /^(editorial|commentary|review)\s*[|:]/i,
+  /^letters?\s+to\s+the\s+editor/i,
+  /\|\s*opinion\s*$/i
+];
+
+export function looksLikeOpinion(item) {
+  const h = item.headline || '';
+  return OPINION.some((re) => re.test(h)) || /\/opinion\//i.test(item.url || '');
+}
+
+export function looksLikeLocalCrime(item) {
+  const h = item.headline || '';
+  return LOCAL_CRIME.some((re) => re.test(h));
+}
+
+export function looksLikeListicle(item) {
+  return LISTICLE.test(item.headline || '');
+}
+
 export function looksLikeJunk(item, extra = []) {
   const url = (item.url || '').toLowerCase();
-  if (looksLikeFiller(item)) return true;
+  if (looksLikeFiller(item) || looksLikeListicle(item) || looksLikeLocalCrime(item)
+      || looksLikeOpinion(item)) return true;
   return [...JUNK_PATHS, ...extra].some((frag) => url.includes(frag));
 }
 
@@ -375,9 +419,11 @@ export async function fetchNews(feeds = [], topics = [], { fetchImpl = fetch, li
         }
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const { maxAgeHours, tier } = typeof feed === 'string' ? {} : feed;
+      const { maxAgeHours, tier, publisher } = typeof feed === 'string' ? {} : feed;
       collected.push(...parseFeed(await res.text(), name).map((it) => ({
         ...it,
+        // Falls back to the feed's own name, so every item has a publisher.
+        publisher: publisher || name || '',
         ...(Number.isFinite(maxAgeHours) ? { maxAgeHours } : {}),
         ...(Number.isFinite(tier) ? { tier } : {})
       })));
@@ -392,5 +438,9 @@ export async function fetchNews(feeds = [], topics = [], { fetchImpl = fetch, li
   }
   if (failures.length) console.warn(`  news: ${failures.length} feed(s) failed — ${failures.join('; ')}`);
 
-  return selectStories(collected, topics, limit, { now });
+  const selected = selectStories(collected, topics, limit, { now });
+  // The digest clusters the whole morning, not just the handful that survive
+  // selection: an event covered by five outlets loses four of them to the
+  // per-source cap before it is ever seen as one event.
+  return { stories: selected, pool: collected };
 }

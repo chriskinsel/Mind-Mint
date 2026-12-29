@@ -1002,3 +1002,19 @@ body[data-mode="brief"] .idea .why { display: none; }
   color: var(--ink-3);
   font-style: italic;
 }
+
+/* What happened. The line is the content here, so it carries the weight the
+   headline normally would, and the underlying coverage sits in the detail. */
+.digest__line {
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink-1);
+}
+.digest__sources { margin: 0; padding-left: var(--space-4); }
+.digest__sources li { margin-bottom: var(--space-1); font-size: var(--text-sm); }
+.digest__outlet {
+  color: var(--ink-3);
+  font-size: var(--text-xs);
+  margin-left: var(--space-2);
+}

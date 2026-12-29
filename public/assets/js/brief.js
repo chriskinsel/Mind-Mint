@@ -266,6 +266,40 @@ function moverGroup(label, rows, emptyNote) {
   );
 }
 
+function renderDigest(digest) {
+  if (!digest || !digest.length) { $('#digest').hidden = true; return; }
+  $('#digest').hidden = false;
+  $('#digest-body').replaceChildren(...digest.map((e) => {
+    const outlets = e.publishers.length === 1
+      ? e.publishers[0]
+      : `${e.publishers.length} outlets`;
+    return row('digest-row', {
+      trigger: [
+        h('span', { class: 'digest__line' }, e.line),
+        h('span', { class: 'row__meta' },
+          [outlets, e.pieces > 1 ? `${e.pieces} pieces` : null, ago(e.newest)]
+            .filter(Boolean).join(' \u00b7 '))
+      ],
+      detail: [
+        // The underlying coverage, for anyone who wants to go further than the
+        // line. The point of the line is not needing to.
+        h('ul', { class: 'digest__sources' }, ...e.sources.map((s) =>
+          h('li', {},
+            h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.headline),
+            h('span', { class: 'digest__outlet' }, s.source)
+          )
+        )),
+        // Says whether the line was written or borrowed. A reader should be
+        // able to tell a summary from one outlet's headline.
+        e.written === false
+          ? h('p', { class: 'row__source' },
+              'Headline taken from the coverage \u2014 no summary key configured.')
+          : null
+      ]
+    });
+  }));
+}
+
 function renderMovers(movers) {
   // Older cached briefs held a plain array here. Accept both rather than
   // throwing at a visitor whose browser kept yesterday's shape.
@@ -675,6 +709,7 @@ async function boot() {
   renderWeather(brief.weather);
   renderMarkets(brief.markets);
   renderWatchlist(brief.watchlist);
+  renderDigest(brief.digest);
   renderMovers(brief.movers);
   renderHappenings('today');
   renderStories(brief.stories, brief.meta.topics);

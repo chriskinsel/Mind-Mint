@@ -78,6 +78,28 @@ the same one all day, a different one tomorrow. Add your own and delete mine.
 | `npm run serve` | Serves `public/` without rebuilding |
 | `npm start` | Both |
 
+## Turning on the written summaries
+
+The "What happened" section clusters the morning's coverage into events — six
+Cuba pieces from three newsrooms become one event — and then states what
+happened in a single sentence.
+
+The clustering needs no key. The sentence does, because it cannot be extracted:
+by mid-morning the coverage of an event is almost entirely follow-up, and every
+headline assumes you already know what occurred. Tested against a real morning,
+the best line available by extraction was *"Trump chose a limited strike on Cuba
+— but what comes next is unclear"*, which carries the fact buried in the
+analysis the section exists to remove.
+
+So a model writes it, once per build. Add `ANTHROPIC_API_KEY` under
+Settings → Secrets and variables → Actions. It runs on the smallest model, at
+most seven events a morning, roughly a hundred tokens each — fractions of a
+cent a day.
+
+Without the key the section still works: it clusters, ranks and shows the
+plainest headline in each cluster, and says on the row that the line was taken
+from the coverage rather than written.
+
 ## Turning on live prices
 
 Two sections need a key: the watchlist and the movers. Neither key ever reaches

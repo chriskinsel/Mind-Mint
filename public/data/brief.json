@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-29T12:30:50.896Z",
+    "generatedAt": "2026-12-29T17:17:27.064Z",
     "edition": "Tuesday, December 29, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -13,6 +13,7 @@
     "sampleSections": [
       "quotes",
       "movers",
+      "digest",
       "weather"
     ],
     "today": "2026-12-29",
@@ -673,101 +674,167 @@
       "source": "FRED series HOUST"
     }
   ],
+  "digest": [
+    {
+      "line": "Nasdaq Sent Lower By Cuba Strike, Chip Bill",
+      "written": false,
+      "publishers": [
+        "BBC",
+        "Fox News",
+        "WSJ"
+      ],
+      "pieces": 13,
+      "newest": "2026-12-29T15:45:54.000Z",
+      "sources": [
+        {
+          "headline": "'Huge disappointment' or 'very hopeful': How Americans feel about Cuba strikes",
+          "url": "https://www.bbc.co.uk/news/articles/cwj33e3vxmglo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC"
+        },
+        {
+          "headline": "Bombs and severed ties: What's next after US strikes on Cuba?",
+          "url": "https://www.bbc.co.uk/news/videos/c6n88rgk1e30o?at_medium=RSS&at_campaign=rss",
+          "source": "BBC"
+        },
+        {
+          "headline": "Do the US strikes on Cuba violate international law?",
+          "url": "https://www.bbc.co.uk/news/videos/c6x22xm7ngzzo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC"
+        },
+        {
+          "headline": "What questions are still unanswered after US strike on Cuba?",
+          "url": "https://www.bbc.co.uk/news/videos/cw988y75y2qqo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC"
+        },
+        {
+          "headline": "Trump chose a limited strike on Cuba - but what comes next is unclear",
+          "url": "https://www.bbc.co.uk/news/articles/c3lyyerrvewqo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC"
+        },
+        {
+          "headline": "ASRA NOMANI: Protest Inc. changes flags as influence network for Cuba mobilizes nationwide",
+          "url": "https://www.foxnews.com/politics/asra-nomani-protest-inc-changes-flags-influence-network-cuba-mobilizes-nationwide",
+          "source": "Fox News"
+        }
+      ]
+    },
+    {
+      "line": "Dow Opens Flat as Treasury Yields Rise",
+      "written": false,
+      "publishers": [
+        "WSJ"
+      ],
+      "pieces": 2,
+      "newest": "2026-12-29T14:54:00.000Z",
+      "sources": [
+        {
+          "headline": "Stock Market Today: Treasury Yields Rise, Stocks Slip",
+          "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-29-2026?mod=rss_markets_main",
+          "source": "WSJ Markets"
+        },
+        {
+          "headline": "Dow Opens Flat as Treasury Yields Rise",
+          "url": "https://www.wsj.com/finance/stocks/nasdaq-futures-follow-asia-europe-higher-72318904?mod=rss_markets_main",
+          "source": "WSJ Markets"
+        }
+      ]
+    }
+  ],
   "stories": [
     {
       "id": "s1",
       "topic": "markets",
       "weight": "lead",
       "source": "WSJ Markets",
-      "url": "https://www.wsj.com/finance/currencies/asian-currencies-consolidate-as-traders-assess-u-s-strike-on-cuba-0079af17?mod=rss_markets_main",
-      "publishedAt": "2026-12-29T11:54:00.000Z",
+      "url": "https://www.wsj.com/finance/commodities-futures/gold-rises-market-attention-turns-to-fed-minutes-599f0e2f?mod=rss_markets_main",
+      "publishedAt": "2026-12-29T15:55:00.000Z",
       "readMinutes": null,
-      "headline": "Holiday-Thinned Trade Could Exaggerate Dollar Moves",
-      "summary": "The DXY dollar index was steady at 106.408. XS.com said the currency was vulnerable to exaggerated moves in reaction to geopolitical headlines and year-end positioning adjustments during thin trade.",
+      "headline": "Gold Futures Move Lower as Yields, Dollar Edge Up",
+      "summary": "Gold futures remained under pressure from an uptick in yields and the strong U.S. dollar.",
       "whyItMatters": null
     },
     {
       "id": "s2",
-      "topic": "markets",
+      "topic": "geopolitics",
       "weight": "lead",
-      "source": "WSJ Markets",
-      "url": "https://www.wsj.com/finance/investing/wall-street-puts-megacap-tech-stocks-back-on-top-a7627eb4?mod=rss_markets_main",
-      "publishedAt": "2026-12-29T11:50:00.000Z",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cwj33e3vxmglo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T15:03:20.000Z",
       "readMinutes": null,
-      "headline": "Wall Street Puts Megacap Tech Stocks Back on Top",
-      "summary": "Some of the best analysis and insight on investing, the wealth-management business and more.",
+      "headline": "'Huge disappointment' or 'very hopeful': How Americans feel about Cuba strikes",
+      "summary": "While some Americans have welcomed the military action, others worry about the potential for involvement in another conflict.",
       "whyItMatters": null
     },
     {
       "id": "s3",
-      "topic": "national",
+      "topic": "markets",
       "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/politics/trumps-havana-strike-lights-fuse-war-powers-showdown",
-      "publishedAt": "2026-12-29T10:00:38.000Z",
+      "source": "WSJ Markets",
+      "url": "https://www.wsj.com/finance/commodities-futures/oil-rises-amid-diminished-prospects-of-u-s-iran-talks-to-end-conflict-d03b22ff?mod=rss_markets_main",
+      "publishedAt": "2026-12-29T15:02:00.000Z",
       "readMinutes": null,
-      "headline": "Trump's Havana strike lights fuse on war powers showdown",
-      "summary": "Pete Hegseth says U.S. strikes destroyed Cuban attack drones threatening the homeland, as legal experts clash over Donald Trump's Article II war powers.",
+      "headline": "Crude Futures Steady in Light Holiday Trading",
+      "summary": "Oil futures were steady in light year-end trading, with Iran’s rejection of direct talks with the U.S. and continuing attacks on shipping weighing against comfortable supplies.",
       "whyItMatters": null
     },
     {
       "id": "s4",
-      "topic": "geopolitics",
+      "topic": "national",
       "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/politics/leftist-latin-american-leaders-vested-interest-cuba-regimes-survival-expert-warns",
-      "publishedAt": "2026-12-29T10:00:34.000Z",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T14:27:41.000Z",
       "readMinutes": null,
-      "headline": "Leftist Latin American leaders have ‘vested interest’ in Cuba regime’s survival, expert warns",
-      "summary": "Javier Milei praised the U.S. military strikes on Havana as \"EXCELENTE\" on X, while Latin American leaders remain sharply divided over the attack on Cuba.",
+      "headline": "One dead and five injured after California Sikh temple shooting",
+      "summary": "Police say Sunday's incident appears to have been isolated and there is currently nothing to indicate the Sikh community was intentionally targeted.",
       "whyItMatters": null
     },
     {
       "id": "s5",
-      "topic": "geopolitics",
+      "topic": "tech",
       "weight": "standard",
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-29T02:49:28.000Z",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+      "publishedAt": "2026-12-29T16:05:00.000Z",
       "readMinutes": null,
-      "headline": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
-      "summary": "Some experts have questioned whether Cuba's military has the technical capability to threaten the US mainland.",
+      "headline": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+      "summary": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
       "whyItMatters": null
     },
     {
       "id": "s6",
       "topic": "national",
       "weight": "standard",
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/videos/cmkggngw9n96o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-28T19:52:02.000Z",
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/politics/fidel-castros-daughter-living-us-reacts-cuba-strike-message-family-members-power",
+      "publishedAt": "2026-12-29T13:45:04.000Z",
       "readMinutes": null,
-      "headline": "How we got here: 7 moments that explain US-Cuba relations",
-      "summary": "After a US strike on Cuba, we look back at seven key moments that turned the two neighbours into enemies.",
+      "headline": "Fidel Castro's daughter, living in US, reacts to Cuba strike with message to family members in power",
+      "summary": "Alina Fernandez, Fidel Castro's daughter, says her family in Havana must \"realize you have lost\" after the Trump administration launched strikes on Cuba.",
       "whyItMatters": null
     },
     {
       "id": "s7",
       "topic": "tech",
       "weight": "standard",
-      "source": "WSJ Tech",
-      "url": "https://www.wsj.com/tech/ai/ohio-state-ai-first-education-01bece22?mod=rss_Technology",
-      "publishedAt": "2026-12-29T02:00:00.000Z",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+      "publishedAt": "2026-12-29T15:45:00.000Z",
       "readMinutes": null,
-      "headline": "Ohio State’s Risky Bet on an ‘AI-First’ Education",
-      "summary": "Universities say they need to embrace AI to stay relevant. Students and faculty struggle to figure out what that means for learning.",
+      "headline": "AI will get cheaper to use, and pricier to build, in 2027",
+      "summary": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
       "whyItMatters": null
     },
     {
       "id": "s8",
-      "topic": "tech",
+      "topic": "geopolitics",
       "weight": "standard",
       "source": "WSJ Tech",
-      "url": "https://www.wsj.com/articles/ai-math-problems-2026-openai-anthropic-d1c8b313?mod=rss_Technology",
-      "publishedAt": "2026-12-29T02:00:00.000Z",
+      "url": "https://www.wsj.com/world/china/china-has-edge-over-u-s-as-it-races-to-bring-robots-to-battlefield-97b8d3fb?mod=rss_Technology",
+      "publishedAt": "2026-12-28T03:00:00.000Z",
       "readMinutes": null,
-      "headline": "AI Is So Good at Math That I Solved a Problem No One Could Crack for Decades",
-      "summary": "This was the year math changed forever. So what did AI prove?",
+      "headline": "China Has Edge Over U.S. as It Races to Bring Robots to Battlefield",
+      "summary": "The country is harnessing its expertise as it experiments with robots across a range of applications.",
       "whyItMatters": null
     }
   ],
