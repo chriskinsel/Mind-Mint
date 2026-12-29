@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tidy, promptFor, writeLine, writeLines, authHeaders, sentenceEnd, SYSTEM, takePromptFor, writeTake, writeTakes, TAKE_SYSTEM } from '../src/sources/writer.js';
+import { tidy, promptFor, writeLine, writeLines, authHeaders, sentenceEnd, SYSTEM, takePromptFor, writeTake, writeTakes, TAKE_SYSTEM, summaryFailure } from '../src/sources/writer.js';
 
 const group = [
   { headline: 'Trump chose a limited strike on Cuba - but what comes next is unclear' },
@@ -57,7 +57,10 @@ test('writeLine sends the key and version headers the API requires', async () =>
   assert.equal(line, 'The US struck Cuba.');
   assert.equal(seen.headers['x-api-key'], 'k');
   assert.equal(seen.headers['anthropic-version'], '2023-06-01');
-  assert.equal(JSON.parse(seen.body).max_tokens, 100);
+  // Not a fixed number: the requirement is enough room for the model to think
+  // and still reach a sentence. This asserted 100, which was the bug — a
+  // cluster thought about for longer came back with no text at all.
+  assert.ok(JSON.parse(seen.body).max_tokens >= 512, 'room to think, not just to answer');
 });
 
 test('writeLine surfaces an HTTP error with its detail', async () => {
@@ -274,4 +277,57 @@ test('a take is authenticated the same way a digest line is', async () => {
     }
   });
   assert.equal(seen.headers.authorization, 'Bearer sk-ant-oat01-x');
+});
+
+/* ------------------------------------------- running out of room to think -- */
+
+// Thinking is on by default on the model this uses, so max_tokens has to cover
+// the reasoning as well as the sentence. At 100 it did not, and a cluster the
+// model thought about for longer came back with no text block — reported as
+// "empty summary", indistinguishable from the model declining to state an
+// event, and intermittent, because how long it thinks depends on the cluster.
+
+const replied = (body) => ({ ok: true, json: async () => body });
+
+test('a truncated summary says it ran out of tokens, not that there was nothing to say', () => {
+  assert.equal(summaryFailure({ stop_reason: 'max_tokens' }),
+    'ran out of tokens before writing the sentence');
+  assert.equal(summaryFailure({ stop_reason: 'end_turn' }), 'empty summary');
+  assert.equal(summaryFailure({}), 'empty summary');
+  assert.equal(summaryFailure(), 'empty summary');
+});
+
+test('writeLine surfaces a truncation as a truncation', async () => {
+  const fetchImpl = async () => replied({ stop_reason: 'max_tokens', content: [{ type: 'thinking', text: '' }] });
+  await assert.rejects(
+    () => writeLine([{ headline: 'Coinbase Loses Estimated $86 Million in Christmas Day Hack' }],
+      { key: 'k', fetchImpl }),
+    /ran out of tokens/
+  );
+});
+
+test('the request reserves room for thinking as well as the sentence', async () => {
+  let sent = null;
+  const fetchImpl = async (_url, init) => {
+    sent = JSON.parse(init.body);
+    return replied({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'Something happened.' }] });
+  };
+  await writeLine([{ headline: 'A thing happened' }], { key: 'k', fetchImpl });
+  assert.ok(sent.max_tokens >= 512,
+    `max_tokens is ${sent.max_tokens}; a thinking model needs room to reach one sentence`);
+});
+
+test('a takeaway cut short is a failure, not a verdict about the show', async () => {
+  // The page says "posted nothing worth pulling out" about a show with no
+  // takeaway. A truncation has made no such judgement.
+  const fetchImpl = async () => replied({ stop_reason: 'max_tokens', content: [{ type: 'thinking', text: '' }] });
+  await assert.rejects(
+    () => writeTake({ notes: 'Long show notes about compounding.' }, { key: 'k', fetchImpl }),
+    /ran out of tokens/
+  );
+});
+
+test('a genuine NONE is still a quiet, valid answer', async () => {
+  const fetchImpl = async () => replied({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'NONE' }] });
+  assert.equal(await writeTake({ notes: 'Sponsor read and a guest bio.' }, { key: 'k', fetchImpl }), null);
 });

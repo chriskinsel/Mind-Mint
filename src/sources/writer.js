@@ -19,6 +19,21 @@
 const ENDPOINT = 'https://api.anthropic.com/v1/messages';
 const MODEL = 'claude-haiku-5-5';
 
+// Thinking is on by default on this model and cannot be budgeted with a token
+// count any more, so max_tokens has to cover the reasoning as well as the
+// sentence. It was 100. A cluster the model thought about for more than a
+// hundred tokens came back with a thinking block and no text block at all,
+// which arrived here as "empty summary" — indistinguishable from the model
+// declining to state an event, and intermittent, because how long it thinks
+// depends on the cluster.
+//
+// That is how "Coinbase Loses Estimated $86 Million in Christmas Day Hack",
+// a plain event carried by two outlets, was dropped from the digest on
+// 2026-12-29 while quieter clusters survived. The output is still one
+// sentence; only the room to arrive at it has changed, and tokens are billed
+// as used, not as reserved.
+const MAX_TOKENS = 1024;
+
 // Deliberately narrow. The instruction is not "summarise" — a summary invites
 // context and consequence — but "state what happened", which is what was asked
 // for and is also the thing least likely to go wrong unsupervised.
@@ -105,7 +120,7 @@ export async function writeLine(headlines, { key, token, fetchImpl = fetch, mode
     },
     body: JSON.stringify({
       model,
-      max_tokens: 100,
+      max_tokens: MAX_TOKENS,
       system: SYSTEM,
       messages: [{ role: 'user', content: promptFor(headlines) }]
     })
@@ -117,8 +132,16 @@ export async function writeLine(headlines, { key, token, fetchImpl = fetch, mode
   const body = await res.json();
   const text = (body?.content ?? []).map((b) => b?.text ?? '').join(' ');
   const line = tidy(text);
-  if (!line) throw new Error('empty summary');
+  if (!line) throw new Error(summaryFailure(body));
   return line;
+}
+
+// Running out of room and declining to answer are different problems with
+// different fixes, and both used to print "empty summary".
+export function summaryFailure(body = {}) {
+  return body?.stop_reason === 'max_tokens'
+    ? 'ran out of tokens before writing the sentence'
+    : 'empty summary';
 }
 
 // One cluster failing costs that cluster its written line, not the section:
@@ -205,7 +228,7 @@ export async function writeTake(voice, { key, token, fetchImpl = fetch, model = 
     },
     body: JSON.stringify({
       model,
-      max_tokens: 100,
+      max_tokens: MAX_TOKENS,
       system: TAKE_SYSTEM,
       messages: [{ role: 'user', content: takePromptFor(voice) }]
     })
@@ -221,6 +244,13 @@ export async function writeTake(voice, { key, token, fetchImpl = fetch, model = 
   // outcome worse than showing the title.
   if (/^\s*NONE\b/i.test(text)) return null;
   const line = tidy(text);
+  // Null means "this show had no idea to give", and the page now says exactly
+  // that about the shows it drops. A run that stopped on the token limit has
+  // not made that judgement — it never got to one — so it is raised as the
+  // failure it is rather than quietly becoming a verdict about the show.
+  if (!line && body?.stop_reason === 'max_tokens') {
+    throw new Error('ran out of tokens before writing the takeaway');
+  }
   return line || null;
 }
 
