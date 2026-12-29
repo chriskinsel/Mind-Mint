@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-29T23:20:00.825Z",
+    "generatedAt": "2026-12-29T23:30:06.403Z",
     "edition": "Tuesday, December 29, 2026",
     "brand": {
       "name": "Mind Mint",
@@ -54,13 +54,14 @@
       "showChallenge": true,
       "weekendEdition": true
     },
-    "readSeconds": 124,
-    "readingTime": "About 2 minutes"
+    "readSeconds": 101,
+    "readingTime": "About a minute and a half",
+    "voicesQuiet": 3
   },
   "weather": {
     "location": "Charleston, South Carolina",
     "now": {
-      "temp": 45,
+      "temp": 46,
       "feelsLike": 39,
       "condition": "Clear",
       "icon": "clear"
@@ -731,57 +732,7 @@
       ]
     },
     {
-      "line": "Life goes on in Havana the day after",
-      "written": false,
-      "publishers": [
-        "NPR",
-        "BBC",
-        "Fox News"
-      ],
-      "pieces": 3,
-      "newest": "2026-12-29T21:41:24.000Z",
-      "sources": [
-        {
-          "headline": "Life goes on in Havana the day after",
-          "url": "https://www.npr.org/sections/the-picture-show/2026/12/29/g-s1-161590/life-havana-day-after-cuba-us-strikes",
-          "source": "NPR"
-        },
-        {
-          "headline": "Watch: People elated and dancing in Miami's Little Havana",
-          "url": "https://www.bbc.co.uk/news/videos/ck5yy00gl0r1o?at_medium=RSS&at_campaign=rss",
-          "source": "BBC"
-        },
-        {
-          "headline": "Cuba weighs ‘military strike against US’ with Iran backing after Trump attack on Havana",
-          "url": "https://www.foxnews.com/world/cuba-weighs-military-strike-against-us-iran-backing-trump-havana",
-          "source": "Fox News"
-        }
-      ]
-    },
-    {
-      "line": "Coinbase Loses Estimated $86 Million in Christmas Day Hack",
-      "written": false,
-      "publishers": [
-        "Fox News",
-        "WSJ"
-      ],
-      "pieces": 2,
-      "newest": "2026-12-29T21:55:01.000Z",
-      "sources": [
-        {
-          "headline": "Boater’s body found in pond on wealthy resort island after Christmas search: report",
-          "url": "https://www.foxnews.com/us/boaters-body-found-pond-wealthy-resort-island-christmas-search-report",
-          "source": "Fox News"
-        },
-        {
-          "headline": "Coinbase Loses Estimated $86 Million in Christmas Day Hack",
-          "url": "https://www.wsj.com/business/coinbase-loses-estimated-86-million-in-christmas-day-hack-ba64ce06?mod=rss_markets_main",
-          "source": "WSJ Markets"
-        }
-      ]
-    },
-    {
-      "line": "U.S. stocks fell as Treasury yields rose.",
+      "line": "U.S. stocks slipped as Treasury yields rose.",
       "written": true,
       "publishers": [
         "WSJ"
@@ -798,38 +749,6 @@
           "headline": "U.S. Stocks Slip as Treasury Yields Climb",
           "url": "https://www.wsj.com/finance/stocks/nasdaq-futures-follow-asia-europe-higher-72318904?mod=rss_markets_main",
           "source": "WSJ Markets"
-        }
-      ]
-    },
-    {
-      "line": "SpaceX made Future Ventures’ investors a lot of money. Now they want more.",
-      "written": false,
-      "publishers": [
-        "TechCrunch"
-      ],
-      "pieces": 1,
-      "newest": "2026-12-29T19:44:30.000Z",
-      "sources": [
-        {
-          "headline": "SpaceX made Future Ventures’ investors a lot of money. Now they want more.",
-          "url": "https://techcrunch.com/2026/12/29/spacex-made-future-ventures-investors-a-lot-of-money-now-they-want-more/",
-          "source": "TechCrunch"
-        }
-      ]
-    },
-    {
-      "line": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
-      "written": false,
-      "publishers": [
-        "TechCrunch"
-      ],
-      "pieces": 1,
-      "newest": "2026-12-29T16:05:00.000Z",
-      "sources": [
-        {
-          "headline": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
-          "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
-          "source": "TechCrunch"
         }
       ]
     }
@@ -897,6 +816,18 @@
     },
     {
       "id": "s6",
+      "topic": "tech",
+      "weight": "standard",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+      "publishedAt": "2026-12-29T23:23:56.000Z",
+      "readMinutes": null,
+      "headline": "We dug, we pestered, we published: our favorite scoops of 2026",
+      "summary": "Below is a list of some of our favorites that covered cybersecurity and defense, AI, EVs and autonomous vehicles, venture capital, and climate tech.",
+      "whyItMatters": null
+    },
+    {
+      "id": "s7",
       "topic": "geopolitics",
       "weight": "standard",
       "source": "BBC",
@@ -905,18 +836,6 @@
       "readMinutes": null,
       "headline": "'Huge disappointment' or 'very hopeful': How Americans feel about Cuba strikes",
       "summary": "While some Americans have welcomed the military action, others worry about the potential for involvement in another conflict.",
-      "whyItMatters": null
-    },
-    {
-      "id": "s7",
-      "topic": "tech",
-      "weight": "standard",
-      "source": "WSJ Tech",
-      "url": "https://www.wsj.com/tech/ai/democrats-turn-up-heat-on-ais-top-executives-48853c90?mod=rss_Technology",
-      "publishedAt": "2026-12-29T19:00:00.000Z",
-      "readMinutes": null,
-      "headline": "Democrats Turn Up Heat on AI’s Top Executives",
-      "summary": "Lawmakers want to hear from Musk, Zuckerberg, Altman, others about the risks posed by artificial intelligence.",
       "whyItMatters": null
     },
     {
@@ -934,20 +853,6 @@
   ],
   "voices": [
     {
-      "id": "v1",
-      "kind": "podcast",
-      "author": "Codie Sanchez",
-      "handle": "",
-      "outlet": "BigDeal",
-      "publishedAt": "2026-12-29T09:30:00.000Z",
-      "url": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/chrt.fm/track/33A3GE/pdrl.fm/e4c771/pscrb.fm/rss/p/traffic.megaphone.fm/RAHRN7420736822.mp3",
-      "title": "The 3 Best Businesses to Buy in 2027 | Bobby Graham",
-      "excerpt": "Ready to be your own boss? Explore thousands of small businesses for sale across the country, with the data to help you evaluate them: bizscout.com/buy-a-business Bobby Graham is the president of BizScout, the world's second largest business buying marketplace. In this episode,…",
-      "notes": "Ready to be your own boss? Explore thousands of small businesses for sale across the country, with the data to help you evaluate them: Bobby Graham is the president of BizScout, the world's second largest business buying marketplace. In this episode, he reveals the best and worst businesses to buy in 2027, what every entrepreneur should know before buying a business, and how to spot the red flags that separate winning deals from money pits. From why restaurants destroyed his bank account to the three industries about to explode, Bobby breaks down the exact framework you need to find, finance, and close your first acquisition. In this episode, you'll learn: The three best businesses to buy in 2027: oil field services, youth sports, and property management Why buying a business is safer than starting one, with SBA loan failure rates under 5% Why restaurants cost Bobby over a million dollars,…",
-      "durationMinutes": 47,
-      "takeaway": null
-    },
-    {
       "id": "v2",
       "kind": "podcast",
       "author": "Alex Hormozi",
@@ -959,21 +864,7 @@
       "excerpt": "Download your free scaling roadmap: https://link.acquisition.com/roadmap-pod Alex Hormozi made $106 million in one weekend, and that was still less than the $250 million a year his holding company brings in. He explains why getting customers to stay beats getting more of them,…",
       "notes": "Download your free scaling roadmap: Alex Hormozi made $106 million in one weekend, and that was still less than the $250 million a year his holding company brings in. He explains why getting customers to stay beats getting more of them, and why he looks for businesses that keep at least 90% of their revenue each year. He then breaks down how the cost of one customer turns into business value, with or without investors. He also covers how to protect that math from rising costs and hiring bottlenecks. In this episode 00:00 The biggest lie in business: more customers means more money 01:54 Permanent revenue: find a business that keeps 90% every year 04:54 The wealth equation: turn customer cost into business value 09:41 How three funding rounds take a $10M business to $480M on paper 13:37 No investors? How the same math works when you bootstrap 17:18 Protect…",
       "durationMinutes": 24,
-      "takeaway": "Businesses that keep 90% of their revenue each year beat those that must constantly win new customers."
-    },
-    {
-      "id": "v3",
-      "kind": "podcast",
-      "author": "Gary Brecka",
-      "handle": "",
-      "outlet": "The Ultimate Human",
-      "publishedAt": "2026-12-29T08:30:00.000Z",
-      "url": "https://pscrb.fm/rss/p/mgln.ai/e/p814400/traffic.megaphone.fm/UHLLC1280786220.mp3",
-      "title": "334. Jonah Kest: The Back Door to Your Nervous System Is Your Breath",
-      "excerpt": "Your breath is one of the few things your body does on its own that you can also control. Yoga teacher Jonah Kest joins Gary Brecka to share why we over breathe, why slowing down helps, and how simple movement paired with…",
-      "notes": "Your breath is one of the few things your body does on its own that you can also control. Yoga teacher Jonah Kest joins Gary Brecka to share why we over breathe, why slowing down helps, and how simple movement paired with breathing may support a calmer nervous system (your body's stress and rest control). You don't need to be flexible to start. Try a gentle 10 minute class and notice how you feel. Don't guess, test. Click here to join Gary’s VIP Community: Join Jonah Kest’s “Become a Yogi” community for free yoga learning and support: Connect with Jonah Kest Website: YouTube: Instagram: TikTok: Thank you to our partners AION: “ULTIMATE10” FOR 10% OFF: BAJA GOLD: “ULTIMATE10” FOR 10% OFF: BODYHEALTH: “ULTIMATE20” FOR 20% OFF: BREW: THE ULTIMATE COFFEE: COLD LIFE: THE ULTIMATE HUMAN PLUNGE: CYMBIOTIKA: “BRECKACYM30” FOR 30% OFF: EUCLASE: A NEW SIGNAL IN SKINCARE: GENETIC METHYLATION TEST…",
-      "durationMinutes": 50,
-      "takeaway": null
+      "takeaway": "Businesses that keep 90% of their revenue each year grow wealth faster than ones that only win new customers."
     },
     {
       "id": "v4",
@@ -987,7 +878,7 @@
       "excerpt": "In this episode, I explain the biology of fascia—the network of connective tissue throughout your body involved in mobility and performance of all kinds, from everyday activities to exercise and athletics. Improving fascia health can help reduce pain, improve mobility and posture,…",
       "notes": "In this episode, I explain the biology of fascia—the network of connective tissue throughout your body involved in mobility and performance of all kinds, from everyday activities to exercise and athletics. Improving fascia health can help reduce pain, improve mobility and posture, and overcome recent or longstanding injuries. I discuss how to do that through a process known as fascial plasticity, which has many similarities to neuroplasticity in the brain. Throughout, I share various simple yet potent, zero-cost tools such as dynamic end-range stretching, self-myofascial release, and specific movements that take very little time but can help improve mobility and reduce pain, particularly in the lower back, hips, and feet. Read the full episode show notes at hubermanlab.com. Thank you to our sponsors AG1: David: Function: LMNT: Timestamps (00:00:00) Fascia (00:01:33) Fascial Network, Microbiome, Lymphatic System; Acupuncture (00:07:00) Sponsors: David & LMNT (00:09:28) Fascia Anatomy; Connective Tissue, Collagen & Elastin…",
       "durationMinutes": 96,
-      "takeaway": "Fascia is a body-wide connective tissue network, and improving its health can reduce pain and restore mobility."
+      "takeaway": "Fascia, the body's connective tissue network, can be improved with zero-cost movements that ease pain and restore mobility."
     },
     {
       "id": "v5",
@@ -1001,21 +892,7 @@
       "excerpt": ">Join Jocko Underground Full Episodes< Whether to tell a friend that his wife may be cheating on him. Dealing with an aggressive neighbor and knowing when physical confrontation is justified. Starting Jiu-Jitsu with a demanding job, family obligations, and limited training time.…",
       "notes": ">Join Jocko Underground Full Episodes< Whether to tell a friend that his wife may be cheating on him. Dealing with an aggressive neighbor and knowing when physical confrontation is justified. Starting Jiu-Jitsu with a demanding job, family obligations, and limited training time. Applying leadership principles and Extreme Ownership to raising toddlers. Handling a coworker who repeatedly insults your religion and professional abilities. Support this podcast at — Advertising Inquiries: Privacy & Opt-Out:",
       "durationMinutes": 11,
-      "takeaway": "Telling a friend his wife may be cheating is a loyalty question, and the episode weighs whether to speak up."
-    },
-    {
-      "id": "v6",
-      "kind": "podcast",
-      "author": "Jay Shetty",
-      "handle": "",
-      "outlet": "On Purpose",
-      "publishedAt": "2026-12-28T08:00:00.000Z",
-      "url": "https://traffic.megaphone.fm/GLT7288463595.mp3",
-      "title": "BROOKS NADER: Leaving Her Marriage, Chasing Her Dreams & Refusing to Settle",
-      "excerpt": "Brooks Nader opens up about what it took to build the life she always dreamed of, from growing up in a strict Southern household to giving up a full-ride scholarship to pursue modeling in New York. She reflects on getting married young,…",
-      "notes": "Brooks Nader opens up about what it took to build the life she always dreamed of, from growing up in a strict Southern household to giving up a full-ride scholarship to pursue modeling in New York. She reflects on getting married young, why walking away from a good partner was the hardest decision she’s ever made, and what her divorce taught her about love, friendship, and trusting herself. Brooks shares what it’s like building a career alongside her sisters and gets candid about plastic surgery, the pressure to look a certain way, and what she’s looking for in a relationship now. She also reveals her biggest dating green flags and icks, She also reveals her biggest dating green flags and icks and gives a glimpse into what fans can expect from season two of her reality series, Love Thy Nader. With Love and Gratitude, Jay Shetty Try AG1 Now at…",
-      "durationMinutes": 75,
-      "takeaway": null
+      "takeaway": "Telling a friend that his wife may be cheating is a loyalty question with no easy answer."
     }
   ],
   "challenge": {
