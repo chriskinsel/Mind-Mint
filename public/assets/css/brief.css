@@ -346,18 +346,6 @@ button {
 .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
 .icon-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-wash); }
 
-.search {
-  border: 1px solid var(--rule);
-  background: var(--card);
-  color: var(--ink);
-  border-radius: var(--radius-sm);
-  padding: var(--s1) var(--s3);
-  font-size: 0.8125rem;
-  width: 10rem;
-}
-
-.search::placeholder { color: var(--ink-faint); }
-
 /* ------------------------------------------------------------ the grid -- */
 
 .grid {
@@ -521,30 +509,6 @@ body[data-mode="deep"] .row:not([data-open="false"]) .row__detail { display: gri
 .row__detail p { font-size: 0.875rem; color: var(--ink-soft); }
 
 /* ------------------------------------------------------------- stories -- */
-
-.news-row .row__trigger { grid-template-columns: 5rem minmax(0, 1fr) auto; }
-
-.news-row[data-read="true"] { opacity: 0.4; }
-.news-row[hidden] { display: none; }
-
-.topic-tag {
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.news-row--lead .row__title { font-size: 1.125rem; }
-
-@media (max-width: 599px) {
-  .news-row .row__trigger { grid-template-columns: minmax(0, 1fr) auto; }
-  .news-row .topic-tag { grid-column: 1; }
-  .news-row .row__title { grid-column: 1 / -1; grid-row: 2; }
-}
-
-.filters { display: flex; flex-wrap: wrap; gap: var(--s1); margin-bottom: var(--s3); }
 
 .chip {
   padding: 2px var(--s3);
@@ -787,27 +751,6 @@ body[data-mode="deep"] .row:not([data-open="false"]) .row__detail { display: gri
   font-weight: 600;
 }
 
-/* ---------------------------------------------------------- saved tray -- */
-
-.tray {
-  position: fixed;
-  right: var(--s4); bottom: var(--s4);
-  z-index: 40;
-  width: min(21rem, calc(100vw - var(--s6)));
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  box-shadow: 0 12px 32px rgb(8 27 48 / 0.16);
-  overflow: hidden;
-  display: grid;
-  max-height: 60vh;
-}
-
-.tray__head { display: flex; align-items: center; justify-content: space-between; padding: var(--s3); border-bottom: 1px solid var(--rule); }
-.tray__list { overflow-y: auto; padding: var(--s3); display: grid; gap: var(--s3); }
-.tray__item { font-size: 0.8125rem; display: grid; gap: 2px; }
-.tray__item span { font-size: 0.625rem; color: var(--ink-faint); }
-
 /* ------------------------------------------------------------- footer -- */
 
 .colophon {
@@ -822,7 +765,6 @@ body[data-mode="deep"] .row:not([data-open="false"]) .row__detail { display: gri
 }
 
 .colophon code { font-family: var(--mono); background: var(--card-sunk); padding: 1px 4px; }
-.kbd { font-family: var(--mono); font-size: 0.625rem; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: var(--radius-sm); padding: 0 4px; }
 
 /* On a phone, the numbers come before the read. */
 /* Single-column ordering now lives in the phone block at the end of this file. */
