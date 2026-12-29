@@ -664,11 +664,19 @@ async function boot() {
     brief = await res.json();
   } catch (err) {
     $('#load-error').hidden = false;
-    $('#load-error-detail').textContent = navigator.onLine
-      ? `Couldn't read data/brief.json (${err.message}). Run "npm start" — opening index.html ` +
-        `straight from the file system won't work, because browsers block fetch over file://.`
-      : `You're offline and no brief has been saved on this device yet. ` +
-        `Open Mind Mint once with a connection and it will work offline after that.`;
+    // Three different readers can land here and they need different things.
+    // The message used to be the developer one in every case, which told
+    // someone standing in a kitchen at six in the morning to run "npm start".
+    $('#load-error-detail').textContent = !navigator.onLine
+      ? `You're offline and no brief has been saved on this device yet. ` +
+        `Open Mind Mint once with a connection and it will work offline after that.`
+      : location.protocol === 'file:'
+        ? `Opening index.html straight from the file system won't work, because ` +
+          `browsers block fetch over file://. Run "npm start" instead.`
+        // Not "your saved copy is still here": if one were, it would have been
+        // served and this message would never have been reached.
+        : `This morning's brief didn't load. Try again in a moment — a new one ` +
+          `is built every morning.`;
     return;
   }
 
