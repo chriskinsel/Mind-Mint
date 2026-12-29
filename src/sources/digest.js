@@ -213,9 +213,24 @@ export function usable(pool, { now = Date.now(), isJunk = () => false, hours = D
 // well reported, and not news of an event.
 export const corroborated = (e) => e.publishers.length > 1 || e.group.length > 1;
 
-export function buildDigest(pool, { now = Date.now(), isJunk, limit = 7 } = {}) {
+// Corroboration is a good filter and an imperfect one. It is right about
+// features — a single piece on cheap Swiss watches is not something that
+// happened — and wrong about scoops, which are single-outlet by definition
+// and are exactly the thing worth knowing first. "Google Says Hackers Stole
+// Code From Two Gemini Models" was in the pool on 2026-12-29 and dropped.
+//
+// Rather than loosen the rule for everything, it is loosened for the handful
+// of names the reader follows. A single outlet reporting on something they
+// hold is news to them whether or not a second newsroom has caught up; a
+// single outlet on anything else still has to be corroborated.
+export function aboutFollowed(event, patterns = []) {
+  if (!patterns.length) return false;
+  return (event.group ?? []).some((s) => patterns.some((p) => p.test(s.headline ?? '')));
+}
+
+export function buildDigest(pool, { now = Date.now(), isJunk, limit = 7, follows = [] } = {}) {
   const events = rankEvents(cluster(usable(pool, { now, isJunk })), { now })
-    .filter(corroborated);
+    .filter((e) => corroborated(e) || aboutFollowed(e, follows));
   return events.slice(0, limit).map((e) => ({
     line: extractLine(e.group),
     written: false,

@@ -1,10 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  stem, terms, properNouns, similarity, featurise, cluster, SAME_EVENT,
-  statesAFact, dedupeGroup, publishersIn, extractLine, rankEvents,
-  corroborated, usable, buildDigest
-} from '../src/sources/digest.js';
+import { stem, terms, properNouns, similarity, featurise, cluster, SAME_EVENT, statesAFact, dedupeGroup, publishersIn, extractLine, rankEvents, corroborated, usable, buildDigest, aboutFollowed } from '../src/sources/digest.js';
 
 const NOW = Date.UTC(2026, 11, 29, 12, 0, 0);
 const at = (hoursAgo) => new Date(NOW - hoursAgo * 3600000).toISOString();
@@ -160,4 +156,49 @@ test('buildDigest honours its limit', () => {
     pool.push(story(`Topic${i} alpha event happened`, 'BBC'), story(`Topic${i} alpha event continues`, 'NPR'));
   }
   assert.ok(buildDigest(pool, { now: NOW, isJunk: () => false, limit: 4 }).length <= 4);
+});
+
+/* ------------------------------------------------ scoops about followed names -- */
+
+const piece = (headline, source, hoursAgo = 1) => ({
+  headline, source, url: `https://x/${encodeURIComponent(headline)}`,
+  summary: headline, topic: 'tech',
+  publishedAt: new Date(Date.now() - hoursAgo * 3600000).toISOString()
+});
+
+test('a single-outlet story is still dropped when it is about nothing you follow', () => {
+  const out = buildDigest([piece('Cheap Swiss Watches Are Having a Moment', 'WSJ')], { follows: [] });
+  assert.equal(out.length, 0);
+});
+
+test('a single-outlet story about a followed name gets through', () => {
+  const follows = [/(^|[^\w])Nvidia(?![\w])/i];
+  const pool = [piece('Nvidia says it will build a plant in Arizona', 'WSJ')];
+  assert.equal(buildDigest(pool, { follows: [] }).length, 0, 'without follows it is filtered');
+  const out = buildDigest(pool, { follows });
+  assert.equal(out.length, 1, 'with follows it survives');
+  assert.match(out[0].sources[0].headline, /Nvidia/);
+});
+
+test('corroborated events still lead, followed scoops do not jump the queue', () => {
+  const follows = [/(^|[^\w])Nvidia(?![\w])/i];
+  // Clustering is strict — near-synonyms like "the capital" and "the capital
+  // city" score 0.20 against a 0.32 threshold and stay apart — so a pair that
+  // genuinely clusters is needed to have a corroborated event at all.
+  const pool = [
+    piece('A major earthquake struck the capital on Monday', 'NPR', 1),
+    piece('A major earthquake struck the capital on Monday night', 'BBC', 1),
+    piece('Nvidia says it will build a plant in Arizona', 'WSJ', 6)
+  ];
+  const out = buildDigest(pool, { follows });
+  assert.equal(out.length, 2);
+  assert.match(out[0].sources[0].headline, /earthquake/, 'the corroborated event ranks first');
+});
+
+test('aboutFollowed reads every piece in the cluster, not just the first', () => {
+  const follows = [/(^|[^\w])Tesla(?![\w])/i];
+  const event = { group: [{ headline: 'Carmakers slump' }, { headline: 'Tesla leads the fall' }] };
+  assert.equal(aboutFollowed(event, follows), true);
+  assert.equal(aboutFollowed({ group: [{ headline: 'Carmakers slump' }] }, follows), false);
+  assert.equal(aboutFollowed(event, []), false, 'no follows means no exemption');
 });

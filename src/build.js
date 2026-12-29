@@ -22,7 +22,7 @@ import { buildDigest } from './sources/digest.js';
 import { writeLines, writeTakes } from './sources/writer.js';
 import { resolveAuth, canFederate, federationConfig } from './sources/auth.js';
 import { freeTierPace } from './sources/pace.js';
-import { linkNews } from './sources/holdings.js';
+import { linkNews, namesFor, namePattern } from './sources/holdings.js';
 import { readSeconds, readingTime } from './readtime.js';
 import { fetchQuotes } from './sources/quotes.js';
 
@@ -169,7 +169,14 @@ async function build() {
   // clustered so that six pieces about one strike read as one line. Clustering
   // needs no key; the wording of each line does, and falls back to the
   // plainest headline in the cluster, marked as not written.
-  const clustered = buildDigest(newsResult.pool, { isJunk: looksLikeJunk });
+  // The names on the watchlist, so a single-outlet story about one of them is
+  // not filtered out for lack of a second newsroom. A scoop about something
+  // you hold is the case the corroboration rule gets wrong.
+  const follows = profile.watchlist
+    .flatMap((w) => namesFor(w))
+    .map((n) => namePattern(n))
+    .filter(Boolean);
+  const clustered = buildDigest(newsResult.pool, { isJunk: looksLikeJunk, follows });
   const digest = clustered.length
     ? await source('digest', async () => writeLines(clustered, { ...(await resolveAuth()) }),
                              () => clustered)
