@@ -52,6 +52,23 @@ export function promptFor(headlines) {
   return `Headlines about one event:\n\n${lines}\n\nState what happened.`;
 }
 
+// A period is not always the end of a sentence. The first run of this wired up
+// produced the line "U.S." — the model had written "U.S. stocks slipped as
+// Treasury yields rose" and the cut landed two words in. Anything that ends in
+// a single capital letter followed by a period is an abbreviation mid-sentence,
+// as are the usual titles and suffixes.
+const ABBREV = /(?:\b[A-Z]|\b(?:Mr|Mrs|Ms|Dr|Prof|Sen|Rep|Gen|Gov|Lt|Sgt|St|Jr|Sr|vs|etc|al|Inc|Corp|Ltd|Co|No|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec))\.$/;
+
+// The index just past the first full stop that really ends a sentence, or -1.
+export function sentenceEnd(text = '') {
+  const re = /[.!?](\s|$)/g;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    if (!ABBREV.test(text.slice(0, m.index + 1))) return m.index + 1;
+  }
+  return -1;
+}
+
 // A model asked for one sentence will occasionally hand back a preamble or
 // wrap the line in quotes. Taking the first sentence and stripping the
 // furniture is cheaper and more reliable than asking it again.
@@ -64,8 +81,8 @@ export function tidy(text = '') {
     .replace(/^here(?:'s| is)?(?: the)?\s+(?:summary|sentence|line|event|answer)\s*:\s*/i, '')
     .replace(/^(?:summary|event|answer|output)\s*:\s*/i, '')
     .trim();
-  const stop = out.search(/[.!?](\s|$)/);
-  if (stop > 0) out = out.slice(0, stop + 1);
+  const stop = sentenceEnd(out);
+  if (stop > 0) out = out.slice(0, stop);
   if (out && !/[.!?]$/.test(out)) out += '.';
   return out.length > 2 ? out : '';
 }

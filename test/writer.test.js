@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tidy, promptFor, writeLine, writeLines, authHeaders, SYSTEM } from '../src/sources/writer.js';
+import { tidy, promptFor, writeLine, writeLines, authHeaders, sentenceEnd, SYSTEM } from '../src/sources/writer.js';
 
 const group = [
   { headline: 'Trump chose a limited strike on Cuba - but what comes next is unclear' },
@@ -171,4 +171,29 @@ test('writeLines reads the shape buildDigest actually produces', async () => {
   // The page's own fields survive being written over.
   assert.ok(Array.isArray(written[0].sources) && written[0].sources.length >= 2);
   assert.ok(written[0].publishers.length >= 2);
+});
+
+
+// From the first live run: the model wrote "U.S. stocks slipped as Treasury
+// yields rose" and the page showed "U.S." — tidy cut at the first period that
+// had a space after it.
+test('tidy does not mistake an abbreviation for the end of the sentence', () => {
+  assert.equal(tidy('U.S. stocks slipped as Treasury yields rose. Analysts disagreed.'),
+    'U.S. stocks slipped as Treasury yields rose.');
+  assert.equal(tidy('The U.S. carried out strikes on Cuba.'), 'The U.S. carried out strikes on Cuba.');
+  assert.equal(tidy('Dr. Smith resigned from the agency. He gave no reason.'),
+    'Dr. Smith resigned from the agency.');
+  assert.equal(tidy('The F.B.I. opened an inquiry. It is ongoing.'), 'The F.B.I. opened an inquiry.');
+  assert.equal(tidy('Rates were cut in the U.S.'), 'Rates were cut in the U.S.');
+});
+
+test('tidy still cuts a genuine second sentence', () => {
+  assert.equal(tidy('The Fed held rates steady. Markets rallied.'), 'The Fed held rates steady.');
+  assert.equal(tidy('Did it happen? Nobody knows.'), 'Did it happen?');
+});
+
+test('sentenceEnd reports -1 when nothing ends the sentence', () => {
+  assert.equal(sentenceEnd('A thing happened'), -1);
+  assert.equal(sentenceEnd('Rates fell in the U.S.'), -1);
+  assert.equal(sentenceEnd('It ended. And more'), 9, 'the index just past the full stop');
 });
