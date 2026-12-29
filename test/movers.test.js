@@ -254,3 +254,70 @@ test('a 429 that persists through the retry fails that batch and no more', async
   });
   assert.equal(Object.keys(prices).length, 16, 'two of three batches survive');
 });
+
+/* ------------------------------------------------- daily vs minute limits -- */
+
+const DAILY_BODY = JSON.stringify({
+  code: 429,
+  message: 'You have run out of API credits for the current day. 810 API credits were used with the current plan.',
+  status: 'error'
+});
+const MINUTE_BODY = JSON.stringify({
+  code: 429,
+  message: 'You have run out of API credits for the current minute. 9 API credits were used.',
+  status: 'error'
+});
+const okBody = (syms) => Object.fromEntries(syms.map((s) => [s, { close: '100', previous_close: '99' }]));
+
+test('a spent daily allowance stops the run instead of waiting out every batch', async () => {
+  let calls = 0;
+  let slept = 0;
+  const symbols = Array.from({ length: 80 }, (_, i) => `S${i}`);
+  await assert.rejects(
+    () => fetchPrices(symbols, {
+      key: 'k',
+      sleep: async (ms) => { slept += ms; },
+      fetchImpl: async () => {
+        calls += 1;
+        return { ok: false, status: 429, text: async () => DAILY_BODY };
+      }
+    }),
+    /current day/
+  );
+  assert.equal(calls, 1, 'it should not ask a second time once the day is spent');
+  assert.equal(slept, 0, 'and it should not sleep at all');
+});
+
+test('a minute limit is still waited out and retried once', async () => {
+  let calls = 0;
+  let slept = 0;
+  const symbols = ['A', 'B'];
+  const prices = await fetchPrices(symbols, {
+    key: 'k',
+    sleep: async (ms) => { slept += ms; },
+    fetchImpl: async () => {
+      calls += 1;
+      if (calls === 1) return { ok: false, status: 429, text: async () => MINUTE_BODY };
+      return { ok: true, status: 200, json: async () => okBody(symbols) };
+    }
+  });
+  assert.equal(calls, 2, 'one refusal, one retry');
+  assert.equal(slept, 60000, 'it waited the minute out');
+  assert.deepEqual(Object.keys(prices).sort(), ['A', 'B']);
+});
+
+test('the daily-limit message reaches the build log in the provider\'s own words', async () => {
+  await assert.rejects(
+    () => fetchPrices(['A'], {
+      key: 'k',
+      sleep: async () => {},
+      fetchImpl: async () => ({ ok: false, status: 429, text: async () => DAILY_BODY })
+    }),
+    (err) => {
+      assert.match(err.message, /quote batch/);
+      assert.match(err.message, /run out of API credits for the current day/);
+      assert.ok(!/\{|"code"/.test(err.message), 'the raw JSON should not be dumped into the log');
+      return true;
+    }
+  );
+});

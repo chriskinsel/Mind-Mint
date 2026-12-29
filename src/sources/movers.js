@@ -70,6 +70,17 @@ export function chunk(list, size = BATCH) {
 // are being fetched over an hour and one bad minute in the middle should not
 // throw the other four hundred away. Whatever came back is ranked, and
 // buildMovers only ever ranks what it has.
+// A refusal that will still be a refusal in an hour, as distinct from one that
+// clears on the next minute boundary.
+export class DailyLimit extends Error {
+  constructor(message) { super(message); this.name = 'DailyLimit'; }
+}
+
+const firstSentence = (text = '') => {
+  const m = String(text).replace(/\s+/g, ' ').match(/"message"\s*:\s*"([^"]+)"/);
+  return (m ? m[1] : String(text)).slice(0, 140).trim();
+};
+
 export async function fetchPrices(symbols, {
   key, fetchImpl = fetch, batch = BATCH, pace, onProgress,
   retryAfterMs = 60000, sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -89,6 +100,18 @@ export async function fetchPrices(symbols, {
       // round and saves the batch. The credits are not spent again: the pacer
       // has already accounted for them.
       if (res.status === 429) {
+        // Two different refusals arrive as 429 and only one is worth waiting
+        // out. A minute limit clears in a minute. A spent daily allowance does
+        // not clear until tomorrow, and with roughly sixty batches to go the
+        // old code would have waited a minute and retried on every one of
+        // them — half an hour of sleeping to reach a fallback it could have
+        // taken immediately. The provider says which in the body.
+        const said = typeof res.text === 'function'
+          ? await res.text().catch(() => '')
+          : '';
+        if (/\bdaily\b|per day|current day|run out of API credits for the (?:current )?day/i.test(said)) {
+          throw new DailyLimit(firstSentence(said) || 'daily API credit limit reached');
+        }
         console.warn(`  movers: rate limited on batch ${i + 1}, waiting ${Math.round(retryAfterMs / 1000)}s`);
         await sleep(retryAfterMs);
         res = await fetchImpl(url, { headers: { Accept: 'application/json' } });
@@ -100,6 +123,10 @@ export async function fetchPrices(symbols, {
       if (body?.code && body.code !== 200) throw new Error(String(body.message).slice(0, 120));
       Object.assign(prices, readBatch(body, group));
     } catch (err) {
+      // Nothing is gained by asking the remaining batches: the allowance is
+      // gone until tomorrow. Out immediately, so the build falls back to
+      // sample prices now rather than in half an hour.
+      if (err instanceof DailyLimit) throw new Error(`quote batch: ${err.message}`);
       failed += 1;
       // Half the batches failing is a spent quota or a dead provider, not a
       // bad minute, and a ranking drawn from the remainder would be a lie.
