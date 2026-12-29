@@ -1,6 +1,6 @@
 {
   "_comment": "This is YOUR file. Everything personal about the brief lives here. Edit it; never edit the code to change what's in the brief.",
-  "_holdings_note": "Tickers to watch, not holdings. Nothing here says anything about what anyone owns, and the notes describe what the ticker is rather than what to think about it \u2014 an earlier version carried investment opinions written as if they were the reader's own.",
+  "_holdings_note": "Tickers to watch, not holdings. Nothing here says anything about what anyone owns, and the notes describe what the ticker is rather than what to think about it — an earlier version carried investment opinions written as if they were the reader's own.",
   "brand": {
     "name": "Mind Mint",
     "tagline": "Refresh your mind.",
@@ -11,30 +11,37 @@
   "watchlist": [
     {
       "symbol": "AAPL",
+      "name": "Apple",
       "note": "Apple."
     },
     {
       "symbol": "TSLA",
+      "name": "Tesla",
       "note": "Tesla."
     },
     {
       "symbol": "SPCX",
+      "name": "SpaceX",
       "note": "SpaceX. Listed on Nasdaq 12 June 2026."
     },
     {
       "symbol": "NVDA",
+      "name": "Nvidia",
       "note": "Nvidia."
     },
     {
       "symbol": "ANT",
+      "name": "Anthropic",
       "note": "Anthropic. Listed on Nasdaq 19 November 2026."
     },
     {
       "symbol": "SPY",
+      "name": "S&P 500",
       "note": "S&P 500. The broad US market in one ticker."
     },
     {
       "symbol": "QQQ",
+      "name": "Nasdaq 100",
       "note": "Nasdaq 100. Tech-weighted."
     }
   ],
@@ -81,7 +88,7 @@
     }
   ],
   "feeds": {
-    "_comment": "RSS/Atom URLs. These are a starting point, not a verdict \u2014 edit freely. The list deliberately spans the spectrum, because a brief that only agrees with you informs you less than one that does not.",
+    "_comment": "RSS/Atom URLs. These are a starting point, not a verdict — edit freely. The list deliberately spans the spectrum, because a brief that only agrees with you informs you less than one that does not.",
     "_note_on_balance": "Wire services and primary sources first, opinion last. The Fed feed is here because a central bank describing its own decision beats anyone describing it secondhand.",
     "news": [
       {
@@ -202,15 +209,15 @@
       },
       {
         "url": "https://feeds.megaphone.fm/GLT4889391284",
-        "author": "Bren\u00e9 Brown",
+        "author": "Brené Brown",
         "outlet": "Unlocking Us"
       }
     ],
     "_dead": "Removed after testing: finance.yahoo.com/news/rssindex (404) and feeds.feedburner.com/CalculatedRisk (the blog ended; newest post is over a year old and titled 'This is the End and a New Beginning'). The old WSJ host feeds.a.dj.com was frozen at roughly 700 days and is retired; Dow Jones now serves the same sections from feeds.content.dowjones.io, which is live and in the list above. CNBC and BLS return 403 to automated clients, so they would fail on a scheduled runner too; Treasury has removed its RSS entirely.",
     "_tiers": "tier 1 = primary source (speaks for itself), 2 = major newsroom, 3 = everything else. Tier is what a source IS, not how often it publishes, and it stops the most recent story being treated as the most important one.",
-    "_essays_note": "Empty on purpose. Chris reads Gladwell, Brene Brown and business and self-improvement books \u2014 books have no feed. Gladwell is covered by Revisionist History below. If a writer you follow starts a Substack, add it here as {url, author, outlet} and it joins the same section.",
-    "_podcasts_note": "Every feed URL here was fetched and checked for a recent episode before it went in; none is a guess. Apple's directory supplied the first ten, then started returning 403 to this machine, so the rest came from Podnews \u2014 which resolves a show by its Apple ID, e.g. podnews.net/podcast/1736593333. Unlocking Us is included but DORMANT: its newest episode is over two years old, so it cannot pass the 21-day window and contributes nothing until Brene Brown resumes it, at which point it works with no change. 'The Pocket' is missing because the name is too generic to identify \u2014 send its RSS URL from your podcast app and it goes straight in. Jocko's feed links every episode to the show homepage rather than an episode page; that is what their feed carries.",
-    "_publisher_note": "Where two feeds belong to one newsroom, they share a publisher. The digest counts distinct publishers, not feeds, when judging how widely an event is covered \u2014 WSJ Markets and WSJ Tech carry the same articles, and counting them separately made a single piece look like two outlets agreeing."
+    "_essays_note": "Empty on purpose. Chris reads Gladwell, Brene Brown and business and self-improvement books — books have no feed. Gladwell is covered by Revisionist History below. If a writer you follow starts a Substack, add it here as {url, author, outlet} and it joins the same section.",
+    "_podcasts_note": "Every feed URL here was fetched and checked for a recent episode before it went in; none is a guess. Apple's directory supplied the first ten, then started returning 403 to this machine, so the rest came from Podnews — which resolves a show by its Apple ID, e.g. podnews.net/podcast/1736593333. Unlocking Us is included but DORMANT: its newest episode is over two years old, so it cannot pass the 21-day window and contributes nothing until Brene Brown resumes it, at which point it works with no change. 'The Pocket' is missing because the name is too generic to identify — send its RSS URL from your podcast app and it goes straight in. Jocko's feed links every episode to the show homepage rather than an episode page; that is what their feed carries.",
+    "_publisher_note": "Where two feeds belong to one newsroom, they share a publisher. The digest counts distinct publishers, not feeds, when judging how widely an event is covered — WSJ Markets and WSJ Tech carry the same articles, and counting them separately made a single piece look like two outlets agreeing."
   },
   "voices": {
     "_comment": "People whose thinking you want in front of you. 'x' handles need an X/Twitter source we haven't solved yet; 'rss' works today.",

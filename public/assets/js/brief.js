@@ -87,6 +87,14 @@ function renderMasthead(meta) {
   $('#edition').textContent = meta.edition;
   $('#greeting').textContent = meta.brand.reader ? `Good morning, ${meta.brand.reader}` : 'Good morning';
 
+  // What the page is asking of you, said up front. A brief that claims to take
+  // a glance should be willing to state how long the glance is.
+  const clock = $('#read-time');
+  if (clock) {
+    clock.textContent = meta.readingTime || '';
+    clock.hidden = !meta.readingTime;
+  }
+
   // Offline, the service worker serves the last brief it saw. Say so rather
   // than letting yesterday's numbers pass for today's.
   const hoursOld = (Date.now() - new Date(meta.generatedAt)) / 3600000;
@@ -537,9 +545,13 @@ function renderChallenge(c) {
     })),
 
     h('div', { class: 'module' }, row('', {
+      // The subject is a question, so the row says who disagrees about it.
+      // Without that it reads as a heading rather than as an argument.
       trigger: [
         h('span', { class: 'eyebrow' }, 'Two takes'),
-        h('span', { class: 'row__title' }, c.twoTakes.subject)
+        h('span', { class: 'row__title' }, c.twoTakes.subject),
+        h('span', { class: 'learn__def' },
+          `${c.twoTakes.sideA.label} · ${c.twoTakes.sideB.label}`)
       ],
       detail: [
         h('div', { class: 'takes' },
@@ -550,12 +562,16 @@ function renderChallenge(c) {
     })),
 
     h('div', { class: 'module' }, row('', {
+      // The term alone taught nothing: a reader who glances at "Duration" and
+      // moves on has learned a word they already couldn't define. The
+      // definition is twenty words and is the entire point of the module, so
+      // it goes in the open and the tap keeps the rest.
       trigger: [
         h('span', { class: 'eyebrow' }, 'Learn one thing'),
-        h('span', { class: 'row__title' }, c.learn.term)
+        h('span', { class: 'row__title' }, c.learn.term),
+        h('span', { class: 'learn__def' }, c.learn.definition)
       ],
       detail: [
-        h('p', {}, c.learn.definition),
         h('p', {}, h('b', {}, 'Why you care: '), c.learn.why),
         h('p', {}, h('b', {}, 'In practice: '), c.learn.example)
       ]

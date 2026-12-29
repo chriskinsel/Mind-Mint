@@ -22,6 +22,7 @@ import { buildDigest } from './sources/digest.js';
 import { writeLines, writeTakes } from './sources/writer.js';
 import { resolveAuth, canFederate, federationConfig } from './sources/auth.js';
 import { freeTierPace } from './sources/pace.js';
+import { readSeconds, readingTime } from './readtime.js';
 import { fetchQuotes } from './sources/quotes.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -214,7 +215,10 @@ async function build() {
       sampleSections: unwired,
       today: editionYmd,
       topics: profile.topics,
-      preferences: profile.preferences
+      preferences: profile.preferences,
+      // Filled in below, once there is a brief to measure.
+      readSeconds: 0,
+      readingTime: ''
     },
 
     weather,
@@ -233,6 +237,13 @@ async function build() {
     bigIdeas:   bigIdeas(library, editionYmd, 2)
   };
 
+  // The page is for someone who gives it ninety seconds. Measuring that here
+  // is what keeps it true: sections get added, each defensible on its own, and
+  // without a number in the build log nobody notices the morning brief has
+  // quietly become a morning read.
+  brief.meta.readSeconds = readSeconds(brief);
+  brief.meta.readingTime = readingTime(brief);
+
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(brief, null, 2) + '\n', 'utf8');
 
@@ -249,6 +260,11 @@ async function build() {
 
   const kb = (JSON.stringify(brief).length / 1024).toFixed(1);
   console.log(`Wrote public/data/brief.json  (${kb} KB, mode: ${brief.meta.dataMode})`);
+  console.log(`At a glance: ${brief.meta.readSeconds}s to read (${brief.meta.readingTime})`);
+  if (brief.meta.readSeconds > 120) {
+    console.warn(`  ⚠ over the two-minute budget by ${brief.meta.readSeconds - 120}s. ` +
+                 `Something needs to come off the glance view, not just be made shorter.`);
+  }
   if (unwired.length) console.log(`Still sample: ${unwired.join(', ')}`);
 }
 

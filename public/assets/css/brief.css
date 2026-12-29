@@ -1147,3 +1147,14 @@ body[data-mode="brief"] .idea .why { display: none; }
 /* With the endpoints gone the axis is a caption, so it centres under the chart
    rather than spreading to the edges. */
 .trend__axis { justify-content: center; }
+
+/* The definition under "Learn one thing", and the two sides under "Two takes":
+   the payload of each module, set as prose beneath its heading line. */
+.learn__def {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  margin-top: 2px;
+  font-weight: 400;
+}
