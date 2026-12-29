@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { excerpt, durationMinutes, shapeVoice, selectVoices, fetchVoices } from '../src/sources/voices.js';
+import { excerpt, durationMinutes, shapeVoice, selectVoices, fetchVoices, stripLinks } from '../src/sources/voices.js';
 
 const NOW = Date.UTC(2026, 11, 28, 12, 0, 0);
 const daysAgo = (n) => new Date(NOW - n * 86400000).toISOString();
@@ -156,4 +156,37 @@ test('an empty configured list is an error, not an empty section', async () => {
   // With no feeds the build should fall back to sample rather than publish a
   // section that looks deliberately blank.
   await assert.rejects(() => fetchVoices([], { now: NOW }), /no voice feed/);
+});
+
+/* ----------------------------------------------------------- stripLinks -- */
+
+test('stripLinks removes tracking URLs and bare domains', () => {
+  assert.equal(
+    stripLinks('Explore businesses for sale: bizscout.com/buy-a-business Bobby Graham is the president.'),
+    'Explore businesses for sale: Bobby Graham is the president.'
+  );
+  assert.equal(
+    stripLinks('Free roadmap: https://link.acquisition.com/roadmap-pod Alex made $106 million.'),
+    'Free roadmap: Alex made $106 million.'
+  );
+});
+
+test('stripLinks leaves notes that carry no link alone', () => {
+  const clean = 'Your breath is one of the few things your body does on its own.';
+  assert.equal(stripLinks(clean), clean);
+  assert.equal(stripLinks(''), '');
+  assert.equal(stripLinks(undefined), '');
+});
+
+test('stripLinks does not eat ordinary sentences with full stops', () => {
+  assert.equal(stripLinks('He left. She stayed. No one spoke.'), 'He left. She stayed. No one spoke.');
+});
+
+test('the notes the writer reads are longer than the excerpt and have no links', () => {
+  const summary = `Get the deal: example.com/offer ${'word '.repeat(120)}the actual idea.`;
+  const v = shapeVoice({ headline: 'T', summary, url: 'u', publishedAt: '2026-12-29T00:00:00Z' },
+                       { kind: 'podcast', author: 'A' });
+  assert.ok(!/example\.com/.test(v.notes), 'the link is gone');
+  assert.ok(v.notes.split(/\s+/).length > v.excerpt.split(/\s+/).length,
+            'the writer sees more of the notes than the reader does');
 });

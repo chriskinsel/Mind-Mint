@@ -19,9 +19,21 @@ import { parseFeed, toText, USER_AGENT } from './news.js';
 const EXCERPT_WORDS = 42;
 
 // What the reader sees is the excerpt. What the writer reads is this: the same
-// notes, less aggressively cut, because the idea an episode is actually about
-// is often three sentences in, after the greeting and the sponsor.
-const NOTE_WORDS = 110;
+// notes, cut far less, because podcast notes open with the sponsor — two of
+// six feeds checked began with a discount link — and the idea the episode is
+// actually about is several sentences behind it.
+const NOTE_WORDS = 150;
+
+// Links are pure cost in notes the model reads: a tracking URL is a third of a
+// sentence of tokens and cannot contain an idea. Stripping them is also the
+// difference between the window closing on the advert and reaching the thought.
+export function stripLinks(text = '') {
+  return String(text)
+    .replace(/https?:\/\/\S+/gi, '')
+    .replace(/\b(?:www\.|[a-z0-9-]+\.(?:com|co|io|net|org|ly))\/\S*/gi, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
 
 // Substack sends the entire post in content:encoded, so an untrimmed excerpt
 // would be the whole essay inside a disclosure row.
@@ -63,7 +75,7 @@ export function shapeVoice(item, feed, raw = '') {
     title: item.headline,
     excerpt: excerpt(item.summary),
     // Raw material for the one-line idea, not for display.
-    notes: excerpt(item.summary, NOTE_WORDS),
+    notes: excerpt(stripLinks(item.summary), NOTE_WORDS),
     ...(minutes ? { durationMinutes: minutes } : {}),
     // The idea the piece is about, rather than the fact that it exists. Filled
     // by the writer at build time when a credential is configured; null is the
