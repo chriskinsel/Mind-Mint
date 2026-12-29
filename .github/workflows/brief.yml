@@ -54,7 +54,11 @@ jobs:
           # organization and account the run authenticates as. The credential
           # itself is minted per run and expires; nothing is stored.
           ANTHROPIC_FEDERATION_RULE_ID: fdrl_01R7rda6yWLcUnw5J8nVQsKn
-          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_ORGANIZATION_ID: d22c767a-9bca-4c92-bbc8-40794ca62dbd
+          # Both optional: the rule already names the service account, and a
+          # rule scoped to one workspace needs no workspace. Left as repository
+          # variables so either can be supplied later without a code change —
+          # a denied exchange with no obvious cause usually wants the workspace.
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
         run: npm run build
