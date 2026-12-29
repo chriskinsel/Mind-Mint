@@ -18,6 +18,11 @@ import { parseFeed, toText, USER_AGENT } from './news.js';
 
 const EXCERPT_WORDS = 42;
 
+// What the reader sees is the excerpt. What the writer reads is this: the same
+// notes, less aggressively cut, because the idea an episode is actually about
+// is often three sentences in, after the greeting and the sponsor.
+const NOTE_WORDS = 110;
+
 // Substack sends the entire post in content:encoded, so an untrimmed excerpt
 // would be the whole essay inside a disclosure row.
 export function excerpt(text = '', words = EXCERPT_WORDS) {
@@ -57,8 +62,12 @@ export function shapeVoice(item, feed, raw = '') {
     url: item.url,
     title: item.headline,
     excerpt: excerpt(item.summary),
+    // Raw material for the one-line idea, not for display.
+    notes: excerpt(item.summary, NOTE_WORDS),
     ...(minutes ? { durationMinutes: minutes } : {}),
-    // A judgment about the piece, which nothing here is in a position to make.
+    // The idea the piece is about, rather than the fact that it exists. Filled
+    // by the writer at build time when a credential is configured; null is the
+    // honest answer when it is not, and the row falls back to the title.
     takeaway: null
   };
 }

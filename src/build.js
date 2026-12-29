@@ -19,7 +19,7 @@ import { fetchVoices } from './sources/voices.js';
 import { fetchEcon } from './sources/fred.js';
 import { fetchMovers, appendHistory } from './sources/movers.js';
 import { buildDigest } from './sources/digest.js';
-import { writeLines } from './sources/writer.js';
+import { writeLines, writeTakes } from './sources/writer.js';
 import { resolveAuth, canFederate, federationConfig } from './sources/auth.js';
 import { freeTierPace } from './sources/pace.js';
 import { fetchQuotes } from './sources/quotes.js';
@@ -172,8 +172,25 @@ async function build() {
     ? await source('digest', async () => writeLines(clustered, { ...(await resolveAuth()) }),
                              () => clustered)
     : [];
-  const voices     = await source('voices',     () => fetchVoices(voiceFeeds(profile)),
+  // Voices are fetched, then read. The fetch is what the section is; the
+  // reading is what makes it worth opening — an episode title is written to
+  // win a click, so it is the worst available summary of the thought in it.
+  // Without a credential the lines are null and the rows show titles, which
+  // is what the section was before.
+  const voiceList  = await source('voices',     () => fetchVoices(voiceFeeds(profile)),
                                                 () => sample.voices());
+  //
+  // Deliberately not a source(): a take that cannot be written does not make
+  // the section sample data. The voices are real either way — only the line
+  // above each one is missing, and the row says so by showing the title.
+  let voices = voiceList;
+  if (voiceList.length && CAN_WRITE) {
+    try {
+      voices = await writeTakes(voiceList, { ...(await resolveAuth()) });
+    } catch (err) {
+      console.warn(`  voices: no takeaways written — ${err.message}`);
+    }
+  }
   // One fetch feeds both: the Trends charts and the Challenge module's number.
   const econ       = await source('trends',     () => fetchEcon(library.trends,
                                                     (library.challenges ?? [])

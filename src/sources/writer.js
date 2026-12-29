@@ -142,3 +142,100 @@ export async function writeLines(events, { key, token, fetchImpl = fetch, model 
   if (!out.some((e) => e.written)) throw new Error('no summary was written');
   return out;
 }
+
+/* ------------------------------------------------------------------ takes -- */
+//
+// The second thing a model is asked to do here, and for the same reason as the
+// first. Voices listed episodes: a title, a show, a duration, a link. The
+// reader's objection to that was exact — new episodes are already findable on
+// Spotify, and what is wanted is "the big picture ideas, things, and events
+// that the podcast host post, talk about, or host".
+//
+// A podcast title is written to win a click, so it is the worst available
+// summary of the thought inside: "The #1 Thing Destroying Your Focus (And How
+// To Fix It)" tells you nothing you can carry into the day. The show notes
+// usually do contain the claim, several sentences in, after the greeting and
+// the sponsor read. So the model reads the notes and states the claim.
+
+export const TAKE_SYSTEM = [
+  'You read the notes for one podcast episode or essay and state the idea in it.',
+  '',
+  'The reader does not want to know that an episode exists. They want the thought.',
+  '',
+  'Rules, in order of importance:',
+  '1. State the idea, claim or event itself — never that it was discussed.',
+  '   Write "Sleep lost in the week cannot be repaid at the weekend", not',
+  '   "Huberman talks about sleep with a guest".',
+  '2. Only what the notes support. Never add a fact, number or claim they do',
+  '   not contain, and never supply one from your own knowledge.',
+  '3. One sentence, under 18 words, plain words, no jargon.',
+  '4. No episode numbers, no guest introductions, no "in this episode", no',
+  '   "joins the show", no marketing language, no second-person advice.',
+  '5. If the notes are mainly about something the host is running — a live',
+  '   show, a tour, a course, a launch — state that instead. It is a thing',
+  '   happening, which is also what was asked for.',
+  '6. If the notes carry no idea at all, and are only promotion, a guest',
+  '   biography or a list of sponsors, reply with exactly: NONE',
+  '',
+  'Write the sentence and nothing else. No preamble, no quotation marks.'
+].join('\n');
+
+export function takePromptFor(voice = {}) {
+  const notes = (voice.notes || voice.excerpt || '').trim();
+  if (!notes) throw new Error('no notes to read');
+  const who = [voice.author, voice.outlet].filter(Boolean).join(' — ');
+  return [
+    who ? `From ${who}.` : '',
+    `Title: ${voice.title ?? ''}`,
+    '',
+    'Notes:',
+    notes,
+    '',
+    'State the idea.'
+  ].filter((l) => l !== '').join('\n');
+}
+
+export async function writeTake(voice, { key, token, fetchImpl = fetch, model = MODEL } = {}) {
+  const res = await fetchImpl(ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      ...authHeaders({ key, token }),
+      'anthropic-version': '2023-06-01'
+    },
+    body: JSON.stringify({
+      model,
+      max_tokens: 100,
+      system: TAKE_SYSTEM,
+      messages: [{ role: 'user', content: takePromptFor(voice) }]
+    })
+  });
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '');
+    throw new Error(`HTTP ${res.status}${detail ? `: ${detail.slice(0, 160)}` : ''}`);
+  }
+  const body = await res.json();
+  const text = (body?.content ?? []).map((b) => b?.text ?? '').join(' ');
+  // The refusal is a real answer, not a failure: plenty of show notes are
+  // nothing but a sponsor list, and inventing an idea for those is the one
+  // outcome worse than showing the title.
+  if (/^\s*NONE\b/i.test(text)) return null;
+  const line = tidy(text);
+  return line || null;
+}
+
+// One voice failing costs that voice its line, not the section. A voice with
+// no line keeps its title, which is what the section showed before.
+export async function writeTakes(voices = [], { key, token, fetchImpl = fetch, model = MODEL } = {}) {
+  if (!key && !token) throw new Error('no credential for takeaways');
+  const out = [];
+  for (const voice of voices) {
+    try {
+      out.push({ ...voice, takeaway: await writeTake(voice, { key, token, fetchImpl, model }) });
+    } catch (err) {
+      console.warn(`  voices: ${voice.author || voice.title} — ${err.message}`);
+      out.push({ ...voice, takeaway: null });
+    }
+  }
+  return out;
+}

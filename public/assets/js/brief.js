@@ -481,14 +481,22 @@ function runLength(v) {
 function renderVoices(voices) {
   $('#voices-body').replaceChildren(...voices.map((v) =>
     row('voice-row', {
+      // The idea is the line. The episode title is demoted to the meta, where
+      // it belongs: it identifies which episode the idea came out of, and the
+      // reader already finds new episodes elsewhere. With no idea written the
+      // title takes the top line back, so a row is never empty.
       trigger: [
         h('span', { class: 'voice__kind' }, v.kind),
-        h('span', { class: 'row__title' }, v.title),
-        h('span', { class: 'row__meta' }, [v.author, runLength(v), ago(v.publishedAt)].filter(Boolean).join(' · '))
+        v.takeaway
+          ? h('span', { class: 'row__title voice__take' }, v.takeaway)
+          : h('span', { class: 'row__title' }, v.title),
+        h('span', { class: 'row__meta' },
+          [v.author, v.takeaway ? null : runLength(v), ago(v.publishedAt)].filter(Boolean).join(' · '))
       ],
       detail: [
+        v.takeaway && h('p', { class: 'voice__from' }, h('b', {}, 'From'),
+          [v.title, runLength(v)].filter(Boolean).join(' · ')),
         h('p', {}, v.excerpt),
-        v.takeaway && h('p', { class: 'why why--signal' }, h('b', {}, 'Takeaway'), v.takeaway),
         v.url && h('p', {}, h('a', { href: v.url, rel: 'noopener' }, `Open at ${v.outlet} →`))
       ]
     })

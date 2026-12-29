@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tidy, promptFor, writeLine, writeLines, authHeaders, sentenceEnd, SYSTEM } from '../src/sources/writer.js';
+import { tidy, promptFor, writeLine, writeLines, authHeaders, sentenceEnd, SYSTEM, takePromptFor, writeTake, writeTakes, TAKE_SYSTEM } from '../src/sources/writer.js';
 
 const group = [
   { headline: 'Trump chose a limited strike on Cuba - but what comes next is unclear' },
@@ -196,4 +196,82 @@ test('sentenceEnd reports -1 when nothing ends the sentence', () => {
   assert.equal(sentenceEnd('A thing happened'), -1);
   assert.equal(sentenceEnd('Rates fell in the U.S.'), -1);
   assert.equal(sentenceEnd('It ended. And more'), 9, 'the index just past the full stop');
+});
+
+/* ------------------------------------------------------------- takeaways -- */
+
+const voice = {
+  author: 'Chris Williamson',
+  outlet: 'Modern Wisdom',
+  title: 'The #1 Thing Destroying Your Focus (And How To Fix It)',
+  notes: 'Cal Newport returns. Why context switching costs more than people think, '
+       + 'the research showing attention residue lingers past twenty minutes, and why '
+       + 'the answer is structure rather than willpower. Sponsored by Ag1.'
+};
+
+test('the take prompt sends the notes, not just the title', () => {
+  const p = takePromptFor(voice);
+  assert.match(p, /attention residue/);
+  assert.match(p, /Chris Williamson — Modern Wisdom/);
+  assert.match(p, /State the idea/);
+});
+
+test('the take prompt falls back to the excerpt, and refuses an empty piece', () => {
+  assert.match(takePromptFor({ title: 'A', excerpt: 'some words' }), /some words/);
+  assert.throws(() => takePromptFor({ title: 'A' }), /no notes/);
+});
+
+test('the take instruction forbids the register the section used to have', () => {
+  assert.match(TAKE_SYSTEM, /never that it was discussed/i);
+  assert.match(TAKE_SYSTEM, /in this episode/i);
+  assert.match(TAKE_SYSTEM, /NONE/);
+});
+
+test('writeTake returns the stated idea', async () => {
+  const line = await writeTake(voice, {
+    key: 'k',
+    fetchImpl: async () => ({
+      ok: true, status: 200,
+      json: async () => ({ content: [{ type: 'text', text: 'Attention residue from switching tasks lingers past twenty minutes.' }] })
+    })
+  });
+  assert.equal(line, 'Attention residue from switching tasks lingers past twenty minutes.');
+});
+
+test('NONE is an answer, not a failure: notes that are only promotion get no line', async () => {
+  const none = async () => ({ ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text: 'NONE' }] }) });
+  assert.equal(await writeTake(voice, { key: 'k', fetchImpl: none }), null);
+});
+
+test('one voice failing costs its line, not the section', async () => {
+  let n = 0;
+  const out = await writeTakes([voice, voice, voice], {
+    key: 'k',
+    fetchImpl: async () => {
+      n += 1;
+      if (n === 2) return { ok: false, status: 500, text: async () => '' };
+      return { ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text: 'An idea.' }] }) };
+    }
+  });
+  assert.equal(out.length, 3);
+  assert.equal(out[0].takeaway, 'An idea.');
+  assert.equal(out[1].takeaway, null, 'the failed one keeps its row and loses its line');
+  assert.equal(out[2].takeaway, 'An idea.');
+  assert.equal(out[1].title, voice.title, 'the voice itself survives');
+});
+
+test('writeTakes refuses without a credential', async () => {
+  await assert.rejects(() => writeTakes([voice], {}), /no credential/);
+});
+
+test('a take is authenticated the same way a digest line is', async () => {
+  let seen;
+  await writeTake(voice, {
+    token: 'sk-ant-oat01-x',
+    fetchImpl: async (_u, init) => {
+      seen = init;
+      return { ok: true, status: 200, json: async () => ({ content: [{ type: 'text', text: 'An idea.' }] }) };
+    }
+  });
+  assert.equal(seen.headers.authorization, 'Bearer sk-ant-oat01-x');
 });
