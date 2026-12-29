@@ -23,6 +23,7 @@ import { writeLines, writeTakes } from './sources/writer.js';
 import { resolveAuth, canFederate, federationConfig } from './sources/auth.js';
 import { freeTierPace } from './sources/pace.js';
 import { linkNews, namesFor, namePattern } from './sources/holdings.js';
+import { marketSession } from './sources/session.js';
 import { readSeconds, readingTime } from './readtime.js';
 import { fetchQuotes } from './sources/quotes.js';
 
@@ -135,6 +136,16 @@ async function build() {
                                                 () => sample.weather(profile.brand.location));
   const markets    = await source('quotes',     () => { throw new Error('not implemented'); },
                                                 () => sample.markets());
+
+  // The tape's prices are the only part of `markets` a provider supplies, and
+  // without one they are sample. Whether the market is open is not a price —
+  // it is the clock, the calendar and the holiday rules — so it is computed
+  // here and is right whether or not a provider ever answers. It used to be a
+  // constant in the sample data reading "US equities closed. Next session
+  // Monday." on every day of the week, which on a Tuesday afternoon with the
+  // market open was wrong twice over.
+  Object.assign(markets, marketSession(now));
+  console.log(`Session: ${markets.statusNote}`);
   const watchlist  = await source('quotes',     () => fetchQuotes(profile.watchlist,
                                                     { provider: QUOTE_PROVIDER, key: QUOTE_KEY, pace }),
                                                 () => sample.watchlist(profile.watchlist));
