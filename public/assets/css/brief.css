@@ -17,7 +17,7 @@
   --card-sunk:  #F7F9FC;
   --ink:        #14283F;     /* text.primary   */
   --ink-soft:   #53677D;     /* text.secondary */
-  --ink-faint:  #8092A6;
+  --ink-faint:  #64748A;   /* 4.52:1 on paper; #8092A6 was 3.03:1 */
   --rule:       #D7E1ED;     /* border.default */
   --rule-soft:  #E6EDF5;
   --accent:     #2366D8;
@@ -26,6 +26,9 @@
   /* Navy block: the Challenge module and the story-format card, which the
      book sets as dark panels on a light page. */
   --signal:      #081B30;
+  /* The same navy as text. Split from --signal because in dark mode the block
+     and the label need to go opposite ways; see the dark palettes below. */
+  --signal-ink:  #081B30;
   --signal-wash: #E9F2FF;
   --on-navy:     #FFFFFF;
   --on-navy-soft:#A9BDD4;
@@ -61,12 +64,14 @@
     --card-sunk:  #0B1C2F;
     --ink:        #EAF0F7;
     --ink-soft:   #9DB0C6;
-    --ink-faint:  #6E8299;
+    --ink-faint:  #7A8EA6;   /* 5.16:1 on paper; #6E8299 was 4.39:1 */
     --rule:       #1E3550;
     --rule-soft:  #16293F;
     --accent:     #7FA9F0;
     --accent-wash:#13283F;
     --signal:      #0E2238;
+    /* 11.8:1 on the page, where the navy itself is 1.08:1. */
+    --signal-ink:  #C7D6E8;
     --signal-wash: #13283F;
     --on-navy:     #EAF0F7;
     --on-navy-soft:#9DB0C6;
@@ -82,12 +87,13 @@
   --card-sunk:  #0B1C2F;
   --ink:        #EAF0F7;
   --ink-soft:   #9DB0C6;
-  --ink-faint:  #6E8299;
+  --ink-faint:  #7A8EA6;   /* 5.16:1 on paper; #6E8299 was 4.39:1 */
   --rule:       #1E3550;
   --rule-soft:  #16293F;
   --accent:     #7FA9F0;
   --accent-wash:#13283F;
   --signal:      #0E2238;
+  --signal-ink:  #C7D6E8;
   --signal-wash: #13283F;
   --on-navy:     #EAF0F7;
   --on-navy-soft:#9DB0C6;
@@ -509,8 +515,8 @@ body[data-mode="deep"] .row:not([data-open="false"]) .row__detail { display: gri
   margin-bottom: 2px;
 }
 
-.why--signal { border-left-color: var(--signal); }
-.why--signal b { color: var(--signal); }
+.why--signal { border-left-color: var(--signal-ink); }
+.why--signal b { color: var(--signal-ink); }
 
 .row__detail p { font-size: 0.875rem; color: var(--ink-soft); }
 
@@ -600,7 +606,7 @@ body[data-mode="deep"] .row:not([data-open="false"]) .row__detail { display: gri
 
 .dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; align-self: center; }
 .dot--high   { background: var(--down); }
-.dot--medium { background: var(--signal); }
+.dot--medium { background: var(--signal-ink); }
 .dot--low    { background: var(--rule); border: 1px solid var(--ink-faint); }
 
 .type-tag {
@@ -750,7 +756,7 @@ body[data-mode="deep"] .row:not([data-open="false"]) .row__detail { display: gri
 .big-number__label { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--on-navy-soft); }
 .big-number__context { font-size: 0.875rem; color: var(--on-navy-soft); max-width: 56ch; margin-top: var(--s2); }
 
-.module { border-left: 3px solid var(--signal); padding-left: var(--s3); }
+.module { border-left: 3px solid var(--signal-ink); padding-left: var(--s3); }
 .module .row__trigger { grid-template-columns: 7.5rem minmax(0, 1fr); }
 .module .row__title { font-size: 1rem; }
 
@@ -777,7 +783,7 @@ body[data-mode="deep"] .row:not([data-open="false"]) .row__detail { display: gri
   font-size: 0.5625rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--signal);
+  color: var(--signal-ink);
   font-weight: 600;
 }
 
@@ -910,7 +916,7 @@ body[data-mode="deep"] .row:not([data-open="false"]) .row__detail { display: gri
 }
 
 .idea__body { display: grid; gap: var(--s2); min-width: 0; }
-.idea__title { font-size: 0.6875rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--signal); font-weight: 600; }
+.idea__title { font-size: 0.6875rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--signal-ink); font-weight: 600; }
 
 .idea__claim {
   font-family: var(--display);
