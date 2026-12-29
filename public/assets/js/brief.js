@@ -521,7 +521,12 @@ function renderChallenge(c) {
     // The value is live; if FRED did not answer it is null, and a label and
     // commentary with an empty space where the figure should be reads as a
     // broken page. Better to drop the block than to show a hole.
-    c.number.value
+    // `c.number?.value`, not `c.number.value`: challengeOfTheDay returns the
+    // curated entry untouched when it carries no series, so a challenge
+    // written without a number would otherwise throw here and take the whole
+    // page down. Every entry has one today, which is exactly why this was
+    // worth guarding before one does not.
+    c.number?.value
       ? h('div', { class: 'big-number' },
           h('span', { class: 'big-number__value' }, c.number.value),
           h('span', { class: 'big-number__label' }, c.number.label),

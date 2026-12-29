@@ -103,6 +103,126 @@
       "explain": "Asked whether a company will grow 30% a year for a decade, most people reason from the story — the product, the founder, the market. The better starting point is the historical record: of all companies that have ever tried, what share managed it? That number is small, and it should anchor the estimate before any detail about this particular company moves it.",
       "origin": "Kahneman and Tversky; applied to markets by Michael Mauboussin",
       "soWhat": "For any forecast you're relying on, find the base rate first. The gap between the base rate and your estimate is the size of the bet you're actually making on this case being special."
+    },
+    {
+      "id": "compounding",
+      "title": "Compounding",
+      "claim": "The last doubling is worth more than every doubling before it put together.",
+      "explain": "Eight doublings take you from 1 to 256. The eighth alone adds 128 — more than the 127 added by the first seven combined. This is why almost all of a long compounding record arrives at the end, and why the years that feel like nothing is happening are the years doing the work. Most people quit during them.",
+      "origin": "The arithmetic is ancient; the clearest modern statements are Buffett's annual letters",
+      "soWhat": "Judge a strategy by whether you can still be running it in fifteen years, not by what it returned this one. The return you can hold through beats the higher one you abandon in year three."
+    },
+    {
+      "id": "opportunity-cost",
+      "title": "Opportunity cost",
+      "claim": "The price of anything is the best thing you gave up to get it.",
+      "explain": "A decision's real cost never appears on the receipt. Capital in a savings account costs you what it would have earned elsewhere; a year spent on one business costs you the other business. Because the forgone option is invisible and the chosen one is concrete, people systematically undercount it and take mediocre deals that look fine in isolation.",
+      "origin": "Standard in economics since Wieser, 1914; sharpened by Charlie Munger's version, 'the best option is measured against the second best'",
+      "soWhat": "Stop asking whether a deal is good. Ask what else that money, time or attention could be doing, and whether this beats it. Almost everything looks attractive until it has to compete."
+    },
+    {
+      "id": "survivorship",
+      "title": "Survivorship bias",
+      "claim": "You are only hearing from the people it worked for.",
+      "explain": "The founders who made it write books. The ones who followed the same playbook into bankruptcy do not. So every strategy looks better than it is, because the failures are not in the sample. The effect is strongest where the base rate of failure is highest, which is exactly where people most want advice.",
+      "origin": "Named from Abraham Wald's WWII work on where to armour returning bombers — the planes that came back were shot everywhere except the places that mattered",
+      "soWhat": "Before copying anyone's method, ask how many people ran it and lost. If you cannot find out, you do not know whether you are looking at a strategy or a lottery ticket."
+    },
+    {
+      "id": "sequence-risk",
+      "title": "Sequence-of-returns risk",
+      "claim": "The same average return leaves you rich or broke depending on the order it arrives in.",
+      "explain": "If you are adding money, early losses are a gift: you buy cheap for years. If you are drawing money down, early losses are close to fatal, because you sell to live and the shares you sold never recover with the market. Two portfolios with identical average returns can end thirty years apart purely on sequence.",
+      "origin": "Retirement-planning literature from the 1990s; the standard reference is Bengen's 1994 withdrawal-rate paper",
+      "soWhat": "Which direction your money is flowing changes which risks matter. While you are accumulating, volatility is your friend. The decade before you need the money is when it becomes your main enemy."
+    },
+    {
+      "id": "margin-of-safety",
+      "title": "Margin of safety",
+      "claim": "Be approximately right with room to be wrong.",
+      "explain": "A bridge rated for thirty tons is built for ninety, not because engineers cannot do arithmetic but because they know the load will one day be unusual. Financial decisions get the opposite treatment: people model the expected case precisely and build nothing in for the case where the model is simply wrong. The precision is the problem, not the protection.",
+      "origin": "Benjamin Graham, 'The Intelligent Investor', 1949, chapter 20",
+      "soWhat": "Decide what you are assuming, then ask what happens if that assumption is wrong by half. If the answer is ruin, the size is wrong no matter how good the reasoning was."
+    },
+    {
+      "id": "ruin",
+      "title": "Risk of ruin",
+      "claim": "A bet worth taking can still destroy you if you take it too big.",
+      "explain": "Expected value says take any bet with positive odds. It does not say how much to put on, and that is the whole game. Lose everything once and the average return of the strategy becomes irrelevant, because you are no longer playing. A 50% drawdown needs a 100% gain to get back to flat.",
+      "origin": "Formalised by Kelly, 1956; the ergodicity argument is Ole Peters's, and Taleb's books carry the practical version",
+      "soWhat": "Separate two questions you probably answer as one: is this a good bet, and how much should I put on it. Most financial damage is a right answer to the first and no answer to the second."
+    },
+    {
+      "id": "incentives",
+      "title": "Incentives",
+      "claim": "Show me the incentive and I will show you the outcome.",
+      "explain": "People rarely lie to you outright. They tell you the version of the truth that pays them. A broker genuinely believes the product is suitable; a manager genuinely believes now is a good time to be invested. No conspiracy is required — belief follows compensation reliably enough that you can predict advice from the pay structure without knowing the person.",
+      "origin": "Charlie Munger, 'The Psychology of Human Misjudgment', 1995",
+      "soWhat": "Before weighing anyone's advice, find out how they are paid. Not to dismiss them — to know which way their error will point, so you can correct for it."
+    },
+    {
+      "id": "friction",
+      "title": "Friction",
+      "claim": "Fees and taxes compound against you exactly the way returns compound for you.",
+      "explain": "A one-percent annual fee does not cost one percent. Over thirty years at seven percent it takes roughly a quarter of the final balance, because every dollar taken out is also every dollar that stops earning. Turnover does the same thing through tax: each realised gain pays the bill early, and the money that paid it never compounds again.",
+      "origin": "Made concrete for ordinary investors by John Bogle, 'The Little Book of Common Sense Investing'",
+      "soWhat": "Costs are the only part of a future return you know today. Treat a fee reduction as a guaranteed gain, because that is exactly what it is."
+    },
+    {
+      "id": "liquidity",
+      "title": "Liquidity",
+      "claim": "An asset is worth what someone will pay today, not what you calculate it is worth.",
+      "explain": "Value is an opinion; price is a transaction. The gap between them is liquidity, and it vanishes precisely when you need it: in a forced sale the buyer knows you must sell. Illiquid assets look less volatile mainly because nobody marks them, which is not the same as being safer.",
+      "origin": "A standing theme in market-microstructure work; the 2008 credit markets are the textbook case",
+      "soWhat": "Ask of anything you own: if I had to sell this in a week, who buys it and at what discount. The honest answer is its real price."
+    },
+    {
+      "id": "correlation",
+      "title": "Correlation at the wrong moment",
+      "claim": "Diversification stops working exactly when you need it.",
+      "explain": "Assets that behaved independently for a decade move together in a crisis, because the thing being sold is not the asset — it is risk itself, by people who need cash. Correlations measured in calm years describe a market that no longer exists by the time the measurement matters.",
+      "origin": "Documented after 1987 and again in 2008; the phrase in common use is 'correlations go to one'",
+      "soWhat": "Count the real sources of risk you are exposed to, not the number of tickers. Ten things that all depend on cheap credit are one bet written ten ways."
+    },
+    {
+      "id": "skin-in-the-game",
+      "title": "Skin in the game",
+      "claim": "Never take advice from someone who does not share your downside.",
+      "explain": "Advice given without exposure is free to be wrong, and over time free-to-be-wrong advice gets bolder, because nothing corrects it. The asymmetry is the problem: they keep the upside of being listened to and you keep the loss. Someone who holds what they are recommending has already filtered out the ideas they do not believe.",
+      "origin": "Nassim Taleb, 'Skin in the Game', 2018; the principle is far older than the book",
+      "soWhat": "Ask what happens to the person advising you if they are wrong. If the answer is nothing, you are the one carrying the risk and you should price the advice accordingly."
+    },
+    {
+      "id": "disposition",
+      "title": "The disposition effect",
+      "claim": "People sell their winners and keep their losers, which is precisely backwards.",
+      "explain": "Taking a gain feels like being right; taking a loss feels like admitting error, so it gets deferred. The result is a portfolio that systematically sheds the things working and accumulates the things that are not. The money is lost twice over — in the position that was held too long, and in the one that was cut too early.",
+      "origin": "Shefrin and Statman, 1985; confirmed repeatedly in brokerage records since",
+      "soWhat": "Make the sell decision on the position's merits, not on whether you are up or down on it. Your purchase price is information about your past, not about the asset."
+    },
+    {
+      "id": "inflation",
+      "title": "Cash is not safe",
+      "claim": "Holding cash is not avoiding risk. It is accepting a slow, certain loss.",
+      "explain": "Cash has no price volatility, which people read as safety. What it has instead is guaranteed erosion: at three percent inflation, money in a drawer loses a quarter of its purchasing power in ten years and nearly half in twenty. The loss is invisible because the number on the statement never falls.",
+      "origin": "Standard monetary economics; Buffett's 2011 shareholder letter makes the case most directly",
+      "soWhat": "Hold cash for what it is good at — a buffer you can reach in a day, and the ability to act when something is cheap. Holding it as a long-term position is a decision to lose money quietly."
+    },
+    {
+      "id": "learning-rate",
+      "title": "Learning rate",
+      "claim": "Early on, optimise for how fast you are learning, not for what you are paid.",
+      "explain": "Skill compounds like capital, and it starts compounding sooner. A role that pays a fifth more but teaches nothing costs you the higher rate you would have been compounding instead, for every year after. The arithmetic flips at some point, which is why the advice sounds wrong to people who have already crossed over.",
+      "origin": "Folk wisdom in careers research; the clearest version is in Sam Altman's and Patrick Collison's writing on early-career choices",
+      "soWhat": "Judge an opportunity by what you will know at the end of it. The income from a skill arrives for decades; the income from a salary stops when the job does."
+    },
+    {
+      "id": "map-territory",
+      "title": "The map is not the territory",
+      "claim": "A model that has worked for years still tells you nothing about the day it stops.",
+      "explain": "Every model is a simplification that holds until the thing it simplified away becomes the thing that matters. The danger is not that models are wrong — everyone knows they are approximations. It is that a long run of being right converts a known approximation into an unexamined assumption, and nobody rechecks it until it breaks.",
+      "origin": "Alfred Korzybski, 1931; the financial version is the 1998 collapse of Long-Term Capital Management",
+      "soWhat": "For anything you rely on, write down what would have to be true for it to stop working. If you cannot name the condition, you are not using a model — you are trusting one."
     }
   ],
   "trends": [
@@ -280,6 +400,322 @@
         "suffix": "%",
         "label": "US unemployment rate",
         "context": "A single national figure hides almost everything that matters about it: who is out of work, for how long, and in which places. A low average can sit on top of a very uneven map."
+      }
+    },
+    {
+      "id": "policy-rate",
+      "steelman": {
+        "consensus": "The Federal Reserve sets interest rates, so when it cuts, borrowing gets cheaper.",
+        "claim": "The Fed sets one rate, and it is not the one you borrow at.",
+        "theOtherSide": "The Fed sets the overnight rate banks charge each other. Your mortgage is priced off the ten-year Treasury, which is set by buyers and sellers forming a view about inflation and growth over a decade. Those can move in opposite directions: in late 2024 the Fed cut a full point and the ten-year rose by roughly as much.",
+        "question": "If the Fed cut three more times and your mortgage quote went up, what would you conclude the bond market had decided?"
+      },
+      "twoTakes": {
+        "subject": "Whether to wait for rates to fall before buying a house",
+        "sideA": {
+          "label": "Wait",
+          "text": "A lower rate is permanent for thirty years, while the price you pay is a one-off. Buying into a high rate locks in the expensive part and leaves you dependent on a refinance that may never be available on terms you like.",
+          "source": "Curated"
+        },
+        "sideB": {
+          "label": "Do not",
+          "text": "Everyone waiting buys at the same moment, and competition is what sets price. The standard phrase is marry the house, date the rate: the payment can be refinanced, the purchase price cannot. Waiting also means paying rent in the meantime with nothing accruing.",
+          "source": "Curated"
+        }
+      },
+      "learn": {
+        "term": "The term premium",
+        "definition": "The extra yield lenders demand for lending long instead of rolling short-term loans over.",
+        "why": "It explains how long rates can rise while the Fed is cutting: the premium is compensation for uncertainty, and uncertainty can grow while the policy rate falls.",
+        "example": "If the market expects an average overnight rate of 3% for ten years but the ten-year yields 4.3%, roughly 1.3 points is term premium."
+      },
+      "number": {
+        "series": "FEDFUNDS",
+        "decimals": 2,
+        "suffix": "%",
+        "label": "Federal funds rate",
+        "context": "The one rate the Fed actually sets. Every rate that touches a household — a mortgage, a car loan, a savings yield — is set by someone else, taking a view on this one."
+      }
+    },
+    {
+      "id": "saving-rate",
+      "steelman": {
+        "consensus": "The path to wealth is spending less than you earn, so cut harder.",
+        "claim": "Cutting has a floor. Earning does not.",
+        "theOtherSide": "Frugality is bounded: you cannot spend less than nothing, so the most aggressive saver in the world caps out at their income. Income has no ceiling. Past the point where the obvious waste is gone, an hour spent raising earning power usually returns more than an hour spent economising — and the economising has to be repeated every month forever.",
+        "question": "If you cut every discretionary expense to zero, how much would you save a year, and is that more or less than a 20% raise?"
+      },
+      "twoTakes": {
+        "subject": "Whether to pay off a low-rate mortgage early or invest the difference",
+        "sideA": {
+          "label": "Pay it off",
+          "text": "Paying down a 3% loan is a guaranteed, tax-free 3% return with no volatility. Nothing in markets offers certainty, and a paid-off house changes what risks you can take with the rest of your life — including leaving a job.",
+          "source": "Curated"
+        },
+        "sideB": {
+          "label": "Invest it",
+          "text": "Borrowing at 3% to hold assets that have returned about 7% real is the cheapest leverage a private individual will ever be offered, and inflation repays a fixed loan on your behalf. Prepaying also converts liquid money into the least liquid asset you own.",
+          "source": "Curated"
+        }
+      },
+      "learn": {
+        "term": "The savings rate",
+        "definition": "The share of take-home income not spent — the single largest determinant of when you could stop working.",
+        "why": "It drives the timeline from both ends at once: a higher rate adds to the pile faster and lowers the pile you need, because you have proven you can live on less.",
+        "example": "At a 10% savings rate the arithmetic implies roughly four decades of work; at 50% it is closer to one and a half, almost regardless of return."
+      },
+      "number": {
+        "series": "PSAVERT",
+        "decimals": 1,
+        "suffix": "%",
+        "label": "US personal saving rate",
+        "context": "What Americans collectively put aside out of income each month. It fell under 3% in 2022, and the long post-war average is nearer 8%."
+      }
+    },
+    {
+      "id": "sentiment-gap",
+      "steelman": {
+        "consensus": "If people say the economy is bad, the economy is bad. They live in it.",
+        "claim": "What people say about the economy and what they do in it have come apart.",
+        "theOtherSide": "Survey sentiment sat near record lows through years in which the same households kept spending, kept flying and kept buying houses. Both can be honest: people report on prices, which are a level, while the data report on inflation, which is a rate. Prices never came back down; they stopped rising. Those feel nothing alike.",
+        "question": "When your own read on the economy disagrees with your own spending, which one are you treating as the real signal?"
+      },
+      "twoTakes": {
+        "subject": "Whether consumer sentiment still tells you anything useful",
+        "sideA": {
+          "label": "It does",
+          "text": "It measures the thing that actually drives behaviour eventually — willingness to take risk, to move, to hire, to start something. Spending held up on savings and credit, and both run out. Sentiment led the data rather than contradicting it.",
+          "source": "Curated"
+        },
+        "sideB": {
+          "label": "It does not",
+          "text": "Responses now split sharply by political affiliation and flip when an election does, which is not a property of an economic indicator. It has become a measure of who people blame, and it stopped predicting spending years ago.",
+          "source": "Curated"
+        }
+      },
+      "learn": {
+        "term": "Revealed preference",
+        "definition": "The principle that what someone chooses tells you more about what they value than what they say.",
+        "why": "It is the tiebreaker whenever stated opinion and observed behaviour disagree, and it applies to your own forecasts as readily as to a survey.",
+        "example": "Someone who says the market is overvalued while holding a full position has told you two things, and only the second one cost them anything."
+      },
+      "number": {
+        "series": "UMCSENT",
+        "decimals": 1,
+        "label": "Consumer sentiment index",
+        "context": "The University of Michigan's survey, where 100 is the 1966 baseline. It sat near record lows in 2022, below the readings recorded in 2008."
+      }
+    },
+    {
+      "id": "home-price",
+      "steelman": {
+        "consensus": "House prices falling is good news for anyone trying to buy.",
+        "claim": "Prices falling and houses getting cheaper are different events.",
+        "theOtherSide": "What a buyer pays is a monthly payment, not a price, and the rate moves it harder than the price does. A 10% price cut at 7% costs more each month than the full price at 5%. Prices usually fall because rates rose, which means the discount arrives attached to the thing that cancels it.",
+        "question": "At what combination of price and rate does the payment actually fall, and have you ever worked it out for a house you looked at?"
+      },
+      "twoTakes": {
+        "subject": "Whether a house is an investment or a place to live",
+        "sideA": {
+          "label": "An investment",
+          "text": "It is the only leveraged asset most people will ever own, with a fixed-rate loan, a tax-advantaged gain and an inflation hedge attached. Nothing else lets an ordinary household control an appreciating asset with 5% down.",
+          "source": "Curated"
+        },
+        "sideB": {
+          "label": "A place to live",
+          "text": "Net of taxes, insurance, maintenance and transaction costs, long-run real appreciation on US housing is close to nothing — Shiller's series says roughly 0.4% a year. It is consumption you can borrow against, and calling it an investment leads people to buy more of it than they need.",
+          "source": "Curated"
+        }
+      },
+      "learn": {
+        "term": "Real versus nominal",
+        "definition": "Nominal is the number on the price tag; real is that number after inflation is taken out.",
+        "why": "Almost every long-run claim about housing, wages or returns flips sign depending on which one is being quoted, and the person quoting rarely says.",
+        "example": "A house bought for $200,000 in 2000 and sold for $340,000 in 2024 looks like a 70% gain, and is roughly flat in real terms."
+      },
+      "number": {
+        "series": "MSPUS",
+        "scale": 0.001,
+        "decimals": 0,
+        "suffix": "k",
+        "label": "Median US home sale price",
+        "context": "Half of homes sold for more than this, half for less. It is a mix of what sold, not a valuation: when only expensive houses trade, this rises without any house gaining a cent."
+      }
+    },
+    {
+      "id": "consumer-credit",
+      "steelman": {
+        "consensus": "Carrying a credit card balance is always a mistake.",
+        "claim": "At 22% interest it nearly always is — but the reason people do it is not stupidity.",
+        "theOtherSide": "For a household with no buffer, a card is the only credit line available at the moment the car breaks. The alternative is not paying cash; it is losing the job the car gets them to. The debt is expensive because the situation is, and the fix is the buffer, not the lecture.",
+        "question": "If you had no savings and your car needed $1,200 tomorrow, which of your options would actually be cheaper than the card?"
+      },
+      "twoTakes": {
+        "subject": "Whether to clear the smallest debt first or the most expensive one",
+        "sideA": {
+          "label": "Smallest first",
+          "text": "The arithmetically worse order wins in practice because debt repayment is a behavioural problem, not a maths problem. Closing an account is visible progress, and people who see progress keep going. A plan abandoned in month four saves nothing.",
+          "source": "Curated"
+        },
+        "sideB": {
+          "label": "Most expensive first",
+          "text": "Paying the highest rate first is strictly cheaper and finishes sooner, and the gap is largest exactly where it hurts most. Treating yourself as unable to follow the better plan can become the reason you cannot.",
+          "source": "Curated"
+        }
+      },
+      "learn": {
+        "term": "Credit utilisation",
+        "definition": "The share of your available credit you are using — the second-largest input to a credit score after payment history.",
+        "why": "It is scored on the balance the statement reports, not on whether you later pay in full, so someone who never pays a cent of interest can still be marked down.",
+        "example": "Spending $4,500 on a $5,000 limit reports 90% utilisation even if it clears in full that month."
+      },
+      "number": {
+        "series": "DRCCLACBS",
+        "decimals": 2,
+        "suffix": "%",
+        "label": "Credit card delinquency rate",
+        "context": "The share of card balances more than 30 days late at commercial banks. It is one of the earliest places household stress shows, ahead of unemployment."
+      }
+    },
+    {
+      "id": "quits",
+      "steelman": {
+        "consensus": "People leaving their jobs in large numbers is a sign the labour market is in trouble.",
+        "claim": "Quitting is what confidence looks like in the data.",
+        "theOtherSide": "Nobody resigns without somewhere to go. A high quits rate means workers believe they can be hired, and it is one of the few labour indicators that leads rather than lags. The worrying reading is the low one: when quits collapse, people are staying put because they are frightened, and wage growth stalls behind it.",
+        "question": "If quits fell by half next quarter, would you read that as stability or as people being trapped?"
+      },
+      "twoTakes": {
+        "subject": "Whether staying loyal to one employer still pays",
+        "sideA": {
+          "label": "It pays",
+          "text": "Tenure buys the things that do not appear in a salary band: trust, latitude, the benefit of the doubt when you are wrong, and first refusal on the interesting work. Serial movers restart at zero on all of it, repeatedly.",
+          "source": "Curated"
+        },
+        "sideB": {
+          "label": "It does not",
+          "text": "Internal raises are benchmarked against your current pay; external offers are benchmarked against the market. Job changers have consistently out-earned stayers by several points a year, and the gap compounds for the rest of a career.",
+          "source": "Curated"
+        }
+      },
+      "learn": {
+        "term": "The quits rate",
+        "definition": "The share of employed people who voluntarily leave their job in a month, from the government's JOLTS survey.",
+        "why": "It is the clearest available read on worker confidence, and it turns before unemployment does, which makes it more useful than the headline figure.",
+        "example": "It peaked near 3% in 2021 — the period that got called the Great Resignation — against a long-run normal closer to 2%."
+      },
+      "number": {
+        "series": "JTSQUR",
+        "decimals": 1,
+        "suffix": "%",
+        "label": "US quits rate",
+        "context": "How many people chose to leave a job last month. Read it as a confidence survey that people answered with their resignation rather than a questionnaire."
+      }
+    },
+    {
+      "id": "renting",
+      "steelman": {
+        "consensus": "Renting is throwing money away; at least a mortgage builds equity.",
+        "claim": "Both are rent. One is rent on money and one is rent on a house.",
+        "theOtherSide": "Interest, property tax, insurance, maintenance and the agent's cut at both ends are all money that buys no equity. In the early years of a mortgage most of the payment is interest, so the equity accruing is small and the unrecoverable cost is often close to what renting the same house would have been. The difference is forced saving, which is real — but it is a savings plan, not a free house.",
+        "question": "For the last place you rented, what would the unrecoverable costs of owning it have been — and do you know, or are you guessing?"
+      },
+      "twoTakes": {
+        "subject": "Whether renting for a decade is a financial mistake",
+        "sideA": {
+          "label": "It is",
+          "text": "A fixed mortgage payment stops rising while rent does not, and thirty years of that divergence is enormous. Renters also almost never invest the difference they theoretically save, so the comparison that justifies renting rarely happens in practice.",
+          "source": "Curated"
+        },
+        "sideB": {
+          "label": "It is not",
+          "text": "Renting buys mobility, and mobility is worth a great deal early in a career when the best opportunity is often in another city. Transaction costs make owning a poor deal under about five years, and a renter carries no roof, no boiler and no special assessment.",
+          "source": "Curated"
+        }
+      },
+      "learn": {
+        "term": "Imputed rent",
+        "definition": "The rent an owner-occupier implicitly pays themselves by living in a house they could otherwise let out.",
+        "why": "It is why owning and renting are more alike than the argument suggests: both are consuming housing, and only the accounting differs.",
+        "example": "National accounts actually add imputed rent to GDP, because an owner living in a house is consuming a housing service whether or not money changes hands."
+      },
+      "number": {
+        "series": "RRVRUSQ156N",
+        "decimals": 1,
+        "suffix": "%",
+        "label": "US rental vacancy rate",
+        "context": "The share of rental housing sitting empty. Below about 6% landlords set the terms; above it, tenants do. It reached a four-decade low in 2021."
+      }
+    },
+    {
+      "id": "national-debt",
+      "steelman": {
+        "consensus": "The national debt is enormous and the country is heading for bankruptcy.",
+        "claim": "A government borrowing in a currency it issues cannot be forced into default. That is not the same as there being no limit.",
+        "theOtherSide": "A household must earn dollars; a government creates them, so it can always pay nominal obligations and never has to roll over at a rate it refuses. The real constraint is inflation and what share of revenue goes to interest — not solvency. But that constraint is genuine, and interest is now one of the largest lines in the federal budget.",
+        "question": "If default is not the risk, what is — and what number would you watch to see it arriving?"
+      },
+      "twoTakes": {
+        "subject": "Whether government debt levels should change how you invest",
+        "sideA": {
+          "label": "Yes",
+          "text": "Sustained deficits are financed by issuing more long bonds, which pushes up the term premium and therefore every long rate, including mortgages. It also argues for owning real assets over nominal ones, since inflation is the politically easiest resolution.",
+          "source": "Curated"
+        },
+        "sideB": {
+          "label": "No",
+          "text": "People have predicted a debt crisis in every decade since the 1980s while Treasuries stayed the most sought-after asset on earth. Positioning a portfolio around a macro view you cannot time is how individuals underperform a plain index fund.",
+          "source": "Curated"
+        }
+      },
+      "learn": {
+        "term": "Debt-to-GDP",
+        "definition": "Government debt measured against the size of the economy, rather than in dollars.",
+        "why": "The dollar figure grows forever and tells you nothing; the ratio is what indicates whether the burden is actually getting heavier relative to the ability to carry it.",
+        "example": "Postwar US debt exceeded 100% of GDP and then fell for decades — not by being repaid, but by the economy growing faster than the debt did."
+      },
+      "number": {
+        "series": "GFDEBTN",
+        "scale": 1e-06,
+        "decimals": 1,
+        "suffix": "T",
+        "label": "US federal debt outstanding",
+        "context": "The dollar figure, which has risen in almost every year since 1960 and conveys very little on its own. The ratio to GDP is the number that carries information."
+      }
+    },
+    {
+      "id": "hurdle",
+      "steelman": {
+        "consensus": "A 6% return is a good return.",
+        "claim": "Good compared to what? Every return is a comparison, and most people forget to make it.",
+        "theOtherSide": "When Treasuries paid nothing, 6% with risk was a real achievement. When they pay 4.5% guaranteed, the same 6% is 1.5 points of compensation for everything that can go wrong — illiquidity, leverage, concentration, being wrong. The investment did not change. The thing it has to beat did, and almost every deal pitched today was underwritten against the old one.",
+        "question": "What is the risk-free rate this morning, and does the last opportunity you looked at still clear it by enough to be worth the risk?"
+      },
+      "twoTakes": {
+        "subject": "Whether to hold cash when it pays more than inflation",
+        "sideA": {
+          "label": "Hold it",
+          "text": "Being paid a real return to wait is historically unusual and worth taking. Cash is the only asset whose value is certain at the moment an opportunity appears, and optionality is a return that does not show up in a yield.",
+          "source": "Curated"
+        },
+        "sideB": {
+          "label": "Do not",
+          "text": "Short rates are the one yield you cannot lock in: they reset, and they reset downward fastest exactly when you would most want the income. Waiting in cash for a better entry has cost more investors more money than any crash.",
+          "source": "Curated"
+        }
+      },
+      "learn": {
+        "term": "The hurdle rate",
+        "definition": "The return an investment has to beat before it is worth making, usually the risk-free rate plus compensation for the risk taken.",
+        "why": "It converts every decision into a comparison rather than a verdict, which is the difference between evaluating an opportunity and being sold one.",
+        "example": "A rental yielding 5.5% net when Treasuries pay 4.5% is being paid one point for tenants, repairs, vacancy and the inability to sell in a week."
+      },
+      "number": {
+        "series": "DGS10",
+        "decimals": 2,
+        "suffix": "%",
+        "label": "10-year Treasury yield",
+        "context": "The closest thing to a risk-free long-term return, and therefore the bar every other investment has to clear. When this moves, the value of every future cash flow moves with it."
       }
     }
   ],
