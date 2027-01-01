@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generatedAt": "2026-12-31T09:53:30.435Z",
-    "edition": "Thursday, December 31, 2026",
+    "generatedAt": "2027-01-01T09:51:39.385Z",
+    "edition": "Friday, January 1, 2027",
     "brand": {
       "name": "Mind Mint",
       "tagline": "Refresh your mind.",
@@ -11,7 +11,7 @@
     },
     "dataMode": "live",
     "sampleSections": [],
-    "today": "2026-12-31",
+    "today": "2027-01-01",
     "topics": [
       {
         "id": "markets",
@@ -51,47 +51,39 @@
       "showChallenge": true,
       "weekendEdition": true
     },
-    "readSeconds": 131,
+    "readSeconds": 143,
     "readingTime": "About 2 minutes",
     "voicesQuiet": 0
   },
   "weather": {
     "location": "Charleston, South Carolina",
     "now": {
-      "temp": 38,
-      "feelsLike": 30,
-      "condition": "Overcast",
-      "icon": "cloudy"
+      "temp": 35,
+      "feelsLike": 27,
+      "condition": "Clear",
+      "icon": "clear"
     },
     "today": {
       "high": 50,
-      "low": 35,
+      "low": 33,
       "precipChance": 0,
-      "sunrise": "7:21a",
-      "sunset": "5:23p",
+      "sunrise": "7:22a",
+      "sunset": "5:24p",
       "summary": "Cold start, up to 50° by afternoon. Dry all week."
     },
     "days": [
       {
-        "date": "2027-01-01",
-        "high": 51,
+        "date": "2027-01-02",
+        "high": 56,
         "low": 34,
-        "precipChance": 0,
+        "precipChance": 1,
         "condition": "Overcast",
         "icon": "cloudy"
       },
       {
-        "date": "2027-01-02",
-        "high": 62,
-        "low": 42,
-        "precipChance": 1,
-        "condition": "Cloudy",
-        "icon": "cloudy"
-      },
-      {
         "date": "2027-01-03",
-        "high": 54,
-        "low": 43,
+        "high": 52,
+        "low": 40,
         "precipChance": 0,
         "condition": "Overcast",
         "icon": "cloudy"
@@ -99,15 +91,23 @@
       {
         "date": "2027-01-04",
         "high": 52,
+        "low": 37,
+        "precipChance": 1,
+        "condition": "Partly cloudy",
+        "icon": "partly"
+      },
+      {
+        "date": "2027-01-05",
+        "high": 55,
         "low": 41,
-        "precipChance": 15,
+        "precipChance": 24,
         "condition": "Overcast",
         "icon": "cloudy"
       },
       {
-        "date": "2027-01-05",
-        "high": 58,
-        "low": 44,
+        "date": "2027-01-06",
+        "high": 59,
+        "low": 47,
         "precipChance": 43,
         "condition": "Overcast",
         "icon": "cloudy"
@@ -115,11 +115,11 @@
     ]
   },
   "markets": {
-    "status": "pre",
-    "statusNote": "US equities open at 9:30am ET.",
+    "status": "closed",
+    "statusNote": "US equities closed for New Year’s Day. Next session Monday.",
     "nextEvent": {
       "label": "Opening bell",
-      "at": "2026-12-31T14:30:00.000Z"
+      "at": "2027-01-04T14:30:00.000Z"
     },
     "tape": [
       {
@@ -361,12 +361,11 @@
     {
       "symbol": "AAPL",
       "name": "Apple",
-      "last": 339.98,
-      "change": -3.42,
-      "changePct": -1,
-      "monthPct": -3.96,
+      "last": 337.33,
+      "change": -2.65,
+      "changePct": -0.78,
+      "monthPct": -3.95,
       "spark": [
-        350.95,
         346.85,
         345.87,
         349.46,
@@ -385,7 +384,8 @@
         345.67,
         343.76,
         343.4,
-        339.98
+        339.98,
+        337.33
       ],
       "note": "Apple.",
       "trigger": null,
@@ -394,12 +394,11 @@
     {
       "symbol": "TSLA",
       "name": "Tesla",
-      "last": 387.54,
-      "change": 3.3,
-      "changePct": 0.86,
-      "monthPct": -6.33,
+      "last": 389.99,
+      "change": 2.45,
+      "changePct": 0.63,
+      "monthPct": -8.12,
       "spark": [
-        424.59,
         424.76,
         410.65,
         368.12,
@@ -418,7 +417,8 @@
         393.52,
         385.83,
         384.24,
-        387.54
+        387.54,
+        389.99
       ],
       "note": "Tesla.",
       "trigger": null,
@@ -427,12 +427,11 @@
     {
       "symbol": "SPCX",
       "name": "SpaceX",
-      "last": 151,
-      "change": -3.5,
-      "changePct": -2.27,
-      "monthPct": 9.48,
+      "last": 152.34,
+      "change": 1.34,
+      "changePct": 0.89,
+      "monthPct": 10.79,
       "spark": [
-        139.87,
         138.74,
         132.01,
         128.2,
@@ -451,7 +450,8 @@
         155.15,
         154.47,
         154.5,
-        151
+        151,
+        152.34
       ],
       "note": "SpaceX. Listed on Nasdaq 12 June 2026.",
       "trigger": null,
@@ -460,12 +460,11 @@
     {
       "symbol": "NVDA",
       "name": "Nvidia",
-      "last": 136.67,
-      "change": -3.44,
-      "changePct": -2.46,
-      "monthPct": -10.41,
+      "last": 134.85,
+      "change": -1.82,
+      "changePct": -1.33,
+      "monthPct": -13.93,
       "spark": [
-        151.72,
         150.57,
         138.81,
         130.87,
@@ -484,7 +483,8 @@
         141.83,
         141.85,
         140.11,
-        136.67
+        136.67,
+        134.85
       ],
       "note": "Nvidia.",
       "trigger": null,
@@ -493,12 +493,11 @@
     {
       "symbol": "ANT",
       "name": "Anthropic",
-      "last": 153.37,
-      "change": 3.03,
-      "changePct": 2.02,
-      "monthPct": 44.08,
+      "last": 144.7,
+      "change": -8.67,
+      "changePct": -5.65,
+      "monthPct": 30.64,
       "spark": [
-        111.78,
         121.04,
         126,
         115.68,
@@ -517,7 +516,8 @@
         157.05,
         154.16,
         150.34,
-        153.37
+        153.37,
+        144.7
       ],
       "note": "Anthropic. Listed on Nasdaq 19 November 2026.",
       "trigger": null,
@@ -526,12 +526,11 @@
     {
       "symbol": "SPY",
       "name": "S&P 500",
-      "last": 729.61,
-      "change": -6.66,
-      "changePct": -0.9,
-      "monthPct": -0.45,
+      "last": 723.41,
+      "change": -6.2,
+      "changePct": -0.85,
+      "monthPct": -2.12,
       "spark": [
-        738.86,
         739.18,
         728.08,
         721.14,
@@ -550,7 +549,8 @@
         740.23,
         738.58,
         736.27,
-        729.61
+        729.61,
+        723.41
       ],
       "note": "S&P 500. The broad US market in one ticker.",
       "trigger": null,
@@ -559,12 +559,11 @@
     {
       "symbol": "QQQ",
       "name": "Nasdaq 100",
-      "last": 669.63,
-      "change": -5.09,
-      "changePct": -0.75,
-      "monthPct": 1.74,
+      "last": 662.52,
+      "change": -7.11,
+      "changePct": -1.06,
+      "monthPct": -1.12,
       "spark": [
-        666.26,
         672.16,
         654.41,
         644.16,
@@ -583,7 +582,8 @@
         680.84,
         678.67,
         674.72,
-        669.63
+        669.63,
+        662.52
       ],
       "note": "Nasdaq 100. Tech-weighted.",
       "trigger": null,
@@ -593,39 +593,39 @@
   "movers": {
     "daily": [
       {
-        "symbol": "SKYD",
-        "name": "Skydance",
-        "sector": "Communication Services",
-        "last": 8.13,
-        "changePct": -6.34
+        "symbol": "FCX",
+        "name": "Freeport-McMoRan",
+        "sector": "Materials",
+        "last": 56.3,
+        "changePct": 12.53
       },
       {
-        "symbol": "OKTA",
-        "name": "Okta, Inc.",
-        "sector": "Information Technology",
-        "last": 254.050003,
-        "changePct": 4.76
-      },
-      {
-        "symbol": "GEN",
-        "name": "Gen Digital",
-        "sector": "Information Technology",
-        "last": 34.86,
-        "changePct": 4.59
-      },
-      {
-        "symbol": "LEN",
-        "name": "Lennar",
+        "symbol": "NCLH",
+        "name": "Norwegian Cruise Line Holdings",
         "sector": "Consumer Discretionary",
-        "last": 60.63,
-        "changePct": -4.2
+        "last": 17.059999,
+        "changePct": -5.06
       },
       {
-        "symbol": "ABT",
-        "name": "Abbott Laboratories",
-        "sector": "Health Care",
-        "last": 111.44,
-        "changePct": 4.17
+        "symbol": "UAL",
+        "name": "United Airlines Holdings",
+        "sector": "Industrials",
+        "last": 105.31,
+        "changePct": -4.21
+      },
+      {
+        "symbol": "CARR",
+        "name": "Carrier Global",
+        "sector": "Industrials",
+        "last": 47.41,
+        "changePct": -4.03
+      },
+      {
+        "symbol": "CCL",
+        "name": "Carnival Corporation",
+        "sector": "Consumer Discretionary",
+        "last": 29.02,
+        "changePct": -4
       }
     ],
     "monthly": [],
@@ -634,13 +634,6 @@
     "priced": 503
   },
   "happenings": [
-    {
-      "date": "2026-12-31",
-      "type": "market",
-      "importance": "medium",
-      "label": "Q4 ends",
-      "detail": "Index rebalancing and window dressing distort the last sessions of a quarter."
-    },
     {
       "date": "2027-01-01",
       "type": "market",
@@ -668,6 +661,13 @@
       "importance": "high",
       "label": "FOMC decision",
       "detail": "Rate decision at 2pm ET. No projections and no press conference, so the statement wording is the whole story."
+    },
+    {
+      "date": "2027-02-15",
+      "type": "market",
+      "importance": "low",
+      "label": "Presidents’ Day — markets closed",
+      "detail": "US equity and bond markets are shut. Futures keep their own hours."
     }
   ],
   "trends": [
@@ -685,38 +685,38 @@
         "label": "10-year minus 2-year Treasury, %",
         "unit": "%",
         "points": [
-          0.31,
-          0.36,
-          0.26,
-          0.35,
-          0.52,
-          0.48,
-          0.48,
-          0.51,
-          0.5,
-          0.54,
-          0.52,
-          0.67,
-          0.61,
-          0.62,
-          0.51,
-          0.54,
-          0.53,
-          0.34,
-          0.36,
-          0.46,
-          0.31,
+          0.33,
+          0.28,
           0.29,
-          0.25,
+          0.33,
+          0.48,
+          0.47,
+          0.49,
+          0.51,
+          0.49,
+          0.53,
+          0.53,
+          0.67,
+          0.65,
+          0.61,
+          0.51,
+          0.52,
+          0.49,
+          0.3,
+          0.34,
+          0.47,
+          0.36,
+          0.38,
+          0.19,
           0.23
         ]
       },
       "reading": {
         "value": "0.23%",
-        "asOf": "2026-12-30",
+        "asOf": "2026-12-31",
         "direction": "down",
-        "change": "-0.46%",
-        "changePct": -66.7,
+        "change": "-0.48%",
+        "changePct": -67.6,
         "over": "over the past year"
       },
       "source": "FRED series T10Y2Y"
@@ -735,38 +735,38 @@
         "label": "30-year fixed, national average, %",
         "unit": "%",
         "points": [
-          6.91,
-          6.95,
-          6.63,
-          6.64,
-          6.76,
-          6.85,
-          6.72,
-          6.63,
-          6.35,
-          6.3,
-          6.24,
-          6.22,
-          6.06,
-          6.09,
-          6.22,
-          6.3,
-          6.51,
-          6.47,
-          6.58,
+          6.93,
+          6.89,
           6.65,
-          7.03,
-          7.32,
+          6.62,
+          6.81,
+          6.84,
+          6.75,
+          6.58,
+          6.26,
+          6.27,
+          6.26,
+          6.21,
+          6.09,
+          6.01,
+          6.38,
+          6.23,
+          6.53,
+          6.49,
+          6.66,
+          6.66,
+          7.28,
+          7.24,
           7.21,
-          7.21
+          7.25
         ]
       },
       "reading": {
-        "value": "7.21%",
-        "asOf": "2026-12-24",
+        "value": "7.25%",
+        "asOf": "2026-12-31",
         "direction": "up",
-        "change": "+1.03%",
-        "changePct": 16.7,
+        "change": "+1.10%",
+        "changePct": 17.9,
         "over": "over the past year"
       },
       "source": "FRED series MORTGAGE30US"
@@ -862,88 +862,125 @@
   ],
   "digest": [
     {
-      "line": "The US carried out airstrikes on Cuba.",
-      "written": true,
-      "publishers": [
-        "BBC",
-        "Fox News"
-      ],
-      "pieces": 5,
-      "newest": "2026-12-31T10:03:00.000Z",
-      "sources": [
-        {
-          "headline": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
-          "url": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss",
-          "source": "BBC"
-        },
-        {
-          "headline": "Watch: On the ground in Cuba after US strikes",
-          "url": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
-          "source": "BBC"
-        },
-        {
-          "headline": "Trump says US talking to Cuba 'on daily basis' after strikes",
-          "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-          "source": "BBC"
-        },
-        {
-          "headline": "What reasons are US leaders giving for Cuba strikes?",
-          "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
-          "source": "BBC"
-        },
-        {
-          "headline": "Inside Cuba: Residents describe life under communist rule, see hope after Trump’s airstrikes",
-          "url": "https://www.foxnews.com/world/cuba-residents-describe-life-communist-rule-see-hope-trumps-airstrikes",
-          "source": "Fox News"
-        }
-      ]
-    },
-    {
-      "line": "Russia and Ukraine entered a two-day New Year ceasefire.",
+      "line": "A federal planning panel approved Trump's D.C. projects on New Year's Eve.",
       "written": true,
       "publishers": [
         "NPR",
-        "WSJ"
-      ],
-      "pieces": 2,
-      "newest": "2026-12-31T09:56:52.000Z",
-      "sources": [
-        {
-          "headline": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-          "url": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire",
-          "source": "NPR"
-        },
-        {
-          "headline": "How Ukraine Became a Testing Ground for AI Therapists",
-          "url": "https://www.wsj.com/tech/ai/how-ukraine-became-a-testing-ground-for-ai-therapists-560e1764?mod=rss_Technology",
-          "source": "WSJ Tech"
-        }
-      ]
-    },
-    {
-      "line": "Two Taiwanese F-16 fighter jets caught fire after colliding on an Arizona airport tarmac.",
-      "written": true,
-      "publishers": [
         "BBC",
         "Fox News"
       ],
-      "pieces": 2,
-      "newest": "2026-12-31T00:17:20.000Z",
+      "pieces": 4,
+      "newest": "2027-01-01T09:17:40.000Z",
       "sources": [
         {
-          "headline": "Watch: Two fighter jets catch fire after collision at Arizona airport tarmac",
-          "url": "https://www.bbc.co.uk/news/videos/cmq880kd3g8go?at_medium=RSS&at_campaign=rss",
+          "headline": "Planning commission advances Trump projects in a marathon New Year's Eve meeting",
+          "url": "https://www.npr.org/2027/01/01/nx-s1-6097410/federal-planning-panel-approves-trumps-d-c-golf-course-plans",
+          "source": "NPR"
+        },
+        {
+          "headline": "A federal planning panel holds a New Year's Eve vote on Trump's D.C. projects",
+          "url": "https://www.npr.org/2026/12/31/nx-s1-6097409/a-federal-planning-panel-holds-a-new-years-eve-vote-on-trumps-d-c-projects",
+          "source": "NPR"
+        },
+        {
+          "headline": "Board approves Trump's plan to remake DC park into pro-level golf course",
+          "url": "https://www.bbc.co.uk/news/articles/c9p88knenvzeo?at_medium=RSS&at_campaign=rss",
           "source": "BBC"
         },
         {
-          "headline": "Taiwan confirms F-16s that caught fire in Arizona ground crash belong to its air force",
-          "url": "https://www.foxnews.com/us/taiwan-confirms-f16s-caught-fire-arizona-ground-crash-belong-air-force",
+          "headline": "California Gov Gavin Newsom opts state into Trump's federal scholarship tax credit program",
+          "url": "https://www.foxnews.com/politics/california-gov-gavin-newsom-opts-state-trump-federal-scholarship-tax-credit-program",
           "source": "Fox News"
         }
       ]
     },
     {
-      "line": "European and Asian stock indexes traded mixed.",
+      "line": "Thirty-seven flights crossed the clock from 2027 back to 2026.",
+      "written": true,
+      "publishers": [
+        "Fox News",
+        "WSJ"
+      ],
+      "pieces": 2,
+      "newest": "2027-01-01T06:11:47.000Z",
+      "sources": [
+        {
+          "headline": "New Year’s twice: 37 flights cross the clock from 2027 back to 2026",
+          "url": "https://www.foxnews.com/world/new-years-twice-37-flights-cross-clock-2027-2026",
+          "source": "Fox News"
+        },
+        {
+          "headline": "Gold and Silver Suffer Worst Years on Record",
+          "url": "https://www.wsj.com/finance/commodities-futures/gold-drops-as-fed-minutes-boost-rate-hike-expectations-e0468748?mod=rss_markets_main",
+          "source": "WSJ Markets"
+        }
+      ]
+    },
+    {
+      "line": "The Rose Parade was postponed for the first time due to weather.",
+      "written": true,
+      "publishers": [
+        "BBC"
+      ],
+      "pieces": 2,
+      "newest": "2027-01-01T02:43:08.000Z",
+      "sources": [
+        {
+          "headline": "Watch: Rose Parade volunteers react to historic postponement due to weather",
+          "url": "https://www.bbc.co.uk/news/videos/cqj99eprpv42o?at_medium=RSS&at_campaign=rss",
+          "source": "BBC"
+        },
+        {
+          "headline": "California's Rose Parade postponed for first time ever over relentless storm",
+          "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC"
+        }
+      ]
+    },
+    {
+      "line": "The 10-year Treasury yield finished the year above 5%.",
+      "written": true,
+      "publishers": [
+        "WSJ"
+      ],
+      "pieces": 2,
+      "newest": "2026-12-31T20:19:00.000Z",
+      "sources": [
+        {
+          "headline": "U.S. 10-Year Treasury Yield Ends Year Above 5%",
+          "url": "https://www.wsj.com/finance/treasury-yields-jump-as-oil-prices-rise-73b94106?mod=rss_markets_main",
+          "source": "WSJ Markets"
+        },
+        {
+          "headline": "Stocks Fall as Oil, Treasury Yields Jump on Prospect of Attack on Iran",
+          "url": "https://www.wsj.com/finance/commodities-futures/stock-futures-and-treasurys-weaken-as-oil-prices-climb-on-last-day-of-2026-8bb5f36e?mod=rss_markets_main",
+          "source": "WSJ Markets"
+        }
+      ]
+    },
+    {
+      "line": "Trump signed legislation banning Chinese cars from the US market.",
+      "written": true,
+      "publishers": [
+        "BBC"
+      ],
+      "pieces": 2,
+      "newest": "2026-12-31T15:16:36.000Z",
+      "sources": [
+        {
+          "headline": "Trump signs legislation to ban Chinese cars from US market",
+          "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+          "source": "BBC"
+        },
+        {
+          "headline": "Why has the US banned Chinese cars?",
+          "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+          "source": "BBC"
+        }
+      ]
+    },
+    {
+      "line": "Asian and European stock indexes ended mixed.",
       "written": true,
       "publishers": [
         "WSJ"
@@ -967,50 +1004,50 @@
   "stories": [
     {
       "id": "s1",
-      "topic": "markets",
+      "topic": "geopolitics",
       "weight": "lead",
-      "source": "WSJ Markets",
-      "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-31-2026?mod=rss_markets_main",
-      "publishedAt": "2026-12-31T10:06:36.000Z",
+      "source": "NPR",
+      "url": "https://www.npr.org/2027/01/01/nx-s1-6090557/morning-news-brief",
+      "publishedAt": "2027-01-01T09:03:42.000Z",
       "readMinutes": null,
-      "headline": "Stock Market Today: Trump Drives Markets With Oil and Copper Jump",
-      "summary": "Stocks set to dip on final session of year",
+      "headline": "Morning news brief",
+      "summary": "Trump is weighing new attacks on Iran, Taiwan pushes back against Trump's remarks suggesting the island as a part of China, Federal planning commission votes to approve several of Trump's DC projects.",
       "whyItMatters": null
     },
     {
       "id": "s2",
-      "topic": "geopolitics",
+      "topic": "politics",
       "weight": "lead",
-      "source": "NPR",
-      "url": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire",
-      "publishedAt": "2026-12-31T09:56:52.000Z",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-01T10:41:37.000Z",
       "readMinutes": null,
-      "headline": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-      "summary": "Following a 48-hour ceasefire around Christmas last week, another two-day truce started at midnight Moscow time. A third holiday ceasefire is set to last from Jan. 6 to Jan. 8 for Orthodox Christmas.",
+      "headline": "Raúl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave country",
+      "summary": "President Trump says he expects Castro family \"would be leaving\" Cuba and \"all options\" remain on the table.",
       "whyItMatters": null
     },
     {
       "id": "s3",
-      "topic": "geopolitics",
+      "topic": "realestate",
       "weight": "standard",
-      "source": "NPR",
-      "url": "https://www.npr.org/2026/12/31/nx-s1-6090545/morning-news-brief",
-      "publishedAt": "2026-12-31T09:48:34.000Z",
+      "source": "WSJ Tech",
+      "url": "https://www.wsj.com/tech/ai/construction-industry-autonomous-excavator-bba3937b?mod=rss_Technology",
+      "publishedAt": "2027-01-01T10:30:00.000Z",
       "readMinutes": null,
-      "headline": "Morning news brief",
-      "summary": "Cuba detains several dissidents after U.S. attacks, Russia and Ukraine set to begin temporary ceasefire, California to ring in the new year with massive storm.",
+      "headline": "Forget Humanoids. The Real Robot Revolution Is 52 Tons of Construction Muscle.",
+      "summary": "In an industry facing static productivity, an aging workforce and the biggest projects ever, autonomous excavators are riding to the rescue.",
       "whyItMatters": null
     },
     {
       "id": "s4",
-      "topic": "markets",
+      "topic": "realestate",
       "weight": "standard",
-      "source": "WSJ Markets",
-      "url": "https://www.wsj.com/finance/commodities-futures/stock-futures-and-treasurys-weaken-as-oil-prices-climb-on-last-day-of-2026-8bb5f36e?mod=rss_markets_main",
-      "publishedAt": "2026-12-31T09:44:00.000Z",
+      "source": "NPR",
+      "url": "https://www.npr.org/2027/01/01/nx-s1-6097410/federal-planning-panel-approves-trumps-d-c-golf-course-plans",
+      "publishedAt": "2027-01-01T09:17:40.000Z",
       "readMinutes": null,
-      "headline": "Stock Futures and Treasurys Weaken as Oil Prices Climb on Last Day of 2026",
-      "summary": "U.S. stocks looked set to end 2026 on a sour note, with futures for major indexes falling after a jump in oil prices.",
+      "headline": "Planning commission advances Trump projects in a marathon New Year's Eve meeting",
+      "summary": "The National Capital Planning Commission advanced Trump's construction agenda, despite hours of public pushback, just days before Democrats gain seats on the panel and a majority in Congress.",
       "whyItMatters": null
     },
     {
@@ -1019,52 +1056,80 @@
       "weight": "standard",
       "source": "BBC",
       "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T02:19:56.000Z",
+      "publishedAt": "2027-01-01T02:43:08.000Z",
       "readMinutes": null,
       "headline": "California's Rose Parade postponed for first time ever over relentless storm",
-      "summary": "It is the first time the popular New Year's Day parade with flower-covered floats has been halted due to weather in its 137-year history.",
+      "summary": "More than 35,000 customers statewide were without electricity and dozens of flights were delayed Thursday morning.",
       "whyItMatters": null
     },
     {
       "id": "s6",
-      "topic": "national",
+      "topic": "markets",
       "weight": "standard",
-      "source": "BBC",
-      "url": "https://www.bbc.co.uk/news/videos/c8wyy7er7zxdo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T21:31:57.000Z",
+      "source": "WSJ Markets",
+      "url": "https://www.wsj.com/business/energy-oil/how-the-global-economy-powered-right-through-a-historic-oil-shock-3108f10b?mod=rss_markets_main",
+      "publishedAt": "2027-01-01T02:00:00.000Z",
       "readMinutes": null,
-      "headline": "Powerful storm pummels California, flooding streets and submerging vehicles",
-      "summary": "Forecasters warn that heavy rain, strong winds and mountain snow could continue into the new year, disrupting travel and celebrations.",
+      "headline": "How the Global Economy Powered Right Through a Historic Oil Shock",
+      "summary": "Decades of efficiency gains have cushioned companies and consumers from history’s biggest oil shock.",
       "whyItMatters": null
     },
     {
       "id": "s7",
-      "topic": "tech",
+      "topic": "politics",
       "weight": "standard",
-      "source": "WSJ Tech",
-      "url": "https://www.wsj.com/business/what-happens-when-executives-say-what-they-really-think-about-their-customers-0e48e664?mod=rss_Technology",
-      "publishedAt": "2026-12-31T01:42:00.000Z",
+      "source": "Fox News",
+      "url": "https://www.foxnews.com/world/xi-renews-taiwan-reunification-push-questions-mount-washingtons-resolve-confront-china",
+      "publishedAt": "2027-01-01T10:00:05.000Z",
       "readMinutes": null,
-      "headline": "What Happens When Executives Say What They Really Think About Their Customers",
-      "summary": "Gaffes at Gucci and Meta highlight the perils of speaking unfiltered about consumers—and humankind in general.",
+      "headline": "Xi renews Taiwan reunification push as questions mount over Washington’s resolve to confront China",
+      "summary": "Chinese President Xi Jinping renewed his call for Taiwan reunification as experts say his decision may hinge on Congress as much as the PLA's readiness.",
       "whyItMatters": null
     },
     {
       "id": "s8",
-      "topic": "politics",
+      "topic": "markets",
       "weight": "standard",
-      "source": "Fox News",
-      "url": "https://www.foxnews.com/politics/massachusetts-lawmakers-advance-bill-shield-records-days-transparency-mandate-takes-effect",
-      "publishedAt": "2026-12-31T07:54:49.000Z",
+      "source": "WSJ Markets",
+      "url": "https://www.wsj.com/finance/currencies/hawkish-fed-haven-demand-lift-dollar-into-year-end-7179ac78?mod=rss_markets_main",
+      "publishedAt": "2027-01-01T00:05:00.000Z",
       "readMinutes": null,
-      "headline": "Massachusetts lawmakers advance bill to shield records days before transparency mandate takes effect",
-      "summary": "Massachusetts lawmakers advanced a bill carving the legislature out of the public records law, preempting the ballot measure 86% of voters backed.",
+      "headline": "WSJ Dollar Index Rises 5.50% This Year to 101.20",
+      "summary": "The WSJ Dollar Index rose 0.3%, up for four consecutive trading days.",
       "whyItMatters": null
     }
   ],
   "voices": [
     {
       "id": "v1",
+      "kind": "podcast",
+      "author": "Lewis Howes",
+      "handle": "",
+      "outlet": "The School of Greatness",
+      "publishedAt": "2027-01-01T08:00:00.000Z",
+      "url": "https://lewishowes.com/2027",
+      "title": "4 Daily Habits for Manifesting the Life You Want | Leo Babauta",
+      "excerpt": "To manifest what you want, you first have to get in touch with what you want. Leo Babauta, creator of the Zen Habits blog, sat down with Lewis to talk about manifestation as something you practice through small daily habits. He starts…",
+      "notes": "To manifest what you want, you first have to get in touch with what you want. Leo Babauta, creator of the Zen Habits blog, sat down with Lewis to talk about manifestation as something you practice through small daily habits. He starts with the boring foundation of sleep and money, since everything else gets built on top of it. Leo quit smoking while deeply in debt, knowing his wife would likely start again after her pregnancy and his kids would follow. Within a couple of weeks he saw that the urge was really anxiety, and he learned to calm it with breath and meditation instead of a cigarette. He also made himself tell someone before every smoke, a small moat that gave him a moment to choose. He explains why your success rate on a new habit should sit closer to 75 percent than 100. He also remembers how a…",
+      "durationMinutes": 91,
+      "takeaway": "Manifesting means first knowing what you want, then building it through small daily habits."
+    },
+    {
+      "id": "v2",
+      "kind": "podcast",
+      "author": "Steven Bartlett",
+      "handle": "",
+      "outlet": "The Diary Of A CEO",
+      "publishedAt": "2027-01-01T06:00:00.000Z",
+      "url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/1390/claritaspod.com/measure/p.podderapp.com/2544644999/mgln.ai/e/1651/arttrk.com/p/DM22A/episode.flightcast.com/01MAJ3ZVFKDQM11W03RJKXS320.mp3",
+      "title": "Most Replayed Moment: How To Make Your New Year's Resolutions Actually Stick - Dr Joe Dispenza",
+      "excerpt": "You can't create a new future while running the same old programs. Here’s how to stop repeating the same year over and over. Dr Joe Dispenza is a world-leading voice on the power of the mind, whose research has unlocked a practical…",
+      "notes": "You can't create a new future while running the same old programs. Here’s how to stop repeating the same year over and over. Dr Joe Dispenza is a world-leading voice on the power of the mind, whose research has unlocked a practical formula to help millions of people rewire their minds and create long-lasting change. In this moment, Dr Joe Dispenza reveals why understanding your past isn't enough to change your behaviour, and how to break free from the unconscious beliefs quietly running your life. Find out why waiting for a crisis is the hardest way to transform, and the practical steps that make New Year's resolutions actually work. Because this year won't be shaped by the promises you make today, but by the actions you take every day from here on out. Listen to the full episode here! Spotify: Apple: Watch the Episodes On YouTube: Dr Joe Dispenza:",
+      "durationMinutes": 31,
+      "takeaway": "Understanding your past alone does not change behaviour; unconscious beliefs must be broken to create lasting change."
+    },
+    {
+      "id": "v3",
       "kind": "podcast",
       "author": "Codie Sanchez",
       "handle": "",
@@ -1075,10 +1140,10 @@
       "excerpt": "Every day we hear lies about what it actually takes to be successful. Lies like you need to suffer to succeed, being a leader means doing everything yourself, and if you don't do it, it'll never get done right. But what if…",
       "notes": "Every day we hear lies about what it actually takes to be successful. Lies like you need to suffer to succeed, being a leader means doing everything yourself, and if you don't do it, it'll never get done right. But what if everything you've been told about success is wrong? In this episode, Codie breaks down the truth about making money, getting rich, and building a life you actually want. From why most entrepreneurs are terrified to charge what they're worth to the wallet share phenomenon that's secretly limiting your pricing, you'll learn how to stop undervaluing yourself and start building real wealth. In this episode, you'll learn: Why you don't have a pricing problem, you have a confidence problem How the wallet share phenomenon limits what you charge without you even realizing it Why your employees are dragging down your profits by 30% and how to fix it When…",
       "durationMinutes": 21,
-      "takeaway": "You don't have a pricing problem; you have a confidence problem."
+      "takeaway": "Most underpricing is a confidence problem, not a pricing problem."
     },
     {
-      "id": "v2",
+      "id": "v4",
       "kind": "podcast",
       "author": "Andrew Huberman",
       "handle": "",
@@ -1089,10 +1154,10 @@
       "excerpt": "In this episode of Huberman Lab Essentials, I explain a foundational weekly fitness protocol designed to build strength, hypertrophy, endurance and overall cardiovascular health. I describe how to structure each day of the week, including long endurance work, resistance training for the…",
       "notes": "In this episode of Huberman Lab Essentials, I explain a foundational weekly fitness protocol designed to build strength, hypertrophy, endurance and overall cardiovascular health. I describe how to structure each day of the week, including long endurance work, resistance training for the legs, torso, arms and neck, moderate and high-intensity cardiovascular training, and heat-cold contrast for recovery. I also discuss how to vary sets, repetitions and rest periods month to month and how to space workouts across the week. Finally, I share how to adapt the protocol to your schedule and fitness level, as well as a brief, zero-cost breathing tool to enhance recovery after each training session. Read the episode show notes at hubermanlab.com. Thank you to our sponsors AG1: LMNT: David: Timestamps (00:00:00) Fitness Toolkit (00:00:44) Foundational Fitness Protocol, Weekly Template (00:02:08) Day 1: Long Endurance Workout, Zone 2 Cardio (00:03:42) Tool: Starting & Progressing Endurance Training (00:04:21)…",
       "durationMinutes": 36,
-      "takeaway": "A weekly fitness protocol combining endurance, resistance training, intense cardio and heat-cold contrast can build strength, endurance and cardiovascular health."
+      "takeaway": "A weekly fitness protocol combining strength training, endurance and cardio work, and heat-cold recovery can be adapted to any schedule or fitness level."
     },
     {
-      "id": "v3",
+      "id": "v5",
       "kind": "podcast",
       "author": "Gary Brecka",
       "handle": "",
@@ -1103,24 +1168,10 @@
       "excerpt": "Waking up anxious after a night out? That's real chemistry. Gary Brecka breaks down why alcohol can leave your brain on edge, what it does to sleep and nighttime heart rate, why your genes affect how hard it hits, and why red…",
       "notes": "Waking up anxious after a night out? That's real chemistry. Gary Brecka breaks down why alcohol can leave your brain on edge, what it does to sleep and nighttime heart rate, why your genes affect how hard it hits, and why red wine's heart-healthy reputation may not come from the alcohol at all. Plus how to support your social life with a different drink in your glass. Don't guess, test. Click here to join Gary’s VIP Community: Thank you to our partners AION: “ULTIMATE10” FOR 10% OFF: BAJA GOLD: “ULTIMATE10” FOR 10% OFF: BODYHEALTH: “ULTIMATE20” FOR 20% OFF: BREW: THE ULTIMATE COFFEE: COLD LIFE: THE ULTIMATE HUMAN PLUNGE: CYMBIOTIKA: “BRECKACYM30” FOR 30% OFF: EUCLASE: A NEW SIGNAL IN SKINCARE: GENETIC METHYLATION TEST (UK ONLY): GENETIC TEST (USA ONLY): GOPUFF: GET YOUR FAVORITE SNACK!: H2TABS: “ULTIMATE10” FOR 10% OFF: HEALF: MY PRODUCTS IN THE UK PEPTUAL: “TUH10” FOR 10% OFF: SNOOZE:…",
       "durationMinutes": 9,
-      "takeaway": "Hangxiety is chemical: alcohol disrupts sleep and nighttime heart rate, and genes change how hard it hits."
+      "takeaway": "Morning-after anxiety is chemical: alcohol disrupts sleep and night heart rate, and genes shape its intensity."
     },
     {
-      "id": "v4",
-      "kind": "podcast",
-      "author": "Steven Bartlett",
-      "handle": "",
-      "outlet": "The Diary Of A CEO",
-      "publishedAt": "2026-12-31T06:00:00.000Z",
-      "url": "https://pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/1390/claritaspod.com/measure/p.podderapp.com/2544644999/mgln.ai/e/1651/arttrk.com/p/DM22A/episode.flightcast.com/01MAZD647EQXBC073V3EVQWE3A.mp3",
-      "title": "Spies, Lost Civilizations, UFOs and Black Holes | Neil deGrasse Tyson, Michio Kaku, Graham Hancock",
-      "excerpt": "What if the world you see every day is only a thin surface hiding ancient knowledge, covert intelligence networks, and cosmic mysteries? In this special final episode of the year, Hidden Worlds explores the hidden worlds of spies, lost civilizations and the…",
-      "notes": "What if the world you see every day is only a thin surface hiding ancient knowledge, covert intelligence networks, and cosmic mysteries? In this special final episode of the year, Hidden Worlds explores the hidden worlds of spies, lost civilizations and the unexplained through the most gripping revelations from six extraordinary minds. Hidden Worlds brings together former CIA officer John Kiriakou, former Russian intelligence agent Aliia Roza, investigative author Graham Hancock, historical scholar Jeremiah Johnston, theoretical physicist Michio Kaku, and astrophysicist Neil deGrasse Tyson. Across this special year end compilation, these experts challenge conventional history, expose modern surveillance tactics, and confront the limits of human knowledge. Their insights reveal the unseen forces operating beneath our daily lives and invite you to expand your mind to new possibilities. In this episode, they explain: ■ The Pyramid Code: Graham Hancock reveals how the Great Pyramid of Giza encodes the exact dimensions of…",
-      "durationMinutes": 83,
-      "takeaway": "Everyday life sits on a thin surface that hides spy networks, lost civilizations and cosmic mysteries."
-    },
-    {
-      "id": "v5",
+      "id": "v6",
       "kind": "podcast",
       "author": "Mel Robbins",
       "handle": "",
@@ -1131,79 +1182,65 @@
       "excerpt": "If you want to feel healthier, have more energy, sleep better, and lose weight in 2027, this is the episode you need to hear. Today, Mel sits down with Caltech trained organic chemist Dr. Dan Gubler, the author of The Molecular Diet.…",
       "notes": "If you want to feel healthier, have more energy, sleep better, and lose weight in 2027, this is the episode you need to hear. Today, Mel sits down with Caltech trained organic chemist Dr. Dan Gubler, the author of The Molecular Diet. He started his career researching cancer drugs and noticed that the majority of them use molecules from plants in their formulation. That sent him on a mission to study the healing molecules inside the foods you can buy at your local grocery store, and for the past two decades he has been researching the powerful molecules in foods. And today, he is going to explain how these molecules interact with your body and what the science says about their roles in metabolism, sleep, brain health, and general wellness. His approach is so easy to follow, and it makes a lot of sense once he explains the science. This…",
       "durationMinutes": 76,
-      "takeaway": "Plant molecules in everyday groceries may act on metabolism, sleep and brain health, a claim explored by an organic chemist."
-    },
-    {
-      "id": "v6",
-      "kind": "podcast",
-      "author": "Leila Hormozi",
-      "handle": "",
-      "outlet": "Build",
-      "publishedAt": "2026-12-30T09:00:00.000Z",
-      "url": "https://pscrb.fm/rss/p/episode.flightcast.com/01MB2GPDPC72BVXT42PBFA7EP6.mp3",
-      "title": "This Conversation Will Make You Want to Work Harder Than Ever",
-      "excerpt": "Download your free scaling roadmap: https://link.acquisition.com/roadmap-leilapod Leila Hormozi sits down with her husband Alex to discuss what it's really taken to build their success. Alex shares how a 1.2 GPA and a rejection from Duke changed the way he works, and why…",
-      "notes": "Download your free scaling roadmap: Leila Hormozi sits down with her husband Alex to discuss what it's really taken to build their success. Alex shares how a 1.2 GPA and a rejection from Duke changed the way he works, and why he quit consulting. They look back on their second date, the time Alex asked Leila to quit her job and work for him. Alex explains why he had to give up other people's approval to reach his goals and Leila talks about how letting go of being perfect made things easier for her. In this episode 00:00 Where Alex's drive to win came from 03:15 The Duke rejection: the world only cares about results 13:17 Why Alex offered Leila a job on their second date 18:40 What launching 33 gyms taught them about not quitting 22:46 Why following your passion may not be the best way to make money…",
-      "durationMinutes": 46,
-      "takeaway": "Following your passion may not be the best way to make money."
+      "takeaway": "Many cancer drugs use molecules from plants, and the healing compounds in everyday grocery foods may affect metabolism, sleep and brain health."
     }
   ],
   "challenge": {
-    "id": "national-debt",
+    "id": "hurdle",
     "steelman": {
-      "consensus": "The national debt is enormous and the country is heading for bankruptcy.",
-      "claim": "A government borrowing in a currency it issues cannot be forced into default. That is not the same as there being no limit.",
-      "theOtherSide": "A household must earn dollars; a government creates them, so it can always pay nominal obligations and never has to roll over at a rate it refuses. The real constraint is inflation and what share of revenue goes to interest — not solvency. But that constraint is genuine, and interest is now one of the largest lines in the federal budget.",
-      "question": "If default is not the risk, what is — and what number would you watch to see it arriving?"
+      "consensus": "A 6% return is a good return.",
+      "claim": "Good compared to what? Every return is a comparison, and most people forget to make it.",
+      "theOtherSide": "When Treasuries paid nothing, 6% with risk was a real achievement. When they pay more than that guaranteed — as they do today, the figure is beside this — the same 6% is not compensation at all, it is a worse deal than doing nothing. The investment did not change. The thing it has to beat did, and almost every deal still being pitched was underwritten against the old one.",
+      "question": "What is the risk-free rate this morning, and does the last opportunity you looked at still clear it by enough to be worth the risk?"
     },
     "twoTakes": {
-      "subject": "Whether government debt levels should change how you invest",
+      "subject": "Whether to hold cash when it pays more than inflation",
       "sideA": {
-        "label": "Yes",
-        "text": "Sustained deficits are financed by issuing more long bonds, which pushes up the term premium and therefore every long rate, including mortgages. It also argues for owning real assets over nominal ones, since inflation is the politically easiest resolution.",
+        "label": "Hold it",
+        "text": "Being paid a real return to wait is historically unusual and worth taking. Cash is the only asset whose value is certain at the moment an opportunity appears, and optionality is a return that does not show up in a yield.",
         "source": "Curated"
       },
       "sideB": {
-        "label": "No",
-        "text": "People have predicted a debt crisis in every decade since the 1980s while Treasuries stayed the most sought-after asset on earth. Positioning a portfolio around a macro view you cannot time is how individuals underperform a plain index fund.",
+        "label": "Do not",
+        "text": "Short rates are the one yield you cannot lock in: they reset, and they reset downward fastest exactly when you would most want the income. Waiting in cash for a better entry has cost more investors more money than any crash.",
         "source": "Curated"
       }
     },
     "learn": {
-      "term": "Debt-to-GDP",
-      "definition": "Government debt measured against the size of the economy, rather than in dollars.",
-      "why": "The dollar figure grows forever and tells you nothing; the ratio is what indicates whether the burden is actually getting heavier relative to the ability to carry it.",
-      "example": "Postwar US debt exceeded 100% of GDP and then fell for decades — not by being repaid, but by the economy growing faster than the debt did."
+      "term": "The hurdle rate",
+      "definition": "The return an investment has to beat before it is worth making, usually the risk-free rate plus compensation for the risk taken.",
+      "why": "It converts every decision into a comparison rather than a verdict, which is the difference between evaluating an opportunity and being sold one.",
+      "example": "A rental yielding 5.5% net is being paid almost nothing for tenants, repairs, vacancy and the inability to sell in a week, once the ten-year is anywhere near it."
     },
     "number": {
-      "value": "40.2T",
-      "asOf": "2026-07-01",
-      "label": "US federal debt outstanding",
-      "context": "The dollar figure, which has risen in almost every year since 1960 and conveys very little on its own. The ratio to GDP is the number that carries information.",
-      "source": "FRED series GFDEBTN"
+      "value": "5.06%",
+      "asOf": "2026-12-30",
+      "label": "10-year Treasury yield",
+      "context": "The closest thing to a risk-free long-term return, and therefore the bar every other investment has to clear. When this moves, the value of every future cash flow moves with it.",
+      "source": "FRED series DGS10"
     }
   },
   "quote": {
-    "text": "The big money is not in the buying and selling, but in the waiting.",
-    "author": "Charlie Munger",
-    "source": "Poor Charlie's Almanack"
+    "text": "The inability to predict outliers implies the inability to predict the course of history.",
+    "author": "Nassim Nicholas Taleb",
+    "source": "The Black Swan"
   },
   "bigIdeas": [
     {
-      "id": "disposition",
-      "title": "The disposition effect",
-      "claim": "People sell their winners and keep their losers, which is precisely backwards.",
-      "explain": "Taking a gain feels like being right; taking a loss feels like admitting error, so it gets deferred. The result is a portfolio that systematically sheds the things working and accumulates the things that are not. The money is lost twice over — in the position that was held too long, and in the one that was cut too early.",
-      "origin": "Shefrin and Statman, 1985; confirmed repeatedly in brokerage records since",
-      "soWhat": "Make the sell decision on the position's merits, not on whether you are up or down on it. Your purchase price is information about your past, not about the asset."
+      "id": "learning-rate",
+      "title": "Learning rate",
+      "claim": "Early on, optimise for how fast you are learning, not for what you are paid.",
+      "explain": "Skill compounds like capital, and it starts compounding sooner. A role that pays a fifth more but teaches nothing costs you the higher rate you would have been compounding instead, for every year after. The arithmetic flips at some point, which is why the advice sounds wrong to people who have already crossed over.",
+      "origin": "Folk wisdom in careers research; the clearest version is in Sam Altman's and Patrick Collison's writing on early-career choices",
+      "soWhat": "Judge an opportunity by what you will know at the end of it. The income from a skill arrives for decades; the income from a salary stops when the job does."
     },
     {
-      "id": "inflation",
-      "title": "Cash is not safe",
-      "claim": "Holding cash is not avoiding risk. It is accepting a slow, certain loss.",
-      "explain": "Cash has no price volatility, which people read as safety. What it has instead is guaranteed erosion: at three percent inflation, money in a drawer loses a quarter of its purchasing power in ten years and nearly half in twenty. The loss is invisible because the number on the statement never falls.",
-      "origin": "Standard monetary economics; Buffett's 2011 shareholder letter makes the case most directly",
-      "soWhat": "Hold cash for what it is good at — a buffer you can reach in a day, and the ability to act when something is cheap. Holding it as a long-term position is a decision to lose money quietly."
+      "id": "map-territory",
+      "title": "The map is not the territory",
+      "claim": "A model that has worked for years still tells you nothing about the day it stops.",
+      "explain": "Every model is a simplification that holds until the thing it simplified away becomes the thing that matters. The danger is not that models are wrong — everyone knows they are approximations. It is that a long run of being right converts a known approximation into an unexamined assumption, and nobody rechecks it until it breaks.",
+      "origin": "Alfred Korzybski, 1931; the financial version is the 1998 collapse of Long-Term Capital Management",
+      "soWhat": "For anything you rely on, write down what would have to be true for it to stop working. If you cannot name the condition, you are not using a model — you are trusting one."
     }
   ]
 }
